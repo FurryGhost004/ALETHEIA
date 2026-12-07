@@ -33,10 +33,17 @@ public class NotebookHubUI : MonoBehaviour
 
     public void OpenHub()
     {
+        bool wasOpen = IsOpen;
+
         EnsurePlayerInputHandler();
 
         OpenChoosePanel();
         if (_notebookRoot != null) _notebookRoot.SetActive(true);
+
+        if (!wasOpen && IsOpen)
+        {
+            PlayNotebookSfx(SfxId.NotebookOpen);
+        }
 
         if (_playerInputHandler != null)
         {
@@ -49,10 +56,17 @@ public class NotebookHubUI : MonoBehaviour
 
     public void CloseHub()
     {
+        bool wasOpen = IsOpen;
+
         if (_panelChooseNotebook != null) _panelChooseNotebook.SetActive(false);
         if (_panelEvidenceList != null) _panelEvidenceList.SetActive(false);
         if (_panelSuspectList != null) _panelSuspectList.SetActive(false);
         if (_notebookRoot != null) _notebookRoot.SetActive(false);
+
+        if (wasOpen && !IsOpen)
+        {
+            PlayNotebookSfx(SfxId.NotebookClose);
+        }
 
         if (_playerInputHandler != null)
         {
@@ -74,7 +88,13 @@ public class NotebookHubUI : MonoBehaviour
     {
         if (!IsOpen) return;
 
+        bool wasSubPanelOpen = IsSubPanelOpen;
         OpenChoosePanel();
+
+        if (wasSubPanelOpen && !IsSubPanelOpen)
+        {
+            PlayNotebookSfx(SfxId.NotebookClose);
+        }
     }
 
     private void EnsurePlayerInputHandler()
@@ -82,6 +102,15 @@ public class NotebookHubUI : MonoBehaviour
         if (_playerInputHandler == null)
         {
             _playerInputHandler = FindFirstObjectByType<PlayerInputHandler>();
+        }
+    }
+
+    private void PlayNotebookSfx(SfxId sfxId)
+    {
+        AudioManager audioManager = AudioManager.Instance;
+        if (audioManager != null)
+        {
+            audioManager.PlaySfx2D(sfxId);
         }
     }
 

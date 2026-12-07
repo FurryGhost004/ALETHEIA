@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Collections;
+using UnityEngine;
 
 public class PauseManager : MonoBehaviour
 {
@@ -35,6 +36,7 @@ public class PauseManager : MonoBehaviour
     [SerializeField] private PlayerInputHandler playerInputHandler;
 
     private UIState currentState = UIState.Gameplay;
+    private Coroutine cursorRelockCoroutine;
 
     private void Awake()
     {
@@ -62,11 +64,11 @@ public class PauseManager : MonoBehaviour
                     return;
                 }
 
-                OpenPauseFromGameplay();
+                OpenPauseFromEscape();
             }
             else if (currentState == UIState.Pause)
             {
-                OnContinuePressed();
+                ClosePauseFromEscape();
             }
             else if (currentState == UIState.Save || currentState == UIState.Load)
             {
@@ -78,6 +80,40 @@ public class PauseManager : MonoBehaviour
             }
         }
 
+    }
+
+    private void OpenPauseFromEscape()
+    {
+        if (currentState != UIState.Gameplay)
+        {
+            return;
+        }
+
+        UIState previousState = currentState;
+        OpenPauseFromGameplay();
+
+        if (previousState == UIState.Gameplay &&
+            currentState == UIState.Pause)
+        {
+            PlayPauseSfx(SfxId.NotebookOpen);
+        }
+    }
+
+    private void ClosePauseFromEscape()
+    {
+        if (currentState != UIState.Pause)
+        {
+            return;
+        }
+
+        UIState previousState = currentState;
+        OnContinuePressed();
+
+        if (previousState == UIState.Pause &&
+            currentState == UIState.Gameplay)
+        {
+            PlayPauseSfx(SfxId.NotebookClose);
+        }
     }
 
     public void OpenPauseFromGameplay()
@@ -97,6 +133,8 @@ public class PauseManager : MonoBehaviour
         {
             Debug.LogError("[PauseManager] PlayerInputHandler is NULL!");
         }
+
+        ApplyPauseCursorState();
     }
 
     public void OnContinuePressed()
@@ -107,6 +145,8 @@ public class PauseManager : MonoBehaviour
 
         if (playerInputHandler != null)
             playerInputHandler.SetInterrogating(false);
+
+        ApplyGameplayCursorState();
     }
 
     public void OnSaveButtonPressed()
@@ -168,6 +208,61 @@ public class PauseManager : MonoBehaviour
     {
         Time.timeScale = 1f;
         UnityEngine.SceneManagement.SceneManager.LoadScene(mainMenuSceneName);
+    }
+
+    private void ApplyPauseCursorState()
+    {
+        CancelPendingCursorRelock();
+
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+    }
+
+    private void ApplyGameplayCursorState()
+    {
+        CancelPendingCursorRelock();
+
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+
+        cursorRelockCoroutine = StartCoroutine(
+            ReapplyGameplayCursorState()
+        );
+    }
+
+    private IEnumerator ReapplyGameplayCursorState()
+    {
+        yield return null;
+
+        cursorRelockCoroutine = null;
+
+        if (currentState != UIState.Gameplay)
+        {
+            yield break;
+        }
+
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+    }
+
+    private void CancelPendingCursorRelock()
+    {
+        if (cursorRelockCoroutine == null)
+        {
+            return;
+        }
+
+        StopCoroutine(cursorRelockCoroutine);
+        cursorRelockCoroutine = null;
+    }
+
+    private static void PlayPauseSfx(SfxId sfxId)
+    {
+        AudioManager audioManager = AudioManager.Instance;
+        if (audioManager != null)
+        {
+            audioManager.PlaySfx2D(sfxId);
+        }
     }
 
     private void SetPanelsActive(bool pause, bool save, bool load, bool settings)

@@ -4,7 +4,8 @@ using UnityEngine;
 public class PlayerLook : MonoBehaviour
 {
     [SerializeField] private Transform _cameraHolder;
-    [SerializeField] private float _mouseSensitivity = 150f;
+    [SerializeField] private float _mouseSensitivity =
+        GameSettings.DefaultMouseSensitivity;
 
     private float _pitch;
     private Vector2 _lookInput;
@@ -12,9 +13,23 @@ public class PlayerLook : MonoBehaviour
     private bool _canLook = true; // Biến kiểm tra quyền xoay camera
     private Coroutine _resetPitchCoroutine;
 
+    private void Awake()
+    {
+        SetMouseSensitivity(GameSettings.MouseSensitivity);
+    }
+
     private void Start()
     {
         SetCursorState(true);
+    }
+
+    public void SetMouseSensitivity(float sensitivity)
+    {
+        _mouseSensitivity = Mathf.Clamp(
+            sensitivity,
+            GameSettings.MinimumMouseSensitivity,
+            GameSettings.MaximumMouseSensitivity
+        );
     }
 
     private void Update()
