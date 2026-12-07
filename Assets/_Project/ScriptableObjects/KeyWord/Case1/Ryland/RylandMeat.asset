@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: RYMEAT
   _itemName: Ryland meat
   _description: Stored inside the freezer at Ryland's apartment room
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 2e4f88270e810014faa5c92cdb80beb9, type: 3}
   _playerNote: 

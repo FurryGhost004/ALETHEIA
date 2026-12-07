@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: LIPILLOW
   _itemName: Richmal Pilllow
   _description: Located in Lizette's bedroom
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 664dc4f8b41635541964a8d540990f9c, type: 3}
   _playerNote: 

@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: RYPP2
   _itemName: Ryland papper cup 2
   _description: Stored inside the fridge at Ryland's apartment room
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 66cfb8992c12e544c83ca26a01462bb5, type: 3}
   _playerNote: 

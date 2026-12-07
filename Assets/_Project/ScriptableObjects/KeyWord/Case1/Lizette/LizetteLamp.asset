@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: LILAMP
   _itemName: Lizette  lamp
   _description: Located on the cabinet's drawer in Lizette's bedroom
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 3934f078c4b8dde499aa1e0fa858fed1, type: 3}
   _playerNote: 

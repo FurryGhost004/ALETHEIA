@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: LIROLL
   _itemName: Lizette roll
   _description: Stored on the topdrawer of the cabinet in Lizette's kitchen
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 4afc0cafbba68d0448b7a7721357ccdf, type: 3}
   _playerNote: 

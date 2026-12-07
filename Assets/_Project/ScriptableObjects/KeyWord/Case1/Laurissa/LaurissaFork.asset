@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: LAFORK
   _itemName: Laurissa fork
   _description: Located in Laurissa's bedroom
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: b4b3cfc773c3e784992f10ef5b65e533, type: 3}
   _playerNote: 

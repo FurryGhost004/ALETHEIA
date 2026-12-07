@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: LAPAN
   _itemName: Laurissa pan
   _description: Located on the stove in Laurissa's kitchen
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 2c4cfc983abd7e941b622f178b5517a5, type: 3}
   _playerNote: 

@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: LIAC
   _itemName: Lizette apple can
   _description: Stored inside the fridge at Lizette's apartment room
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 8ee58c2b7d2f2a14489c11b459ddf390, type: 3}
   _playerNote: 

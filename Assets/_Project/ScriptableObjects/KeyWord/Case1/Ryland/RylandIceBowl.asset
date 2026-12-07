@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: RYIB
   _itemName: Ryland ice bowl
   _description: Located at Ryland's living room
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: c126b40d454f97a49ae39c5e4c6d17bd, type: 3}
   _playerNote: 

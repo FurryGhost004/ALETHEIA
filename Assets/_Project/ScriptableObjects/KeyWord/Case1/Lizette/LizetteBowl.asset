@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: LIBOWL
   _itemName: Lizette bowl
   _description: Stored on the bottom drawer of the cabinet in Lizette's kitchen
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 147f8de4feddfba4483405ce2de2a15c, type: 3}
   _playerNote: 

@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: LIPT
   _itemName: Lizette pill tube
   _description: Located at the cabinet's bottom rack in Lizette's bedroom
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 4c69864bd27048d4f848b0ec17479c54, type: 3}
   _playerNote: 

@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: RYCHEESE
   _itemName: Ryland cheese
   _description: Stored inside the fridge at Ryland's apartment room
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 03d23dbd8dbc59540a0bead8ae77f6ac, type: 3}
   _playerNote: 

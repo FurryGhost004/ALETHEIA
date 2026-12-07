@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: LASTATUE
   _itemName: Laurissa statue
   _description: Located in Laurissa's living room
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 433bcd661ab3deb449aa03f80cbadff6, type: 3}
   _playerNote: 

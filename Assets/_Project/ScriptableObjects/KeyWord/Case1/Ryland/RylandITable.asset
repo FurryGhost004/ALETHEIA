@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: RYTABLE
   _itemName: Ryland table
   _description: Located at Ryland's living room
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: c053a134c831d48409cd047633cc5bc1, type: 3}
   _playerNote: 

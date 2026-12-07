@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: LIFE
   _itemName: Lizette Fried egg
   _description: Located on the pan in Lizette's kitchen
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 057d34b5f7c68b34d9e20a6c93011cd7, type: 3}
   _playerNote: 

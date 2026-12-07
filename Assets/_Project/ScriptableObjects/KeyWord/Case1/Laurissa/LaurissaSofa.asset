@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: LASOFA
   _itemName: Laurissa sofa
   _description: Located in Laurissa's living room
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: c404bba563c503141917bf9b35d44685, type: 3}
   _playerNote: 

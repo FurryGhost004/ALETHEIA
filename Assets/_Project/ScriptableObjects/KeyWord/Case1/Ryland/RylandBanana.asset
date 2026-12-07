@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: RYBANANA
   _itemName: Ryland banana
   _description: Stored inside the the fridge  in Ryland's kitchen
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 8516f0ea78c1eec44a4fdc261e3c9b57, type: 3}
   _playerNote: 

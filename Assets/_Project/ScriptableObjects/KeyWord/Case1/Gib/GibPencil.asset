@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: GIPENCIL
   _itemName: Gib pencil
   _description: Located on the top drawer of  tv's cabinet in Gib's bedroom
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 0d504e7f0a1ac294f9f50c799dddd058, type: 3}
   _playerNote: 

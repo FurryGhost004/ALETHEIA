@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: GIBK
   _itemName: Gib beer keg
   _description: Stored in the ice bowl in  Gib's bedroom
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 62ffd423b0850d745aa227ae1cafba42, type: 3}
   _playerNote: 

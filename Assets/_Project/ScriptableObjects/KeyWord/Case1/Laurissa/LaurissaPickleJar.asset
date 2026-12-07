@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: LAPJ
   _itemName: Richmal pickle jar
   _description: Stored inside the fridge at Richmal's apartment room
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 8bcbae97628630048b5c3554887ff0dd, type: 3}
   _playerNote: 

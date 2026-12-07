@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: GIS
   _itemName: Gib sausage
   _description: Stored inside the fridge at Gib's apartment room
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 52e06654260f7ff40983c6103c1f0663, type: 3}
   _playerNote: 

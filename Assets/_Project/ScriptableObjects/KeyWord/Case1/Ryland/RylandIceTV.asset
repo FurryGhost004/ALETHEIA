@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: RYTV
   _itemName: Ryland TV
   _description: Located at Ryland's living room
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: e2ed6c283c3d85b4eb74e332ac1a2ddd, type: 3}
   _playerNote: 

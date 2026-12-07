@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: LICOUCH
   _itemName: Lizette couch
   _description: 'Located in Lizzete''s living room '
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 59e070daf871b1b41897629c261d57fa, type: 3}
   _playerNote: 

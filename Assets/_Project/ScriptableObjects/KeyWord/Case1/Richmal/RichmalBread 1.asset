@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a13e220e0bebf4142a7c5d3711a6c42d, type: 3}
-  m_Name: GibToast
+  m_Name: RichmalBread 1
   m_EditorClassIdentifier: Assembly-CSharp::KeywordData
   _id: 
-  _keywordName: GITOAST
-  _itemName: Gib toast
-  _description: Stored inside the fridge at Gib's apartment room
-  _icon: {fileID: 0}
+  _keywordName: RIBREAD2
+  _itemName: Richmal bread 2
+  _description: Stored inside the freezer at Richmal's apartment room
+  _icon: {fileID: 21300000, guid: 7878101e1ab092a4ba60da1d1dd36a21, type: 3}
   _playerNote: 

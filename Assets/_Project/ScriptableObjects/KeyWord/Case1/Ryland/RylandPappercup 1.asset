@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: RYPC1
   _itemName: Ryland papper cup 1
   _description: Located on the table at Ryland's living room
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 9bd446f474fa33c4aaf44435fcea5a76, type: 3}
   _playerNote: 

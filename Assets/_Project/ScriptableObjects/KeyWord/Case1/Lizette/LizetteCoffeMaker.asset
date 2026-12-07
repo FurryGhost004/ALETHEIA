@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: LICM
   _itemName: Lizette coffe maker
   _description: 'Located on the table in Lizzete''s living room '
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 76c1b1fae981c214ab7d460771c92760, type: 3}
   _playerNote: 

@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: RYBK
   _itemName: Ryland beer keg
   _description: Store in the ice bowl at Ryland's living room
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 62ffd423b0850d745aa227ae1cafba42, type: 3}
   _playerNote: 

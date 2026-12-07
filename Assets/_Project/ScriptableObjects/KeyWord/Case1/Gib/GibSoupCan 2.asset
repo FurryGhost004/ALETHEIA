@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: GISC2
   _itemName: Gib soup can 2
   _description: Stored inside the fridge at Gib's apartment room
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 934735074439a974b806059cb5a5314f, type: 3}
   _playerNote: 

@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: LASNACK1
   _itemName: Laurissa snack
   _description: Located in Laurissa's bedroom
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 159cbccc5afadf34fab3c6429c612a0e, type: 3}
   _playerNote: 

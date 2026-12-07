@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: GIPillow
   _itemName: Gib plillow
   _description: Located on the bed in Gib's bedroom
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 71a11a7c9b4b08b4e8d38a883b4c26e6, type: 3}
   _playerNote: 
