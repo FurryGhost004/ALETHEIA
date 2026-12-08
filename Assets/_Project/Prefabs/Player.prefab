@@ -3090,6 +3090,7 @@ GameObject:
   - component: {fileID: 5329919150985566351}
   - component: {fileID: 2990055353301726115}
   - component: {fileID: 8333277701224734375}
+  - component: {fileID: 2693655705941284111}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -3213,6 +3214,9 @@ MonoBehaviour:
   _interactionLayer:
     serializedVersion: 2
     m_Bits: 128
+  _obstacleLayer:
+    serializedVersion: 2
+    m_Bits: 0
 --- !u!114 &8333277701224734375
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3227,3 +3231,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerLook
   _cameraHolder: {fileID: 7848276020440616271}
   _mouseSensitivity: 30
+--- !u!114 &2693655705941284111
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8053127656128274430}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c379ce766b64bb41b431064ef2d0658, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerFootstepAudio
+  _stepDistance: 1.2
+  _minimumMovementPerFrame: 0.001
+  _teleportDistanceThreshold: 2.5
+  _idleResetDelay: 0.3
+  _footstepSfx: 1
+  _volumeMultiplier: 1
