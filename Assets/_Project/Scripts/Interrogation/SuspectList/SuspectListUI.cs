@@ -18,6 +18,9 @@ public class SuspectListUI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI _txtDescription;
     [SerializeField] private Image _imgPortrait;
 
+    [Header("Player Note")]
+    [SerializeField] private TMP_InputField _inputNoteValue;
+
     [Header("Conviction Settings")]
     [SerializeField] private Button _btnConvict; // Kéo Btn_Convict vào đây
 
@@ -26,6 +29,14 @@ public class SuspectListUI : MonoBehaviour
 
     private void Awake()
     {
+        EnsureNoteInputField();
+
+        if (_inputNoteValue != null)
+        {
+            _inputNoteValue.restoreOriginalTextOnEscape = false;
+            _inputNoteValue.onEndEdit.AddListener(OnNoteEndEdit);
+        }
+
         if (_btnConvict != null)
         {
             _btnConvict.onClick.AddListener(OnConvictClicked);
@@ -39,8 +50,18 @@ public class SuspectListUI : MonoBehaviour
         RefreshList();
     }
 
+    private void OnDisable()
+    {
+        SaveSelectedSuspectNote();
+    }
+
     private void OnDestroy()
     {
+        if (_inputNoteValue != null)
+        {
+            _inputNoteValue.onEndEdit.RemoveListener(OnNoteEndEdit);
+        }
+
         if (_btnConvict != null)
         {
             _btnConvict.onClick.RemoveListener(OnConvictClicked);
@@ -82,6 +103,7 @@ public class SuspectListUI : MonoBehaviour
 
     private void OnSuspectSelected(SuspectData selectedData)
     {
+        SaveSelectedSuspectNote();
         _selectedSuspect = selectedData;
 
         if (_selectedSuspect == null)
@@ -100,6 +122,13 @@ public class SuspectListUI : MonoBehaviour
         {
             _imgPortrait.sprite = _selectedSuspect.Portrait;
             _imgPortrait.gameObject.SetActive(_selectedSuspect.Portrait != null);
+        }
+
+        if (_inputNoteValue != null)
+        {
+            _inputNoteValue.SetTextWithoutNotify(
+                _selectedSuspect.PlayerNote ?? string.Empty
+            );
         }
 
         // 2. Kích hoạt nút buộc tội Btn_Convict
@@ -161,6 +190,7 @@ public class SuspectListUI : MonoBehaviour
 
     private void ClearDetails()
     {
+        SaveSelectedSuspectNote();
         _selectedSuspect = null;
 
         if (_txtName != null) _txtName.text = string.Empty;
@@ -168,7 +198,30 @@ public class SuspectListUI : MonoBehaviour
         if (_txtHeight != null) _txtHeight.text = string.Empty;
         if (_txtDescription != null) _txtDescription.text = string.Empty;
         if (_imgPortrait != null) _imgPortrait.gameObject.SetActive(false);
+        if (_inputNoteValue != null)
+            _inputNoteValue.SetTextWithoutNotify(string.Empty);
 
         if (_btnConvict != null) _btnConvict.interactable = false;
+    }
+
+    private void EnsureNoteInputField()
+    {
+        if (_inputNoteValue == null)
+        {
+            _inputNoteValue = GetComponentInChildren<TMP_InputField>(true);
+        }
+    }
+
+    private void OnNoteEndEdit(string _)
+    {
+        SaveSelectedSuspectNote();
+    }
+
+    private void SaveSelectedSuspectNote()
+    {
+        if (_selectedSuspect != null && _inputNoteValue != null)
+        {
+            _selectedSuspect.PlayerNote = _inputNoteValue.text;
+        }
     }
 }

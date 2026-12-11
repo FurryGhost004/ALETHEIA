@@ -1,5 +1,4 @@
 ﻿using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class PlayerInteraction : MonoBehaviour
 {
@@ -13,23 +12,6 @@ public class PlayerInteraction : MonoBehaviour
         if (_camera == null)
         {
             _camera = Camera.main;
-        }
-    }
-
-    private void Update()
-    {
-        // Bấm phím E để tương tác nếu sự kiện Input Action chưa gán ở Unity Events
-        if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
-        {
-            TryInteract();
-        }
-    }
-
-    public void OnInteract(InputAction.CallbackContext context)
-    {
-        if (context.performed)
-        {
-            TryInteract();
         }
     }
 

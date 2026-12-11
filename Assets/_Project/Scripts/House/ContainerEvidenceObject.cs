@@ -26,6 +26,7 @@ public class ContainerEvidenceObject : Interactable
     private Collider _collider;
     private Camera _mainCamera;
     private EvidenceObject[] _childItems;
+    private PlayerInputHandler _playerInputHandler;
 
     private void Awake()
     {
@@ -38,6 +39,7 @@ public class ContainerEvidenceObject : Interactable
         }
 
         _childItems = GetComponentsInChildren<EvidenceObject>(true);
+        _playerInputHandler = Object.FindFirstObjectByType<PlayerInputHandler>();
     }
 
     public override void Interact()
@@ -124,10 +126,12 @@ public class ContainerEvidenceObject : Interactable
         bool isInspecting = true;
         while (isInspecting)
         {
+            bool gameplayInputBlocked = IsGameplayInputBlocked();
+
             // Cập nhật danh sách vật phẩm con bên trong
             _childItems = GetComponentsInChildren<EvidenceObject>();
 
-            if (Mouse.current != null)
+            if (!gameplayInputBlocked && Mouse.current != null)
             {
                 // Click chuột trái: Bắn Raycast để tương tác với Nắp hộp hoặc Vật phẩm bên trong
                 if (Mouse.current.leftButton.wasPressedThisFrame)
@@ -148,7 +152,7 @@ public class ContainerEvidenceObject : Interactable
             }
 
             // Bấm phím E hoặc Space để cất hộp đi (chỉ cho phép thoát NẾU ĐÃ NHẬT HẾT ĐỒ BÊN TRONG)
-            if (Keyboard.current != null)
+            if (!gameplayInputBlocked && Keyboard.current != null)
             {
                 bool isSpacePressed = Keyboard.current.spaceKey.wasPressedThisFrame;
                 bool isEPressed = Keyboard.current.eKey.wasPressedThisFrame;
@@ -252,4 +256,15 @@ public class ContainerEvidenceObject : Interactable
 
         return Vector3.zero;
     }
-}   
+
+    private bool IsGameplayInputBlocked()
+    {
+        if (_playerInputHandler == null)
+        {
+            _playerInputHandler = Object.FindFirstObjectByType<PlayerInputHandler>();
+        }
+
+        return _playerInputHandler != null &&
+               _playerInputHandler.IsInteractingOrUILocked;
+    }
+}
