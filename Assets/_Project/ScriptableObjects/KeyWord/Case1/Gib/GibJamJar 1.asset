@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: GIJJ1
   _itemName: Gib jam jar
   _description: Stored inside the fridge at Gib's apartment room
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 7203910505626ee49a7f59dea1601a66, type: 3}
   _playerNote: 

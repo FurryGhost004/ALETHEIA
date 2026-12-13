@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: LIKNIFE
   _itemName: Lizette knife
   _description: Stored on the topdrawer of the cabinet in Lizette's kitchen
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: e9ada7880fdc1e64c84d9f4146b377f8, type: 3}
   _playerNote: 

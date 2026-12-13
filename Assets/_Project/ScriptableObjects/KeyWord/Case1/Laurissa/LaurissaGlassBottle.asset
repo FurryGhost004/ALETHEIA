@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: LAGB
   _itemName: Laurissa glass bottle
   _description: Located in Laurissa's bedroom
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 9b0b4ad127a157a4094399a1d7c6a7ca, type: 3}
   _playerNote: 

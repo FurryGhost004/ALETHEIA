@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: GISNACK
   _itemName: Gib snack
   _description: Located at  Gib's bedroom
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 733686c981830894db6f8a6431a0ff1e, type: 3}
   _playerNote: 

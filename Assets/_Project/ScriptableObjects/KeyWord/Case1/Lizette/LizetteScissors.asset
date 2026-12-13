@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: LISCISSORS
   _itemName: Lizette  scissors
   _description: Located on the cabinet's drawer in Lizette's bedroom
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 3cee6925e980c594f8204d57a63ffdd9, type: 3}
   _playerNote: 

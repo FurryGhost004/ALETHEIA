@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: LISC2
   _itemName: Lizette soup can 2
   _description: Stored inside the fridge at Lizette's apartment room
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 58040f60d74e9ef4eb4f1515ee1d3fa0, type: 3}
   _playerNote: 

@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: GFAK
   _itemName: Gib first-aid kit
   _description: Located at the niddle rack of the tv's cabinet in Gib's bedroom
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: f1589d735d2627b4c84c0383a3fa7fdd, type: 3}
   _playerNote: 

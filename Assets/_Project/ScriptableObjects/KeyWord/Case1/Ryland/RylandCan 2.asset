@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: RYCAN2
   _itemName: Ryland can 2
   _description: Located on theTV's cabinet at Ryland's living room
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 822eb56b9d2b44842a903cab3a74bb0e, type: 3}
   _playerNote: 

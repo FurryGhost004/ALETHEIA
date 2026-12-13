@@ -18,7 +18,7 @@ public class CaseSelectUI : MonoBehaviour
         [Tooltip("3. Assign this case's preview Sprite in the Inspector.")]
         public Sprite previewImage;
 
-        [Tooltip("4. Change the scene name to load for this case. TEMPORARY placeholder — update when real scene names are finalized.")]
+        [Tooltip("4. Change the scene name to load for this case. TEMPORARY placeholder â€” update when real scene names are finalized.")]
         public string sceneName;
     }
 
@@ -61,6 +61,7 @@ public class CaseSelectUI : MonoBehaviour
 
 
     private int currentCaseIndex = 0;
+    private const int PlayableCaseIndex = 0;
 
     private void OnEnable()
     {
@@ -74,6 +75,7 @@ public class CaseSelectUI : MonoBehaviour
         {
             currentCaseIndex++;
             RefreshUI();
+            PlayPageTurnSfx();
         }
     }
 
@@ -83,11 +85,20 @@ public class CaseSelectUI : MonoBehaviour
         {
             currentCaseIndex--;
             RefreshUI();
+            PlayPageTurnSfx();
         }
     }
 
     public void StartSelectedCase()
     {
+        if (currentCaseIndex != PlayableCaseIndex)
+        {
+            Debug.LogWarning(
+                $"[CaseSelectUI] Case {currentCaseIndex + 1} is locked."
+            );
+            return;
+        }
+
         string sceneToLoad = cases[currentCaseIndex].sceneName;
         SceneManager.LoadScene(sceneToLoad);
     }
@@ -107,6 +118,25 @@ public class CaseSelectUI : MonoBehaviour
         if (Btn_PreviousCase != null) Btn_PreviousCase.SetActive(!isFirstCase);
         if (Btn_NextCase != null) Btn_NextCase.SetActive(!isLastCase);
 
-        if (Btn_StartCase != null) Btn_StartCase.SetActive(true);
+        if (Btn_StartCase != null)
+        {
+            Btn_StartCase.SetActive(true);
+
+            Button startCaseButton = Btn_StartCase.GetComponent<Button>();
+            if (startCaseButton != null)
+            {
+                startCaseButton.interactable =
+                    currentCaseIndex == PlayableCaseIndex;
+            }
+        }
+    }
+
+    private static void PlayPageTurnSfx()
+    {
+        AudioManager audioManager = AudioManager.Instance;
+        if (audioManager != null)
+        {
+            audioManager.PlaySfx2D(SfxId.PageTurn);
+        }
     }
 }

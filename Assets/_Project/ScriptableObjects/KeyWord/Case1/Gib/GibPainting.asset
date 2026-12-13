@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: GIPAINTING
   _itemName: Gib Painting
   _description: 'Hanged on the wall in Gib''s living  room '
-  _icon: {fileID: 21300000, guid: cf54a96877265c4479edf79424412d1f, type: 3}
+  _icon: {fileID: 21300000, guid: cad7c0eb7af4699488d3948fe8f4619e, type: 3}
   _playerNote: 

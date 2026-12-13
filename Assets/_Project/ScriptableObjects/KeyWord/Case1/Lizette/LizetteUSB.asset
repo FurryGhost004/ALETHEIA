@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: LIUSB
   _itemName: Lizette USB
   _description: Located at the cabinet's top rack in Lizette's bedroom
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 69d0ae7a49aacc44db5b60a04d3b28ba, type: 3}
   _playerNote: 

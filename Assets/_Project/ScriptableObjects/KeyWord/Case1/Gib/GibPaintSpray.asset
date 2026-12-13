@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: GIPS
   _itemName: Gib paint spray
   _description: Located on the tv's cabinet in Gib's bedroom
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 57877829b1110864ab2de62081cf7c74, type: 3}
   _playerNote: 

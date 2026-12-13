@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: LAFP
   _itemName: Laurissa flower pot
   _description: Located in Laurissa's living room
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 1fa6aadda49978d4187edbe878862994, type: 3}
   _playerNote: 

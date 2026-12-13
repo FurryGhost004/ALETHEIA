@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: RYSOFA
   _itemName: Ryland sofa
   _description: Located  at Ryland's living room
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 1571641d56e171344b9d0f33c179fb32, type: 3}
   _playerNote: 

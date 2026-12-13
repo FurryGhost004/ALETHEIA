@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: LACARPET
   _itemName: Laurissa carpet
   _description: Located in Laurissa's living room
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: cf53497f83c537c4db2efe86592199f7, type: 3}
   _playerNote: 

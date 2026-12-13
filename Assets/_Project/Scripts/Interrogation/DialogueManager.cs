@@ -154,6 +154,12 @@ public class DialogueManager : SingletonBase<DialogueManager>
 
         if (_typeCoroutine != null) StopCoroutine(_typeCoroutine);
         _typeCoroutine = StartCoroutine(TypewriterRoutine(line.Content));
+
+        DialogueAudioPlayer.Instance?.HandleDialogueAudio(
+        line.AudioClip,
+        line.LoopAudio,
+        line.AudioVolume
+    );
     }
 
     private IEnumerator TypewriterRoutine(string text)

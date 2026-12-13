@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: LASD
   _itemName: Laurissa soft drink
   _description: Located in Laurissa's bedroom
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 848e62db81bb2744686faeae8591fd57, type: 3}
   _playerNote: 

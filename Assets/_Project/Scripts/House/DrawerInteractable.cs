@@ -18,6 +18,12 @@ public class DrawerInteractable : Interactable
     [SerializeField] private float _openSpeed = 3f;
     [SerializeField] private DrawerSlideDirection _slideDirection = DrawerSlideDirection.LocalForward;
 
+    [Header("Interaction SFX")]
+    [SerializeField] private SfxId _openSfxId = SfxId.None;
+    [SerializeField] private SfxId _closeSfxId = SfxId.None;
+    [SerializeField, Range(0f, 2f)] private float _sfxVolumeMultiplier = 1f;
+    [SerializeField, Range(0.5f, 2f)] private float _sfxPitchMultiplier = 1f;
+
     private bool _isOpen;
     private bool _isMoving;
     private Vector3 _closedPosition;
@@ -39,6 +45,28 @@ public class DrawerInteractable : Interactable
         StartCoroutine(SlideDrawerRoutine(targetPosition));
     }
 
+    private void PlayInteractionSfx()
+    {
+        SfxId sfxId = _isOpen ? _openSfxId : _closeSfxId;
+        if (sfxId == SfxId.None)
+        {
+            return;
+        }
+
+        AudioManager audioManager = AudioManager.Instance;
+        if (audioManager == null)
+        {
+            return;
+        }
+
+        audioManager.PlaySfx3D(
+            sfxId,
+            transform.position,
+            _sfxVolumeMultiplier,
+            _sfxPitchMultiplier
+        );
+    }
+
     private Vector3 GetDirectionVector(DrawerSlideDirection direction)
     {
         return direction switch
@@ -56,14 +84,25 @@ public class DrawerInteractable : Interactable
     private IEnumerator SlideDrawerRoutine(Vector3 targetPosition)
     {
         _isMoving = true;
+        bool hasTriggeredSfx = false;
 
         while (Vector3.Distance(transform.localPosition, targetPosition) > 0.001f)
         {
+            Vector3 previousPosition = transform.localPosition;
+
             transform.localPosition = Vector3.Lerp(
                 transform.localPosition,
                 targetPosition,
                 Time.deltaTime * _openSpeed
             );
+
+            if (!hasTriggeredSfx &&
+                Vector3.SqrMagnitude(previousPosition - transform.localPosition) > 0.00000001f)
+            {
+                hasTriggeredSfx = true;
+                PlayInteractionSfx();
+            }
+
             yield return null;
         }
 

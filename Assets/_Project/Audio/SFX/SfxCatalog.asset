@@ -1,0 +1,155 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6f227fb0fbb5f24ba998da5690b0540, type: 3}
+  m_Name: SfxCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::SfxCatalog
+  _entries:
+  - _id: 1
+    _clips:
+    - {fileID: 8300000, guid: 2022e916ae8dece4699c362ef3691030, type: 3}
+    - {fileID: 8300000, guid: dbe70b25dcb69354e9f58c45f42df9df, type: 3}
+    - {fileID: 8300000, guid: 51147f1495b3c634794b85f784a52be9, type: 3}
+    - {fileID: 8300000, guid: 2b9df395b18928945a1e95b4058f3d5b, type: 3}
+    - {fileID: 8300000, guid: 5841753db3f7ddf43a88b1283459c936, type: 3}
+    _volume: 1
+    _minimumPitch: 0.95
+    _maximumPitch: 1.05
+    _minimumDistance: 1
+    _maximumDistance: 12
+  - _id: 2
+    _clips:
+    - {fileID: 8300000, guid: dd69e61d117b79e4cb57948011ae3c3e, type: 3}
+    _volume: 0.8
+    _minimumPitch: 0.97
+    _maximumPitch: 1.03
+    _minimumDistance: 1
+    _maximumDistance: 12
+  - _id: 3
+    _clips:
+    - {fileID: 8300000, guid: 7d958eb1214e0c64795e89d67effafc3, type: 3}
+    _volume: 0.8
+    _minimumPitch: 0.97
+    _maximumPitch: 1.03
+    _minimumDistance: 1
+    _maximumDistance: 12
+  - _id: 17
+    _clips:
+    - {fileID: 8300000, guid: 79e3fe516df3ddd49b05142fa0ab0b7c, type: 3}
+    _volume: 1
+    _minimumPitch: 0.97
+    _maximumPitch: 1.03
+    _minimumDistance: 1
+    _maximumDistance: 12
+  - _id: 18
+    _clips:
+    - {fileID: 8300000, guid: c9ca15980e1a1314cb3429130533fa83, type: 3}
+    _volume: 1
+    _minimumPitch: 0.97
+    _maximumPitch: 1.03
+    _minimumDistance: 1
+    _maximumDistance: 12
+  - _id: 19
+    _clips:
+    - {fileID: 8300000, guid: f546c1250a26e2043b67fc3f87356706, type: 3}
+    _volume: 1
+    _minimumPitch: 0.97
+    _maximumPitch: 1.03
+    _minimumDistance: 1
+    _maximumDistance: 12
+  - _id: 20
+    _clips:
+    - {fileID: 8300000, guid: 26427ab2e7fd424469398ca5adab37cb, type: 3}
+    _volume: 1
+    _minimumPitch: 0.97
+    _maximumPitch: 1.03
+    _minimumDistance: 1
+    _maximumDistance: 12
+  - _id: 8
+    _clips:
+    - {fileID: 8300000, guid: a28a4f7748fb44341aeb8570388f5407, type: 3}
+    _volume: 1
+    _minimumPitch: 0.97
+    _maximumPitch: 1.03
+    _minimumDistance: 1
+    _maximumDistance: 12
+  - _id: 9
+    _clips:
+    - {fileID: 8300000, guid: 5735281f637443a4b986615848190bf3, type: 3}
+    _volume: 1
+    _minimumPitch: 0.97
+    _maximumPitch: 1.03
+    _minimumDistance: 1
+    _maximumDistance: 12
+  - _id: 6
+    _clips:
+    - {fileID: 8300000, guid: f0ae7fb53ca070141bb75e3145d43e3b, type: 3}
+    _volume: 1
+    _minimumPitch: 0.97
+    _maximumPitch: 1.03
+    _minimumDistance: 1
+    _maximumDistance: 12
+  - _id: 7
+    _clips:
+    - {fileID: 8300000, guid: 0ce4278ccc9c4104e9a87946f68d5205, type: 3}
+    _volume: 1
+    _minimumPitch: 0.97
+    _maximumPitch: 1.03
+    _minimumDistance: 1
+    _maximumDistance: 12
+  - _id: 5
+    _clips:
+    - {fileID: 8300000, guid: 027cf05fcbd66e34a820c7e6e577e006, type: 3}
+    _volume: 1
+    _minimumPitch: 0.97
+    _maximumPitch: 1.03
+    _minimumDistance: 1
+    _maximumDistance: 12
+  - _id: 4
+    _clips:
+    - {fileID: 8300000, guid: f479b40a7c2bcdc48b65260b53ce43fa, type: 3}
+    _volume: 1
+    _minimumPitch: 0.97
+    _maximumPitch: 1.03
+    _minimumDistance: 1
+    _maximumDistance: 12
+  - _id: 12
+    _clips:
+    - {fileID: 8300000, guid: a0ac3b8d7b0cf254695630b355932f96, type: 3}
+    _volume: 1
+    _minimumPitch: 0.97
+    _maximumPitch: 1.03
+    _minimumDistance: 1
+    _maximumDistance: 12
+  - _id: 13
+    _clips:
+    - {fileID: 8300000, guid: f4a04d8d3dbb13842aaabfaae7192c2b, type: 3}
+    _volume: 1
+    _minimumPitch: 0.97
+    _maximumPitch: 1.03
+    _minimumDistance: 1
+    _maximumDistance: 12
+  - _id: 14
+    _clips:
+    - {fileID: 8300000, guid: 9d791533236cbba4ba5411c38730e5ae, type: 3}
+    _volume: 1
+    _minimumPitch: 0.97
+    _maximumPitch: 1.03
+    _minimumDistance: 1
+    _maximumDistance: 12
+  - _id: 15
+    _clips:
+    - {fileID: 8300000, guid: 6c5084a99ccac154d92f0b277c2b7109, type: 3}
+    _volume: 1
+    _minimumPitch: 0.97
+    _maximumPitch: 1.03
+    _minimumDistance: 1
+    _maximumDistance: 12

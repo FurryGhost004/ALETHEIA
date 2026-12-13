@@ -14,7 +14,8 @@ public class CourtTrialController : MonoBehaviour
         TopicSelection,
         EvidenceSelection,
         ResultDialogueSuccess,
-        ResultDialogueFail
+        ResultDialogueFail,
+        ResultDialogueOutOfHealth // Thẩm phán nói khi hết lượt/chọn sai quá số lần
     }
 
     public static SuspectData ConvictedSuspect { get; set; }
@@ -44,6 +45,11 @@ public class CourtTrialController : MonoBehaviour
     [Header("--- HEALTH / PENALTY CONFIG (SLIDER) ---")]
     [SerializeField] private int _maxHealth = 3;
     [SerializeField] private Slider _healthSlider;
+    [Tooltip("Lời thoại của Thẩm phán khi người chơi chọn sai hết số lần trước khi quay về hiện trường")]
+    [SerializeField] private DialogueDatabase _judgeOutOfHealthDialogue;
+    [Tooltip("Tự động chuyển về màn khám phá sau khi Thẩm phán nói xong. Tắt nếu muốn hiện Panel Kết Quả và bấm nút về.")]
+    [SerializeField] private bool _autoReturnToExplorationOnOutOfHealth = true;
+
     private int _currentHealth;
 
     [Header("--- FINAL RESULT PANEL ---")]
@@ -93,7 +99,8 @@ public class CourtTrialController : MonoBehaviour
         {
             if (_currentState == TrialState.IntroDialogue ||
                 _currentState == TrialState.ResultDialogueSuccess ||
-                _currentState == TrialState.ResultDialogueFail)
+                _currentState == TrialState.ResultDialogueFail ||
+                _currentState == TrialState.ResultDialogueOutOfHealth)
             {
                 OnClickNextDialogue();
             }
@@ -199,10 +206,16 @@ public class CourtTrialController : MonoBehaviour
         }
         else
         {
+            // Trừ máu trước; nếu hết máu thì để thẩm phán nói xong rồi mới xử lý thua & về hiện trường
+            TakeDamage(1);
+            if (_currentHealth <= 0)
+            {
+                StartJudgeOutOfHealthDialogue();
+                return;
+            }
+
             _currentState = TrialState.ResultDialogueFail;
             SwitchCamera(CameraView.Suspect);
-
-            TakeDamage(1);
 
             string suspectName = (ConvictedSuspect != null) ? ConvictedSuspect.NpcName : "Nghi phạm";
 
@@ -217,17 +230,43 @@ public class CourtTrialController : MonoBehaviour
         }
     }
 
+    private void StartJudgeOutOfHealthDialogue()
+    {
+        if (_judgeOutOfHealthDialogue != null && _judgeOutOfHealthDialogue.Lines != null && _judgeOutOfHealthDialogue.Lines.Count > 0)
+        {
+            _currentState = TrialState.ResultDialogueOutOfHealth;
+            _currentResultIndex = 0;
+
+            SwitchCamera(CameraView.Judge);
+            if (_panelTopic != null) _panelTopic.SetActive(false);
+            if (_panelEvidence != null) _panelEvidence.SetActive(false);
+            if (_panelFinalResult != null) _panelFinalResult.SetActive(false);
+            if (_panelDialogue != null) _panelDialogue.SetActive(true);
+
+            ShowDialogueLine(_judgeOutOfHealthDialogue, _currentResultIndex, "Thẩm Phán");
+        }
+        else
+        {
+            FinishOutOfHealthAndReturn();
+        }
+    }
+
+    private void FinishOutOfHealthAndReturn()
+    {
+        OnTrialLose();
+
+        if (_autoReturnToExplorationOnOutOfHealth)
+        {
+            ReturnToExplorationScene();
+        }
+    }
+
     private void TakeDamage(int damage)
     {
         _currentHealth -= damage;
         if (_currentHealth < 0) _currentHealth = 0;
 
         UpdateHealthUI();
-
-        if (_currentHealth <= 0)
-        {
-            OnTrialLose();
-        }
     }
 
     private void UpdateHealthUI()
@@ -240,7 +279,8 @@ public class CourtTrialController : MonoBehaviour
 
     public void OnClickNextDialogue()
     {
-        if (_currentHealth <= 0) return;
+        // Chỉ chặn khi đang ở trạng thái hội thoại nhưng không phải thoại thẩm phán lúc hết lượt
+        if (_currentHealth <= 0 && _currentState != TrialState.ResultDialogueOutOfHealth) return;
 
         switch (_currentState)
         {
@@ -280,6 +320,19 @@ public class CourtTrialController : MonoBehaviour
                     ShowTopicSelection();
                 }
                 break;
+
+            case TrialState.ResultDialogueOutOfHealth:
+                _currentResultIndex++;
+                if (_judgeOutOfHealthDialogue != null && _judgeOutOfHealthDialogue.Lines != null &&
+                    _currentResultIndex < _judgeOutOfHealthDialogue.Lines.Count)
+                {
+                    ShowDialogueLine(_judgeOutOfHealthDialogue, _currentResultIndex, "Thẩm Phán");
+                }
+                else
+                {
+                    FinishOutOfHealthAndReturn();
+                }
+                break;
         }
     }
 
@@ -299,7 +352,6 @@ public class CourtTrialController : MonoBehaviour
         }
     }
 
-    // Chỉ cần bật Panel Kết Quả lên, việc điền số liệu đã có ResultUIController lo
     private void ShowFinalResultPanel()
     {
         if (_panelDialogue != null) _panelDialogue.SetActive(false);
@@ -317,27 +369,22 @@ public class CourtTrialController : MonoBehaviour
 
     private void OnTrialLose()
     {
-        // 1. Ghi nhận thua và kiểm tra xem đã quá 3 lần chưa
-        bool isGameOverFinal = TimeManager.Instance.RegisterLoss();
+        bool isGameOverFinal = TimeManager.Instance != null && TimeManager.Instance.RegisterLoss();
 
-        // 2. Chuyển thời gian sang ngày hôm sau lúc 10:00 sáng
         if (TimeManager.Instance != null)
         {
             int nextDay = TimeManager.Instance.CurrentDay + 1;
             TimeManager.Instance.SetTimeAndDay(nextDay, 10, 0);
         }
 
-        // 3. Hiện bảng kết quả chung
         ShowFinalResultPanel();
 
         if (isGameOverFinal)
         {
             Debug.Log("[CourtTrial] Đã thua đủ 3 lần! Game Over vĩnh viễn.");
-            return;
         }
     }
 
-    // --- HÀM GÁN VÀO NÚT BẤM TRÊN BẢNG KẾT QUẢ ĐỂ QUAY VỀ MÀN CHƠI CŨ ---
     public void ReturnToExplorationScene()
     {
         string targetScene = TimeManager.LastExplorationScene;

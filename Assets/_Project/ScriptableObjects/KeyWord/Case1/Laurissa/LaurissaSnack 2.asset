@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: LASNACK2
   _itemName: Laurissa snack 2
   _description: Stored inside the fridge at Laurissa's apartment room
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 159cbccc5afadf34fab3c6429c612a0e, type: 3}
   _playerNote: 

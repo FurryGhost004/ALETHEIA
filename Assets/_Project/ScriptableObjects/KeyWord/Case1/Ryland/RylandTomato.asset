@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: RYTOMATO
   _itemName: Ryland tomato
   _description: Stored inside the fridge at Ryland's apartment room
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 023ae00c69f353e498fb8c9ee94ade3d, type: 3}
   _playerNote: 

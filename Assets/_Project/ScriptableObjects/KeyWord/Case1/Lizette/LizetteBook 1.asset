@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: LIBOOK 1
   _itemName: Lizette book 1
   _description: Located on the middle rack of bookself in Lizette bedroom
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 8e695c099b5fc3c4692dd006c6ca0f88, type: 3}
   _playerNote: 

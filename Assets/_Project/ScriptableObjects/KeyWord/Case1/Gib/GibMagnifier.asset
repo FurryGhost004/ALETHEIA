@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: GIM
   _itemName: Gib magnifier
   _description: Located on the top drawer of  tv's cabinet in Gib's bedroom
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: c752c62df844295499efd617950324f3, type: 3}
   _playerNote: 

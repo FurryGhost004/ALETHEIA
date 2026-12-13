@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: GICB
   _itemName: Gib ceramic bottle
   _description: Stored at the wine's cabinet in Gib's bedroom
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 9ad48f2ad8408604f96a3009145e8d68, type: 3}
   _playerNote: 

@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: LACM
   _itemName: Laurissa coffe maker
   _description: Located in Laurissa's living room
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 76c1b1fae981c214ab7d460771c92760, type: 3}
   _playerNote: 

@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: LALETTER
   _itemName: Laurissa letter
   _description: Located in Laurissa's bedroom
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 5c7661ec64c9e9b408a72f0cc167e5c2, type: 3}
   _playerNote: 

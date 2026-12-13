@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: RYMIRROR
   _itemName: Ryland mirror
   _description: Located on the wall at Ryland's bedroom
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 5d9d4cb0d6fee54409ea42c80a9ce511, type: 3}
   _playerNote: 

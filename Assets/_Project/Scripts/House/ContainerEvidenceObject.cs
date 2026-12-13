@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -17,6 +18,7 @@ public class ContainerEvidenceObject : Interactable
     [SerializeField] private float _moveDuration = GameConstants.DEFAULT_MOVE_DURATION;
     [SerializeField] private float _distanceFromCamera = GameConstants.DEFAULT_CAMERA_DISTANCE;
     [SerializeField] private float _rotateSensitivity = 5f;
+    [SerializeField] private bool _showChildItemsImmediatelyWhenInspected = true;
 
     [Header("References")]
     [SerializeField] private PlayerLook _playerLook;
@@ -25,7 +27,7 @@ public class ContainerEvidenceObject : Interactable
     private bool _isUnlocked;
     private Collider _collider;
     private Camera _mainCamera;
-    private EvidenceObject[] _childItems;
+    private readonly List<EvidenceObject> _childItems = new List<EvidenceObject>();
 
     private void Awake()
     {
@@ -34,17 +36,17 @@ public class ContainerEvidenceObject : Interactable
 
         if (_playerLook == null)
         {
-            _playerLook = Object.FindFirstObjectByType<PlayerLook>();
+            _playerLook = FindFirstObjectByType<PlayerLook>();
         }
 
-        _childItems = GetComponentsInChildren<EvidenceObject>(true);
+        CacheChildItems();
     }
 
     public override void Interact()
     {
         if (_isInteracted) return;
 
-        // 1. Kiểm tra khóa (nếu rương cần chìa khóa)
+        // 1. Kiểm tra khóa (nếu rương/hộp cần chìa khóa)
         if (_isLocked && !_isUnlocked)
         {
             if (KeyManager.Instance != null && KeyManager.Instance.HasKey(_requiredKeyId))
@@ -67,6 +69,7 @@ public class ContainerEvidenceObject : Interactable
         }
 
         _isInteracted = true;
+        InteractPromptUI.Instance?.Hide();
 
         if (_collider != null)
         {
@@ -85,9 +88,11 @@ public class ContainerEvidenceObject : Interactable
 
         Transform mainCamTransform = _mainCamera.transform;
 
-        // 2. Khóa xoay camera, mở con trỏ chuột tự do
+        // 2. Khóa xoay camera, mở con trỏ chuột tự do và ẩn prompt E
+        InteractPromptUI.Instance?.Hide();
         if (_playerLook != null)
         {
+            _playerLook.SetCanLook(false);
             _playerLook.SetCursorLocked(false);
             _playerLook.ResetPitchSmooth(_moveDuration);
         }
@@ -100,12 +105,14 @@ public class ContainerEvidenceObject : Interactable
 
         Vector3 centerOffset = GetLocalCenterOffset();
 
-        // GIAI ĐOẠN 1: Hộp bay mượt mà ra giữa màn hình trước mặt camera
+        // GIAI ĐOẠN 1: Hộp bay mượt mà ra trước mặt camera
         float elapsedTime = 0f;
         while (elapsedTime < _moveDuration)
         {
+            if (mainCamTransform == null) yield break;
+
             elapsedTime += Time.deltaTime;
-            float t = Mathf.SmoothStep(0f, 1f, elapsedTime / _moveDuration);
+            float t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsedTime / _moveDuration));
 
             Vector3 targetCenterPos = mainCamTransform.position + mainCamTransform.forward * _distanceFromCamera;
             Vector3 targetPivotPos = targetCenterPos - transform.TransformVector(centerOffset);
@@ -120,19 +127,33 @@ public class ContainerEvidenceObject : Interactable
             KeywordManager.Instance.UnlockKeyword(_boxKeywordData);
         }
 
-        // GIAI ĐOẠN 2: Vòng lặp khi hộp đang ở giữa màn hình
+        // Bật sẵn đồ vật con ngay khi hộp lên (nếu cấu hình bật sẵn)
+        if (_showChildItemsImmediatelyWhenInspected)
+        {
+            SetChildItemsActive(true);
+        }
+
+        // GIAI ĐOẠN 2: Vòng lặp khi hộp đang ở trước mặt camera
         bool isInspecting = true;
         while (isInspecting)
         {
-            // Cập nhật danh sách vật phẩm con bên trong
-            _childItems = GetComponentsInChildren<EvidenceObject>();
+            if (mainCamTransform == null) yield break;
 
             if (Mouse.current != null)
             {
-                // Click chuột trái: Bắn Raycast để tương tác với Nắp hộp hoặc Vật phẩm bên trong
+                // Click chuột trái: Ưu tiên nhặt vật phẩm con qua CollectItem(), hoặc mở nắp hộp
                 if (Mouse.current.leftButton.wasPressedThisFrame)
                 {
                     TryClickInteraction();
+
+                    // Chờ 1 frame để Unity hoàn tất Destroy() nếu vừa nhặt trúng món đồ con
+                    yield return null;
+
+                    if (GetRemainingItemCount() == 0)
+                    {
+                        isInspecting = false;
+                        break;
+                    }
                 }
 
                 // Giữ chuột phải: Xoay hộp quan sát các góc độ
@@ -147,7 +168,7 @@ public class ContainerEvidenceObject : Interactable
                 }
             }
 
-            // Bấm phím E hoặc Space để cất hộp đi (chỉ cho phép thoát NẾU ĐÃ NHẬT HẾT ĐỒ BÊN TRONG)
+            // Bấm phím E hoặc Space: Chỉ cho phép thoát nếu đã thu thập hết toàn bộ đồ con
             if (Keyboard.current != null)
             {
                 bool isSpacePressed = Keyboard.current.spaceKey.wasPressedThisFrame;
@@ -155,21 +176,17 @@ public class ContainerEvidenceObject : Interactable
 
                 if (isSpacePressed || isEPressed)
                 {
-                    if (_childItems.Length == 0)
+                    if (GetRemainingItemCount() == 0)
                     {
-                        isInspecting = false; // Đã nhặt hết đồ -> Thoát vòng lặp
+                        isInspecting = false;
+                    }
+                    else if (ThinkingFeatureUI.Instance != null)
+                    {
+                        ThinkingFeatureUI.Instance.ShowThinking("Vẫn còn vật phẩm bên trong hộp chưa thu thập...");
                     }
                     else
                     {
-                        // Nhắc nhở người chơi vẫn còn đồ trong hộp chưa nhặt hết
-                        if (ThinkingFeatureUI.Instance != null)
-                        {
-                            ThinkingFeatureUI.Instance.ShowThinking("Vẫn còn vật phẩm bên trong hộp chưa thu thập...");
-                        }
-                        else
-                        {
-                            Debug.Log("[Container] Vẫn còn vật phẩm bên trong hộp chưa thu thập hết.");
-                        }
+                        Debug.Log("[Container] Vẫn còn vật phẩm bên trong hộp chưa thu thập hết.");
                     }
                 }
             }
@@ -181,19 +198,21 @@ public class ContainerEvidenceObject : Interactable
             yield return null;
         }
 
-        // GIAI ĐOẠN 3: Người chơi đã bấm E/Space sau khi nhặt hết đồ -> Khóa lại chuột và xóa chiếc hộp
+        // GIAI ĐOẠN 3: Đã tương tác & nhặt hết đồ -> Khôi phục điều khiển và xóa hộp
         if (_playerLook != null)
         {
             _playerLook.SetCursorLocked(true);
+            _playerLook.SetCanLook(true);
         }
 
-        Debug.Log($"[ContainerEvidenceObject] Đã cất hộp thành công: {gameObject.name}");
+        Debug.Log($"[ContainerEvidenceObject] Đã thu thập hết đồ, hộp biến mất: {gameObject.name}");
         Destroy(gameObject);
     }
 
     private void TryClickInteraction()
     {
-        if (_mainCamera == null) return;
+        if (_mainCamera == null) _mainCamera = Camera.main;
+        if (_mainCamera == null || Mouse.current == null) return;
 
         Vector2 mousePos = Mouse.current.position.ReadValue();
         Ray ray = _mainCamera.ScreenPointToRay(mousePos);
@@ -202,38 +221,83 @@ public class ContainerEvidenceObject : Interactable
 
         if (Physics.Raycast(ray, out RaycastHit hit, 100f, ~0, QueryTriggerInteraction.Collide))
         {
-            Interactable interactable = hit.collider.GetComponentInParent<Interactable>();
-            if (interactable != null)
+            Debug.Log($"[Container Raycast] Hit: {hit.collider.name}");
+
+            // 1. Ưu tiên click trúng vật phẩm bên trong hộp -> Nhặt luôn qua CollectItem()
+            EvidenceObject item = hit.collider.GetComponentInParent<EvidenceObject>();
+            if (item != null && item.gameObject != gameObject)
             {
-                if (interactable == this) return;
+                item.CollectItem();
+                return;
+            }
 
-                // Nếu click trúng nắp hộp (shelfbox_2) hoặc script mở nắp
-                if (hit.collider.gameObject.name.Contains("shelfbox_2") || hit.collider.GetComponent<FlapDoorInteractable>() != null)
+            // 2. Nếu click trúng nắp hộp (shelfbox_2) hoặc FlapDoorInteractable -> Mở nắp và bật đồ con
+            FlapDoorInteractable flapDoor = hit.collider.GetComponentInParent<FlapDoorInteractable>();
+            bool isLidHit = hit.collider.gameObject.name.Contains("shelfbox_2") || flapDoor != null;
+
+            if (isLidHit)
+            {
+                if (flapDoor != null)
                 {
-                    interactable.Interact();
-                    SetChildItemsActive(true);
-                    return;
+                    flapDoor.Interact();
+                }
+                else
+                {
+                    Interactable lidInteractable = hit.collider.GetComponentInParent<Interactable>();
+                    if (lidInteractable != null && lidInteractable != this)
+                    {
+                        lidInteractable.Interact();
+                    }
                 }
 
-                // Nếu click trúng vật phẩm bên trong
-                EvidenceObject item = hit.collider.GetComponentInParent<EvidenceObject>();
-                if (item != null)
-                {
-                    item.CollectItem();
-                }
+                SetChildItemsActive(true);
             }
         }
     }
 
-    private void SetChildItemsActive(bool isActive)
+    private void CacheChildItems()
     {
-        EvidenceObject[] allChildren = GetComponentsInChildren<EvidenceObject>(true);
-        foreach (var item in allChildren)
+        _childItems.Clear();
+        EvidenceObject[] foundItems = GetComponentsInChildren<EvidenceObject>(true);
+        foreach (EvidenceObject item in foundItems)
         {
             if (item != null && item.gameObject != gameObject)
             {
-                item.gameObject.SetActive(isActive);
+                _childItems.Add(item);
             }
+        }
+    }
+
+    private int GetRemainingItemCount()
+    {
+        int count = 0;
+        for (int i = _childItems.Count - 1; i >= 0; i--)
+        {
+            EvidenceObject item = _childItems[i];
+            if (item == null || item.gameObject == null)
+            {
+                _childItems.RemoveAt(i);
+            }
+            else
+            {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    private void SetChildItemsActive(bool isActive)
+    {
+        for (int i = _childItems.Count - 1; i >= 0; i--)
+        {
+            EvidenceObject item = _childItems[i];
+            if (item == null || item.gameObject == null)
+            {
+                _childItems.RemoveAt(i);
+                continue;
+            }
+
+            item.gameObject.SetActive(isActive);
         }
     }
 
@@ -252,4 +316,4 @@ public class ContainerEvidenceObject : Interactable
 
         return Vector3.zero;
     }
-}   
+}

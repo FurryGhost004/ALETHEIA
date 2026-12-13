@@ -16,3 +16,7 @@ MonoBehaviour:
   - _characterName: Justime
     _characterPortrait: {fileID: 0}
     _content: Hmmm.......
+    _animationTriggers: []
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1

@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: GIPT2
   _itemName: Gib pill tube 2
   _description: Located on the tv's cabinet in Gib's bedroom
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 135dd92e6e3cdb641b6e3281f6c778d1, type: 3}
   _playerNote: 

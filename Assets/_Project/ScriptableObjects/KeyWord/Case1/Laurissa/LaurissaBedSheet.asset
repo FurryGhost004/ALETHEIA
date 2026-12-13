@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: LABS
   _itemName: Laurissa bed sheet
   _description: Located in Laurissa's bedroom
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 308767e43d4909b449c3b00bbfde2cfc, type: 3}
   _playerNote: 

@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: LACC2
   _itemName: Laurissa coffe cup 2
   _description: Stored on the cabinet in Laurissa's kitchen
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: ef0560863cef8fe46af0222670e3df3a, type: 3}
   _playerNote: 

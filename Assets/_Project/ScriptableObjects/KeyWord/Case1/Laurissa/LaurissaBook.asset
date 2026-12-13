@@ -16,5 +16,5 @@ MonoBehaviour:
   _keywordName: LABOOK
   _itemName: Laurissa book
   _description: Located in Laurissa's bedroom
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 60de80e5ba000b1479bc8fe60750221c, type: 3}
   _playerNote: 
