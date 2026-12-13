@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a13e220e0bebf4142a7c5d3711a6c42d, type: 3}
   m_Name: SebastianPainting
   m_EditorClassIdentifier: Assembly-CSharp::KeywordData
-  _id: 020
+  _id: seb_08
   _keywordName: SEP
   _itemName: Sebastian Painting
   _description: 'Hanged on the wall in Sebastian''s room '

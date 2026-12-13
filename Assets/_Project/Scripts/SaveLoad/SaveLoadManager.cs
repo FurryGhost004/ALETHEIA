@@ -57,28 +57,34 @@ public class SaveLoadManager : SingletonBase<SaveLoadManager>
                 if (!string.IsNullOrEmpty(s.NpcId))
                     data.InteractedNpcIds.Add(s.NpcId);
         }
-        // TODO: data.InteractedEvidenceIds = ... (chờ file quản lý vật chứng cố định)
+        // Vật chứng cố định: KHÔNG cần lưu — Duy xác nhận Load lại thì vật cố định giữ nguyên.
+        // Danh sách vật chứng trong Notebook = keyword đã mở khóa → đã lưu ở Req 5.
 
         // ── Req 4: Đã kết tội những ai ──────────────────────────────────
         // KHÔNG gom ở đây — SaveConviction() đã ghi realtime khi người chơi bấm Convict.
 
         // ── Req 5: Keyword đã mở khóa ────────────────────────────────────
-        // KeywordManager.Instance.UnlockedKeywords đã có sẵn (IReadOnlyList<KeywordData>).
-        // Lấy Id từ mỗi item — KeywordData.Id xác nhận từ dòng 26-27 KeywordManager.cs.
-        // Lưu ý: UnlockKeyword() tự sync sang PlayerInventory (dòng 44-47 KeywordManager.cs).
+        // Lưu bằng KeywordData.SaveKey (Id, nếu trống thì KeywordName) — vì nhiều asset đang để trống Id.
+        // Lưu ý: UnlockKeyword() tự sync sang PlayerInventory.
         if (KeywordManager.Instance != null)
         {
             data.CollectedKeywordIds = new System.Collections.Generic.List<string>();
             foreach (KeywordData kw in KeywordManager.Instance.UnlockedKeywords)
-                if (kw != null && !string.IsNullOrEmpty(kw.Id))
-                    data.CollectedKeywordIds.Add(kw.Id);
+            {
+                if (kw == null) continue;
+
+                if (string.IsNullOrEmpty(kw.SaveKey))
+                {
+                    Debug.LogWarning($"[SaveLoad] Keyword '{kw.name}' trống cả Id lẫn KeywordName → KHÔNG lưu được.");
+                    continue;
+                }
+                data.CollectedKeywordIds.Add(kw.SaveKey);
+            }
         }
-        // *** YÊU CẦU THỊNH: thêm _allKeywords catalog + GetKeywordById() vào KeywordManager.cs
-        // để Load side có thể resolve ID → KeywordData và gọi UnlockKeyword() lại.
 
         // ── Req 6: Player's Note của từng nghi phạm ───────────────────────
-        // TODO: data.SuspectNotes = SuspectListUI.Instance.GetAllSuspectNotes();
-        //   GetAllSuspectNotes() trả về List<SuspectNoteEntry>, mỗi entry = {SuspectId, NoteText}
+        // KHÔNG gom ở đây — SuspectListUI gọi AddSuspectNote() ngay khi người chơi bấm Enter,
+        // nên data.SuspectNotes đã được cập nhật liên tục.
 
         _currentSaveData = data;
         SaveSystem.Instance.SaveData(data);
@@ -141,11 +147,24 @@ public class SaveLoadManager : SingletonBase<SaveLoadManager>
             {
                 KeywordData kw = KeywordManager.Instance.GetKeywordById(id);
                 if (kw != null) KeywordManager.Instance.UnlockKeyword(kw);
+                else Debug.LogWarning($"[SaveLoad] Không tìm thấy keyword '{id}' trong _allKeywords của KeywordManager.");
+            }
+
+            // Req 7: Ghi chú vật chứng — trả về đúng KeywordData.PlayerNote,
+            // NotebookDetailUI.DisplayDetails() tự đọc ra khi mở Notebook.
+            foreach (EvidenceNoteEntry entry in data.EvidenceNotes)
+            {
+                KeywordData kw = KeywordManager.Instance.GetKeywordById(entry.KeywordKey);
+                if (kw != null) kw.PlayerNote = entry.Note;
             }
         }
 
-        // Req 6: TODO sau khi có SuspectItemUI.cs
-        // Req 2: EvidenceObject tự xử lý trong Awake/Start — xem EvidenceObject.cs
+        // Req 6: Không cần làm gì ở đây — SuspectListUI tự đọc GetSuspectNotes()
+        //        mỗi khi chọn nghi phạm (OnEnable → RefreshList → OnSuspectSelected).
+        // Req 2: EvidenceObject tự xử lý trong Start() — xem EvidenceObject.cs
+        //
+        // ⚠ THỨ TỰ GỌI: RestoreState() phải chạy TRƯỚC Start() của các object trong scene
+        //   (EvidenceObject, DayEvidenceEventManager đều đọc dữ liệu đã khôi phục trong Start()).
         // Vị trí player: TODO sau khi có PlayerController
     }
 
@@ -159,7 +178,7 @@ public class SaveLoadManager : SingletonBase<SaveLoadManager>
     ///
     /// Cách thêm vào EvidenceObject.cs (cuối InspectRoutine, trước Destroy):
     ///   if (SaveLoadManager.Instance != null)
-    ///       SaveLoadManager.Instance.NotifyEvidenceDestroyed(_evidenceId);
+    ///       SaveLoadManager.Instance.NotifyEvidenceDestroyed(EvidenceId);
     ///   Destroy(gameObject);
     /// </summary>
     public void NotifyEvidenceDestroyed(string evidenceId)
@@ -171,6 +190,62 @@ public class SaveLoadManager : SingletonBase<SaveLoadManager>
             data.DestroyedEvidenceIds.Add(evidenceId);
 
         _currentSaveData = data;
+    }
+
+    /// <summary>
+    /// Req 7 — Ghi chú vật chứng. Gọi bởi NotebookDetailUI.SavePlayerNote().
+    /// Mỗi vật chứng chỉ có 1 ghi chú (ô nhập sửa được) → ghi đè nội dung cũ.
+    /// Ghi vào RAM, xuống ổ đĩa ở lần Save Case kế tiếp.
+    /// </summary>
+    public void SetEvidenceNote(string keywordKey, string note)
+    {
+        if (string.IsNullOrEmpty(keywordKey)) return;
+
+        SaveData data = _currentSaveData ?? new SaveData();
+
+        EvidenceNoteEntry entry = data.EvidenceNotes.Find(e => e.KeywordKey == keywordKey);
+        if (entry == null)
+        {
+            entry = new EvidenceNoteEntry { KeywordKey = keywordKey };
+            data.EvidenceNotes.Add(entry);
+        }
+
+        entry.Note = note ?? string.Empty;
+        _currentSaveData = data;
+    }
+
+    /// <summary>
+    /// Req 6 — Thêm 1 ghi chú cho nghi phạm. Mỗi lần người chơi bấm Enter gọi 1 lần.
+    /// Tự tạo SaveData nếu chưa có (trường hợp chơi mới, chưa Save/Load lần nào).
+    /// </summary>
+    public void AddSuspectNote(string suspectId, string note)
+    {
+        if (string.IsNullOrEmpty(suspectId) || string.IsNullOrWhiteSpace(note)) return;
+
+        SaveData data = _currentSaveData ?? new SaveData();
+
+        SuspectNoteEntry entry = data.SuspectNotes.Find(e => e.SuspectId == suspectId);
+        if (entry == null)
+        {
+            entry = new SuspectNoteEntry { SuspectId = suspectId };
+            data.SuspectNotes.Add(entry);
+        }
+
+        entry.Notes.Add(note.Trim());
+        _currentSaveData = data;
+    }
+
+    /// <summary>
+    /// Req 6 — Lấy toàn bộ ghi chú của 1 nghi phạm theo đúng thứ tự đã gõ.
+    /// Trả về danh sách rỗng (không trả null) nếu chưa có ghi chú nào.
+    /// </summary>
+    public IReadOnlyList<string> GetSuspectNotes(string suspectId)
+    {
+        if (_currentSaveData == null || string.IsNullOrEmpty(suspectId))
+            return new List<string>();
+
+        SuspectNoteEntry entry = _currentSaveData.SuspectNotes.Find(e => e.SuspectId == suspectId);
+        return entry != null ? entry.Notes : new List<string>();
     }
 
     /// <summary>

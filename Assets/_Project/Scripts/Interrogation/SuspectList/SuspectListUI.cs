@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -21,6 +21,11 @@ public class SuspectListUI : MonoBehaviour
     [Header("Conviction Settings")]
     [SerializeField] private Button _btnConvict; // Kéo Btn_Convict vào đây
 
+    [Header("Player's Note (Req 6)")]
+    [SerializeField] private TMP_InputField _inputNote;     // Ô nhập ghi chú — Line Type phải là Multi Line Submit
+    [SerializeField] private Transform _noteListParent;     // Object NoteList (có Vertical Layout Group)
+    [SerializeField] private TextMeshProUGUI _notePrefab;   // Prefab PF_NoteLine — 1 dòng ghi chú
+
     private readonly List<SuspectItemUI> _spawnedItems = new List<SuspectItemUI>();
     private SuspectData _selectedSuspect; // Quản lý nghi phạm đang được chọn
 
@@ -30,6 +35,11 @@ public class SuspectListUI : MonoBehaviour
         {
             _btnConvict.onClick.AddListener(OnConvictClicked);
             _btnConvict.interactable = false; // Mặc định khóa nút khi chưa chọn nghi phạm
+        }
+
+        if (_inputNote != null)
+        {
+            _inputNote.onSubmit.AddListener(OnNoteSubmitted);
         }
     }
 
@@ -44,6 +54,11 @@ public class SuspectListUI : MonoBehaviour
         if (_btnConvict != null)
         {
             _btnConvict.onClick.RemoveListener(OnConvictClicked);
+        }
+
+        if (_inputNote != null)
+        {
+            _inputNote.onSubmit.RemoveListener(OnNoteSubmitted);
         }
     }
 
@@ -116,6 +131,9 @@ public class SuspectListUI : MonoBehaviour
                 _spawnedItems[i].SetSelected(_spawnedItems[i].Data == selectedData);
             }
         }
+
+        // 4. Hiện ghi chú của nghi phạm vừa chọn (Req 6)
+        RefreshNoteDisplay();
     }
 
     private void OnConvictClicked()
@@ -170,5 +188,50 @@ public class SuspectListUI : MonoBehaviour
         if (_imgPortrait != null) _imgPortrait.gameObject.SetActive(false);
 
         if (_btnConvict != null) _btnConvict.interactable = false;
+
+        // Req 6: xóa ghi chú đang hiển thị khi không còn nghi phạm nào được chọn
+        ClearNoteDisplay();
+        if (_inputNote != null) _inputNote.text = string.Empty;
+    }
+
+    // ─────────────────────────────────────────────────────────────────────
+    // Req 6 — PLAYER'S NOTE
+    // ─────────────────────────────────────────────────────────────────────
+
+    private void OnNoteSubmitted(string text)
+    {
+        if (_selectedSuspect == null || string.IsNullOrWhiteSpace(text)) return;
+        if (SaveLoadManager.Instance == null) return;
+
+        SaveLoadManager.Instance.AddSuspectNote(_selectedSuspect.NpcId, text);
+
+        _inputNote.text = string.Empty;
+        _inputNote.ActivateInputField(); // Giữ con trỏ trong ô để gõ tiếp
+        RefreshNoteDisplay();
+    }
+
+    private void RefreshNoteDisplay()
+    {
+        ClearNoteDisplay();
+
+        if (_selectedSuspect == null || SaveLoadManager.Instance == null) return;
+        if (_notePrefab == null || _noteListParent == null) return;
+
+        IReadOnlyList<string> notes = SaveLoadManager.Instance.GetSuspectNotes(_selectedSuspect.NpcId);
+        for (int i = 0; i < notes.Count; i++)
+        {
+            TextMeshProUGUI line = Instantiate(_notePrefab, _noteListParent);
+            line.text = notes[i];
+        }
+    }
+
+    private void ClearNoteDisplay()
+    {
+        if (_noteListParent == null) return;
+
+        for (int i = _noteListParent.childCount - 1; i >= 0; i--)
+        {
+            Destroy(_noteListParent.GetChild(i).gameObject);
+        }
     }
 }

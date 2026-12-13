@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a13e220e0bebf4142a7c5d3711a6c42d, type: 3}
   m_Name: LizetteKnife
   m_EditorClassIdentifier: Assembly-CSharp::KeywordData
-  _id: 
+  _id: liz_15
   _keywordName: LIKNIFE
   _itemName: Lizette knife
   _description: Stored on the topdrawer of the cabinet in Lizette's kitchen

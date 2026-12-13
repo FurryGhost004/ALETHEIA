@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a13e220e0bebf4142a7c5d3711a6c42d, type: 3}
   m_Name: SterlingDiffuserVase
   m_EditorClassIdentifier: Assembly-CSharp::KeywordData
-  _id: 035
+  _id: ste_24
   _keywordName: STDVASE
   _itemName: Sterling diffuser vase
   _description: Located on the offering tray in Sterlings's room

@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 [CreateAssetMenu(fileName = "NewKeywordData", menuName = "DetectiveGame/Keyword Data")]
 public class KeywordData : ScriptableObject
@@ -14,6 +14,10 @@ public class KeywordData : ScriptableObject
 
     public string Id => _id;
     public string KeywordName => _keywordName;
+
+    // Khóa dùng cho Save/Load: ưu tiên _id, nếu trống thì dùng _keywordName (ví dụ "LABANANA").
+    // Nhờ vậy keyword chưa điền Id vẫn lưu/tải được, Duy không phải nhập thêm.
+    public string SaveKey => string.IsNullOrEmpty(_id) ? _keywordName : _id;
 
     // Thuộc tính lấy Tên vật phẩm (Nếu để trống _itemName sẽ tự động lấy _keywordName)
     public string ItemName => string.IsNullOrEmpty(_itemName) ? _keywordName : _itemName;
