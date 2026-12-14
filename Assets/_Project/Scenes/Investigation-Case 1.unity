@@ -22765,8 +22765,8 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 0.52
-  m_Range: 1.37
+  m_Intensity: 1.03
+  m_Range: 5.16
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -22807,7 +22807,7 @@ Light:
   m_Lightmapping: 4
   m_LightShadowCasterMode: 0
   m_AreaSize: {x: 1, y: 1}
-  m_BounceIntensity: 1
+  m_BounceIntensity: 1.08
   m_ColorTemperature: 6570
   m_UseColorTemperature: 0
   m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
@@ -208820,7 +208820,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1539378876834706518, guid: 12c158cd60ab54249a20580a5b587510, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -4.8253202
+      value: -4.7962
       objectReference: {fileID: 0}
     - target: {fileID: 1539378876834706518, guid: 12c158cd60ab54249a20580a5b587510, type: 3}
       propertyPath: m_LocalPosition.y
@@ -215133,7 +215133,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1030992332, guid: abc00000000003906270597115057518, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.021
+      value: 0.023
       objectReference: {fileID: 0}
     - target: {fileID: 1030992332, guid: abc00000000003906270597115057518, type: 3}
       propertyPath: m_LocalRotation.w
