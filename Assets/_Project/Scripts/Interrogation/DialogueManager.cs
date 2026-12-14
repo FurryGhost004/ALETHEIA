@@ -28,6 +28,7 @@ public class DialogueManager : SingletonBase<DialogueManager>
     // Tham chiếu tới PlayerMovement và PlayerLook để khóa/mở điều khiển
     private PlayerMovement _playerMovement;
     private PlayerLook _playerLook;
+    private PlayerInputHandler _playerInputHandler;
 
     public bool IsInDialogue { get; private set; }
 
@@ -38,6 +39,7 @@ public class DialogueManager : SingletonBase<DialogueManager>
         // Tự động tìm PlayerMovement và PlayerLook trong Scene khi khởi động
         _playerMovement = UnityEngine.Object.FindFirstObjectByType<PlayerMovement>();
         _playerLook = UnityEngine.Object.FindFirstObjectByType<PlayerLook>();
+        _playerInputHandler = UnityEngine.Object.FindFirstObjectByType<PlayerInputHandler>();
     }
 
     private void Start() { }
@@ -45,6 +47,7 @@ public class DialogueManager : SingletonBase<DialogueManager>
     private void Update()
     {
         if (!IsInDialogue) return;
+        if (IsGameplayInputBlocked()) return;
 
         if (Keyboard.current != null && (Keyboard.current.spaceKey.wasPressedThisFrame || Mouse.current.leftButton.wasPressedThisFrame))
         {
@@ -154,6 +157,12 @@ public class DialogueManager : SingletonBase<DialogueManager>
 
         if (_typeCoroutine != null) StopCoroutine(_typeCoroutine);
         _typeCoroutine = StartCoroutine(TypewriterRoutine(line.Content));
+
+        DialogueAudioPlayer.Instance?.HandleDialogueAudio(
+        line.AudioClip,
+        line.LoopAudio,
+        line.AudioVolume
+    );
     }
 
     private IEnumerator TypewriterRoutine(string text)
@@ -193,5 +202,16 @@ public class DialogueManager : SingletonBase<DialogueManager>
         callback?.Invoke();
 
         EventBus.Publish(new DialogueEndedEvent());
+    }
+
+    private bool IsGameplayInputBlocked()
+    {
+        if (_playerInputHandler == null)
+        {
+            _playerInputHandler = UnityEngine.Object.FindFirstObjectByType<PlayerInputHandler>();
+        }
+
+        return _playerInputHandler != null &&
+               _playerInputHandler.IsInteractingOrUILocked;
     }
 }

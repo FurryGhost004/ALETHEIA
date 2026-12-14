@@ -18,6 +18,12 @@ public class FlapDoorInteractable : Interactable
     [Header("Custom Settings (If FlapDirection = CustomAxis)")]
     [SerializeField] private Vector3 _customRotationAxis = Vector3.right;
 
+    [Header("Interaction SFX")]
+    [SerializeField] private SfxId _openSfxId = SfxId.None;
+    [SerializeField] private SfxId _closeSfxId = SfxId.None;
+    [SerializeField, Range(0f, 2f)] private float _sfxVolumeMultiplier = 1f;
+    [SerializeField, Range(0.5f, 2f)] private float _sfxPitchMultiplier = 1f;
+
     private bool _isOpen;
     private bool _isRotating;
     private Quaternion _closedRotation;
@@ -43,6 +49,28 @@ public class FlapDoorInteractable : Interactable
         StartCoroutine(RotateFlapRoutine(targetRotation));
     }
 
+    private void PlayInteractionSfx()
+    {
+        SfxId sfxId = _isOpen ? _openSfxId : _closeSfxId;
+        if (sfxId == SfxId.None)
+        {
+            return;
+        }
+
+        AudioManager audioManager = AudioManager.Instance;
+        if (audioManager == null)
+        {
+            return;
+        }
+
+        audioManager.PlaySfx3D(
+            sfxId,
+            transform.position,
+            _sfxVolumeMultiplier,
+            _sfxPitchMultiplier
+        );
+    }
+
     private Vector3 GetRotationAxis()
     {
         return _flapDirection switch
@@ -57,14 +85,25 @@ public class FlapDoorInteractable : Interactable
     private IEnumerator RotateFlapRoutine(Quaternion targetRotation)
     {
         _isRotating = true;
+        bool hasTriggeredSfx = false;
 
         while (Quaternion.Angle(transform.localRotation, targetRotation) > 0.01f)
         {
+            Quaternion previousRotation = transform.localRotation;
+
             transform.localRotation = Quaternion.Slerp(
                 transform.localRotation,
                 targetRotation,
                 Time.deltaTime * _openSpeed
             );
+
+            if (!hasTriggeredSfx &&
+                Quaternion.Angle(previousRotation, transform.localRotation) > 0.0001f)
+            {
+                hasTriggeredSfx = true;
+                PlayInteractionSfx();
+            }
+
             yield return null;
         }
 

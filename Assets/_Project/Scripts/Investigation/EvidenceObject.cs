@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -8,8 +8,13 @@ public class EvidenceObject : Interactable
     [SerializeField] private KeywordData _keywordData;
     [SerializeField] private DialogueDatabase _collectDialogue; // Dialogue hiển thị khi nhặt/tương tác vật phẩm
     [SerializeField] private bool _destroyOnCollected = true; // True: Soi/Xoay/Phá hủy | False: Cố định
-    [SerializeField] private string _evidenceId; // ID duy nhất — Duy điền trong Inspector
-    public string EvidenceId => _evidenceId;
+    [Tooltip("Chỉ điền khi vật KHÔNG có Keyword Data (vd: shelfbox) hoặc 2 vật dùng chung 1 Keyword Data. Để trống thì tự lấy khóa của Keyword Data.")]
+    [SerializeField] private string _evidenceId;
+
+    // ID dùng cho Save/Load: ưu tiên _evidenceId → nếu trống thì lấy SaveKey của _keywordData
+    public string EvidenceId =>
+        !string.IsNullOrEmpty(_evidenceId) ? _evidenceId
+        : (_keywordData != null ? _keywordData.SaveKey : null);
 
     [Header("Inspect Settings")]
     [SerializeField] private float _moveDuration = GameConstants.DEFAULT_MOVE_DURATION;
@@ -23,6 +28,7 @@ public class EvidenceObject : Interactable
     private bool _hasClickedHotspot; // Đánh dấu đã click trúng điểm Hotspot (vết máu) chưa
     private Collider _collider;
     private Camera _mainCamera;
+    private PlayerInputHandler _playerInputHandler;
 
     private void Awake()
     {
@@ -34,6 +40,7 @@ public class EvidenceObject : Interactable
         }
 
         _mainCamera = Camera.main;
+        _playerInputHandler = FindFirstObjectByType<PlayerInputHandler>();
 
         // Lắng nghe sự kiện từ tất cả các Hotspot con (nếu có)
         InspectionHotspot[] childHotspots = GetComponentsInChildren<InspectionHotspot>();
@@ -46,11 +53,19 @@ public class EvidenceObject : Interactable
     private void Start()
     {
         // Req 2 Load: nếu vật phẩm này đã bị destroy trong lần chơi trước → tự hủy ngay
-        if (_destroyOnCollected && !string.IsNullOrEmpty(_evidenceId)
-            && SaveLoadManager.Instance != null)
+        // (Unity hủy luôn cả object con — vd: shelfbox kéo theo shoe/knife, Duy đã xác nhận)
+        string id = EvidenceId;
+
+        if (_destroyOnCollected && string.IsNullOrEmpty(id))
+        {
+            Debug.LogWarning($"[EvidenceObject] '{gameObject.name}' không có Evidence Id lẫn Keyword Data → sẽ xuất hiện lại sau khi Load.", this);
+            return;
+        }
+
+        if (_destroyOnCollected && SaveLoadManager.Instance != null)
         {
             SaveData saved = SaveLoadManager.Instance.CurrentSaveData;
-            if (saved != null && saved.DestroyedEvidenceIds.Contains(_evidenceId))
+            if (saved != null && saved.DestroyedEvidenceIds.Contains(id))
             {
                 Destroy(gameObject);
             }
@@ -134,7 +149,9 @@ public class EvidenceObject : Interactable
         bool isInspecting = true;
         while (isInspecting)
         {
-            if (Mouse.current != null)
+            bool gameplayInputBlocked = IsGameplayInputBlocked();
+
+            if (!gameplayInputBlocked && Mouse.current != null)
             {
                 // Nhấp chuột trái để kiểm tra Hotspot (vết máu)
                 if (Mouse.current.leftButton.wasPressedThisFrame)
@@ -158,7 +175,7 @@ public class EvidenceObject : Interactable
             transform.position = targetCenterPos - transform.TransformVector(centerOffset);
 
             // Bấm Space / E để thoát
-            if (Keyboard.current != null)
+            if (!gameplayInputBlocked && Keyboard.current != null)
             {
                 bool isSpacePressed = Keyboard.current.spaceKey.wasPressedThisFrame;
                 bool isEPressed = Keyboard.current.eKey.wasPressedThisFrame;
@@ -196,7 +213,7 @@ public class EvidenceObject : Interactable
         }
 
         Debug.Log($"{GameConstants.LOG_EVIDENCE_COLLECTED}{gameObject.name}");
-        if (SaveLoadManager.Instance != null) SaveLoadManager.Instance.NotifyEvidenceDestroyed(_evidenceId);
+        if (SaveLoadManager.Instance != null) SaveLoadManager.Instance.NotifyEvidenceDestroyed(EvidenceId);
         Destroy(gameObject);
     }
 
@@ -251,7 +268,7 @@ public class EvidenceObject : Interactable
 
         // 3. Log và xóa vật phẩm khỏi hộp
         Debug.Log($"{GameConstants.LOG_EVIDENCE_COLLECTED}{gameObject.name}");
-        if (SaveLoadManager.Instance != null) SaveLoadManager.Instance.NotifyEvidenceDestroyed(_evidenceId);
+        if (SaveLoadManager.Instance != null) SaveLoadManager.Instance.NotifyEvidenceDestroyed(EvidenceId);
         Destroy(gameObject);
     }
 
@@ -269,5 +286,16 @@ public class EvidenceObject : Interactable
         }
 
         return Vector3.zero;
+    }
+
+    private bool IsGameplayInputBlocked()
+    {
+        if (_playerInputHandler == null)
+        {
+            _playerInputHandler = FindFirstObjectByType<PlayerInputHandler>();
+        }
+
+        return _playerInputHandler != null &&
+               _playerInputHandler.IsInteractingOrUILocked;
     }
 }

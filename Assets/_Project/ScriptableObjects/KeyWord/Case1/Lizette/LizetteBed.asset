@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a13e220e0bebf4142a7c5d3711a6c42d, type: 3}
   m_Name: LizetteBed
   m_EditorClassIdentifier: Assembly-CSharp::KeywordData
-  _id: 
+  _id: liz_04
   _keywordName: LIBED
   _itemName: Lizette bed
   _description: Located in Lizette's bedroom
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 2b0acf75177f02c42943e2963e2517d1, type: 3}
   _playerNote: 

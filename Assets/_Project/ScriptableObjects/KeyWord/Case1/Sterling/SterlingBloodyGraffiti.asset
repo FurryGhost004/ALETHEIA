@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a13e220e0bebf4142a7c5d3711a6c42d, type: 3}
   m_Name: SterlingBloodyGraffiti
   m_EditorClassIdentifier: Assembly-CSharp::KeywordData
-  _id: 041
+  _id: ste_15
   _keywordName: STBG
   _itemName: Sterling Bloody Graffiti
   _description: Written on the wall of Sterlinngs's roo,

@@ -13,6 +13,9 @@ public class SuspectData : ScriptableObject
     [TextArea(3, 5)]
     [SerializeField] private string _description;
 
+    [TextArea(2, 4)]
+    [SerializeField] private string _playerNote;
+
     [Header("Conviction Settings")]
     [SerializeField] private bool _isCulprit; // Tích true nếu đây là hung thủ thật sự
     [SerializeField] private GameObject _suspect3DPrefab; // Prefab mô hình 3D của nghi phạm
@@ -32,5 +35,14 @@ public class SuspectData : ScriptableObject
     public string Height => _height;
     public string Description => _description; // Khai báo dạng Property để tránh lỗi method group
     public bool IsCulprit => _isCulprit;
+
+    public string PlayerNote
+    {
+        get => _runtimeNote ?? _playerNote;
+        set => _runtimeNote = value;
+    }
+
+    [System.NonSerialized]
+    private string _runtimeNote;
 
 }

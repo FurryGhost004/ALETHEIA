@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a13e220e0bebf4142a7c5d3711a6c42d, type: 3}
   m_Name: LizetteJamJar
   m_EditorClassIdentifier: Assembly-CSharp::KeywordData
-  _id: 
+  _id: liz_14
   _keywordName: LIJJ
   _itemName: Lizette jam jar
   _description: Stored inside the fridge at Lizette's apartment room
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 29b0ebb3af17c8c4abe3dd6a8c36e3af, type: 3}
   _playerNote: 

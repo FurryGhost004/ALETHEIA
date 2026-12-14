@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a13e220e0bebf4142a7c5d3711a6c42d, type: 3}
   m_Name: LizetteUSB
   m_EditorClassIdentifier: Assembly-CSharp::KeywordData
-  _id: 
+  _id: liz_42
   _keywordName: LIUSB
   _itemName: Lizette USB
   _description: Located at the cabinet's top rack in Lizette's bedroom
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 69d0ae7a49aacc44db5b60a04d3b28ba, type: 3}
   _playerNote: 

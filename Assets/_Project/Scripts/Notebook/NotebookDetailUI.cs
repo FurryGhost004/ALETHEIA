@@ -1,4 +1,4 @@
-﻿using TMPro;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -19,14 +19,41 @@ public class NotebookDetailUI : MonoBehaviour
 
     private void Awake()
     {
+        EnsureNoteInputField();
+
+        if (_inputNoteValue != null)
+        {
+            _inputNoteValue.restoreOriginalTextOnEscape = false;
+            _inputNoteValue.onEndEdit.AddListener(OnNoteEndEdit);
+        }
+
         if (_btnSaveNote != null)
         {
             _btnSaveNote.onClick.AddListener(SavePlayerNote);
         }
     }
 
+    private void OnDisable()
+    {
+        SavePlayerNote();
+    }
+
+    private void OnDestroy()
+    {
+        if (_inputNoteValue != null)
+        {
+            _inputNoteValue.onEndEdit.RemoveListener(OnNoteEndEdit);
+        }
+
+        if (_btnSaveNote != null)
+        {
+            _btnSaveNote.onClick.RemoveListener(SavePlayerNote);
+        }
+    }
+
     public void DisplayDetails(KeywordData data)
     {
+        SavePlayerNote();
         _currentSelectedKeyword = data;
 
         if (_currentSelectedKeyword == null)
@@ -47,8 +74,21 @@ public class NotebookDetailUI : MonoBehaviour
         // Hiển thị ghi chú của người chơi đã nhập trước đó
         if (_inputNoteValue != null)
         {
-            _inputNoteValue.text = data.PlayerNote;
+            _inputNoteValue.SetTextWithoutNotify(data.PlayerNote ?? string.Empty);
         }
+    }
+
+    private void EnsureNoteInputField()
+    {
+        if (_inputNoteValue == null)
+        {
+            _inputNoteValue = GetComponentInChildren<TMP_InputField>(true);
+        }
+    }
+
+    private void OnNoteEndEdit(string _)
+    {
+        SavePlayerNote();
     }
 
     public void SavePlayerNote()
@@ -56,19 +96,27 @@ public class NotebookDetailUI : MonoBehaviour
         if (_currentSelectedKeyword != null && _inputNoteValue != null)
         {
             _currentSelectedKeyword.PlayerNote = _inputNoteValue.text;
+
+            // Req 7: ghi chú trên KeywordData chỉ sống trong phiên chơi → đưa vào SaveData để còn sau khi tắt game
+            if (SaveLoadManager.Instance != null)
+            {
+                SaveLoadManager.Instance.SetEvidenceNote(_currentSelectedKeyword.SaveKey, _inputNoteValue.text);
+            }
+
             Debug.Log($"[Notebook] Đã lưu ghi chú cho {_currentSelectedKeyword.KeywordName}: '{_inputNoteValue.text}'");
         }
     }
 
     public void ClearDetails()
     {
+        SavePlayerNote();
         _currentSelectedKeyword = null;
         if (_txtEvidenceName != null) _txtEvidenceName.text = string.Empty;
         if (_txtKeywordValue != null) _txtKeywordValue.text = string.Empty;
         if (_txtLocationValue != null) _txtLocationValue.text = string.Empty;
         if (_txtSizeValue != null) _txtSizeValue.text = string.Empty;
         if (_txtDescriptionValue != null) _txtDescriptionValue.text = string.Empty;
-        if (_inputNoteValue != null) _inputNoteValue.text = string.Empty;
+        if (_inputNoteValue != null) _inputNoteValue.SetTextWithoutNotify(string.Empty);
     }
     // Thêm vào script chi tiết Bằng chứng khi Player nhấn nút "Trình Bằng Chứng"
     public void OnClickPresentEvidence()

@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a13e220e0bebf4142a7c5d3711a6c42d, type: 3}
   m_Name: RylandBeerKeg
   m_EditorClassIdentifier: Assembly-CSharp::KeywordData
-  _id: 
+  _id: ryl_03
   _keywordName: RYBK
   _itemName: Ryland beer keg
   _description: Store in the ice bowl at Ryland's living room
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 62ffd423b0850d745aa227ae1cafba42, type: 3}
   _playerNote: 

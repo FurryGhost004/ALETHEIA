@@ -26,7 +26,14 @@ public class PlayerInputHandler : MonoBehaviour
 
     private void Update()
     {
-        bool isTyping = IsTypingInInputField();
+        TMP_InputField focusedInputField = GetFocusedInputField();
+        bool isTyping = focusedInputField != null;
+
+        if (isTyping)
+        {
+            HandlePointerClickOutsideInputField(focusedInputField);
+            isTyping = focusedInputField.isFocused;
+        }
 
         if (isTyping && !_wasTypingInInputField)
         {
@@ -162,14 +169,60 @@ public class PlayerInputHandler : MonoBehaviour
 
     private bool IsTypingInInputField()
     {
+        return GetFocusedInputField() != null;
+    }
+
+    private TMP_InputField GetFocusedInputField()
+    {
         if (EventSystem.current == null)
-            return false;
+            return null;
 
         GameObject selectedObject = EventSystem.current.currentSelectedGameObject;
         if (selectedObject == null)
-            return false;
+            return null;
 
         TMP_InputField inputField = selectedObject.GetComponentInParent<TMP_InputField>();
-        return inputField != null && inputField.isFocused;
+        return inputField != null && inputField.isFocused ? inputField : null;
+    }
+
+    private void HandlePointerClickOutsideInputField(TMP_InputField inputField)
+    {
+        if (inputField == null || Mouse.current == null ||
+            !Mouse.current.leftButton.wasPressedThisFrame)
+        {
+            return;
+        }
+
+        RectTransform inputRect = inputField.transform as RectTransform;
+        if (inputRect == null)
+            return;
+
+        Camera eventCamera = null;
+        Canvas canvas = inputField.GetComponentInParent<Canvas>();
+        if (canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay)
+        {
+            eventCamera = canvas.worldCamera;
+        }
+
+        Vector2 pointerPosition = Mouse.current.position.ReadValue();
+        if (RectTransformUtility.RectangleContainsScreenPoint(
+                inputRect,
+                pointerPosition,
+                eventCamera))
+        {
+            return;
+        }
+
+        inputField.DeactivateInputField();
+
+        if (EventSystem.current != null)
+        {
+            GameObject selectedObject = EventSystem.current.currentSelectedGameObject;
+            if (selectedObject != null &&
+                selectedObject.GetComponentInParent<TMP_InputField>() == inputField)
+            {
+                EventSystem.current.SetSelectedGameObject(null);
+            }
+        }
     }
 }

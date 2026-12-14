@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a13e220e0bebf4142a7c5d3711a6c42d, type: 3}
   m_Name: LaurissaGarlic
   m_EditorClassIdentifier: Assembly-CSharp::KeywordData
-  _id: 
+  _id: lau_13
   _keywordName: LAGARLIC
   _itemName: Laurissa Garlic
   _description: Stored inside the fridge at Laurissa's apartment room
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 445c5253cf2208b4582ddf08f6987f63, type: 3}
   _playerNote: 

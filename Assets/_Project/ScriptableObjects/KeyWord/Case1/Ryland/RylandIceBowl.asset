@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a13e220e0bebf4142a7c5d3711a6c42d, type: 3}
   m_Name: RylandIceBowl
   m_EditorClassIdentifier: Assembly-CSharp::KeywordData
-  _id: 
+  _id: ryl_08
   _keywordName: RYIB
   _itemName: Ryland ice bowl
   _description: Located at Ryland's living room
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: c126b40d454f97a49ae39c5e4c6d17bd, type: 3}
   _playerNote: 

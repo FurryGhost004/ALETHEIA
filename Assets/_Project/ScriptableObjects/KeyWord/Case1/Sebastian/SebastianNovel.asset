@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a13e220e0bebf4142a7c5d3711a6c42d, type: 3}
   m_Name: SebastianNovel
   m_EditorClassIdentifier: Assembly-CSharp::KeywordData
-  _id: 017
+  _id: seb_07
   _keywordName: SENOVEL
   _itemName: Sebastian novel
   _description: Stored in bottom drawer in Sebastian room
