@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.AI;
 
 public class DaySpecificNPC : MonoBehaviour
@@ -18,6 +18,7 @@ public class DaySpecificNPC : MonoBehaviour
     private NavMeshAgent _navAgent;
     private CharacterController _characterController;
     private bool _isSubscribed = false;
+    private int _lastEvaluatedDay = -1; // Ngày gần nhất đã tính vị trí — tránh teleport lại khi chỉ đổi giờ
 
     private void Awake()
     {
@@ -54,22 +55,37 @@ public class DaySpecificNPC : MonoBehaviour
     {
         if (TimeManager.Instance != null && _isSubscribed)
         {
-            TimeManager.Instance.OnDayAdvanced -= EvaluateVisibility;
+            TimeManager.Instance.OnTimeChanged -= HandleTimeChanged;
             _isSubscribed = false;
         }
     }
 
+    // Nghe OnTimeChanged thay vì OnDayAdvanced:
+    // - Sang ngày bình thường: NextDay() bắn cả 2 sự kiện → vẫn chạy như cũ.
+    // - Load game / thua tòa: SetTimeAndDay() CHỈ bắn OnTimeChanged → trước đây NPC bị lỡ,
+    //   đứng sai ngày nếu Start() đã chạy trước khi khôi phục thời gian.
     private void TrySubscribe()
     {
         if (!_isSubscribed && TimeManager.Instance != null)
         {
-            TimeManager.Instance.OnDayAdvanced += EvaluateVisibility;
+            TimeManager.Instance.OnTimeChanged += HandleTimeChanged;
             _isSubscribed = true;
+        }
+    }
+
+    private void HandleTimeChanged(int day, int hour, int minute)
+    {
+        // Chỉ tính lại khi đổi NGÀY — mỗi lần +15 phút không teleport NPC về chỗ cũ
+        if (day != _lastEvaluatedDay)
+        {
+            EvaluateVisibility(day);
         }
     }
 
     private void EvaluateVisibility(int currentDay)
     {
+        _lastEvaluatedDay = currentDay;
+
         if (_eventData == null)
         {
             SetNPCVisibility(true);

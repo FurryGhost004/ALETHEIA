@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a13e220e0bebf4142a7c5d3711a6c42d, type: 3}
   m_Name: GibCeramicBottle
   m_EditorClassIdentifier: Assembly-CSharp::KeywordData
-  _id: 
+  _id: gib_03
   _keywordName: GICB
   _itemName: Gib ceramic bottle
   _description: Stored at the wine's cabinet in Gib's bedroom

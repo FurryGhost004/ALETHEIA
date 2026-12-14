@@ -4,8 +4,11 @@ public class PlayerInteraction : MonoBehaviour
 {
     [SerializeField] private Camera _camera;
     [SerializeField] private float _interactDistance = 3f;
-    [SerializeField] private LayerMask _interactionLayer;
-    [SerializeField] private LayerMask _obstacleLayer; // Layer của tường hoặc vật cản cần chặn
+    [SerializeField] private LayerMask _interactionLayer = ~0;
+    [SerializeField] private LayerMask _obstacleLayer; // Layer của tường hoặc vật cản chắn tầm nhìn
+
+    private Interactable _currentInteractable;
+    private IInteractable _currentIInteractable;
 
     private void Awake()
     {
@@ -15,32 +18,85 @@ public class PlayerInteraction : MonoBehaviour
         }
     }
 
-    public void TryInteract()
+    private void Update()
+    {
+        UpdateInteractPrompt();
+    }
+
+    private void UpdateInteractPrompt()
     {
         if (_camera == null) _camera = Camera.main;
+        if (_camera == null)
+        {
+            ClearPrompt();
+            return;
+        }
 
         Ray ray = new Ray(_camera.transform.position, _camera.transform.forward);
 
-        // 1. Kiểm tra xem tia nhìn có chạm vào vật thể tương tác trong tầm với không
-        if (Physics.Raycast(ray, out RaycastHit hit, _interactDistance, _interactionLayer))
+        if (Physics.Raycast(ray, out RaycastHit hit, _interactDistance, _interactionLayer, QueryTriggerInteraction.Collide))
         {
-            // 2. KIỂM TRA VẬT CẢN (CHỐNG XUYÊN TƯỜNG):
-            // Tính khoảng cách và hướng từ Camera đến vị trí điểm va chạm của NPC
-            Vector3 directionToTarget = hit.point - _camera.transform.position;
-            float distanceToTarget = directionToTarget.magnitude;
+            float distanceToTarget = hit.distance;
 
-            // Bắn một tia ray kiểm tra xem có vật cản (như tường, kính) chắn ngang giữa đường không
-            if (Physics.Raycast(_camera.transform.position, directionToTarget.normalized, out RaycastHit obstacleHit, distanceToTarget, _obstacleLayer))
+            // Kiểm tra vật cản nằm giữa camera và vật thể
+            if (_obstacleLayer.value != 0 &&
+                Physics.Raycast(_camera.transform.position, ray.direction, distanceToTarget, _obstacleLayer, QueryTriggerInteraction.Ignore))
             {
-                // Nếu có vật cản nằm chắn giữa camera và NPC -> Dừng lại, không cho tương tác
+                ClearPrompt();
                 return;
             }
 
-            // 3. Nếu không bị tường chắn, tiến hành gọi lệnh tương tác
-            if (hit.collider.TryGetComponent(out Interactable interactable))
+            // Ưu tiên kiểm tra IInteractable (nếu dùng interface)
+            IInteractable iInteractable = hit.collider.GetComponentInParent<IInteractable>();
+            if (iInteractable != null)
             {
-                interactable.Interact();
+                if (!iInteractable.CanInteract)
+                {
+                    ClearPrompt();
+                    return;
+                }
+
+                _currentIInteractable = iInteractable;
+                _currentInteractable = null;
+                InteractPromptUI.Instance?.Show();
+                return;
             }
+
+            // Hỗ trợ component Interactable (nếu script cửa kế thừa Interactable)
+            Interactable interactable = hit.collider.GetComponentInParent<Interactable>();
+            if (interactable != null)
+            {
+                _currentInteractable = interactable;
+                _currentIInteractable = null;
+                InteractPromptUI.Instance?.Show();
+                return;
+            }
+        }
+
+        ClearPrompt();
+    }
+
+    private void ClearPrompt()
+    {
+        _currentInteractable = null;
+        _currentIInteractable = null;
+        InteractPromptUI.Instance?.Hide();
+    }
+
+    public void TryInteract()
+    {
+        if (_currentIInteractable != null)
+        {
+            if (_currentIInteractable.CanInteract)
+            {
+                _currentIInteractable.Interact();
+            }
+            return;
+        }
+
+        if (_currentInteractable != null)
+        {
+            _currentInteractable.Interact();
         }
     }
 }

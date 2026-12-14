@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a13e220e0bebf4142a7c5d3711a6c42d, type: 3}
   m_Name: LaurissaSofa
   m_EditorClassIdentifier: Assembly-CSharp::KeywordData
-  _id: 
+  _id: lau_26
   _keywordName: LASOFA
   _itemName: Laurissa sofa
   _description: Located in Laurissa's living room

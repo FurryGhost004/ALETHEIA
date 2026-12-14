@@ -1,4 +1,4 @@
-﻿using TMPro;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -96,6 +96,13 @@ public class NotebookDetailUI : MonoBehaviour
         if (_currentSelectedKeyword != null && _inputNoteValue != null)
         {
             _currentSelectedKeyword.PlayerNote = _inputNoteValue.text;
+
+            // Req 7: ghi chú trên KeywordData chỉ sống trong phiên chơi → đưa vào SaveData để còn sau khi tắt game
+            if (SaveLoadManager.Instance != null)
+            {
+                SaveLoadManager.Instance.SetEvidenceNote(_currentSelectedKeyword.SaveKey, _inputNoteValue.text);
+            }
+
             Debug.Log($"[Notebook] Đã lưu ghi chú cho {_currentSelectedKeyword.KeywordName}: '{_inputNoteValue.text}'");
         }
     }

@@ -10,7 +10,7 @@ public class PlayerLook : MonoBehaviour
     private float _pitch;
     private Vector2 _lookInput;
     private bool _isCursorLocked = true;
-    private bool _canLook = true; // Biến kiểm tra quyền xoay camera
+    private bool _canLook = true;
     private Coroutine _resetPitchCoroutine;
 
     private void Awake()
@@ -34,8 +34,7 @@ public class PlayerLook : MonoBehaviour
 
     private void Update()
     {
-        // Nếu chuột không bị khóa HOẶC đang bị cấm xoay (đang hội thoại) thì dừng tính toán xoay camera
-        if (!_isCursorLocked || !_canLook)
+        if (!_isCursorLocked || !_canLook || _cameraHolder == null)
         {
             return;
         }
@@ -47,7 +46,6 @@ public class PlayerLook : MonoBehaviour
         _pitch = Mathf.Clamp(_pitch, -80f, 80f);
 
         _cameraHolder.localRotation = Quaternion.Euler(_pitch, 0f, 0f);
-
         transform.Rotate(Vector3.up * mouseX);
     }
 
@@ -56,13 +54,12 @@ public class PlayerLook : MonoBehaviour
         _lookInput = input;
     }
 
-    // --- HÀM BẬT/TẮT QUYỀN XOAY CAMERA (Dùng cho DialogueManager) ---
     public void SetCanLook(bool canLook)
     {
         _canLook = canLook;
         if (!_canLook)
         {
-            _lookInput = Vector2.zero; // Xóa input cũ để tránh camera bị trôi hướng khi bật lại
+            _lookInput = Vector2.zero;
         }
     }
 
@@ -83,14 +80,8 @@ public class PlayerLook : MonoBehaviour
             : CursorLockMode.None;
 
         Cursor.visible = !isLocked;
-
-        Debug.Log(
-            $"[PlayerLook] Cursor State: Locked={isLocked}, Visible={Cursor.visible}\n" +
-            $"STACK TRACE:\n{System.Environment.StackTrace}"
-        );
     }
 
-    // Xoay góc nhìn Camera về nằm ngang (Pitch = 0) mượt mà
     public void ResetPitchSmooth(float duration)
     {
         if (_resetPitchCoroutine != null)

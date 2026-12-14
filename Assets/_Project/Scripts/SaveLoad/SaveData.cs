@@ -22,6 +22,16 @@ public class SuspectNoteEntry
     }
 }
 
+// ── Wrapper cho ghi chú của từng vật chứng (Req 7) ───────────────────────────
+// Khác Req 6: Notebook vật chứng chỉ có 1 ô ghi chú sửa được + nút lưu
+// → mỗi vật chứng 1 chuỗi duy nhất, lưu lại sẽ ghi đè.
+[Serializable]
+public class EvidenceNoteEntry
+{
+    public string KeywordKey;   // KeywordData.SaveKey (Id, nếu trống thì KeywordName)
+    public string Note;
+}
+
 /// <summary>
 /// Class chứa toàn bộ data cần lưu khi người chơi Save Case hoặc Quit Game.
 /// Đây KHÔNG phải MonoBehaviour — chỉ là data container, được SaveSystem
@@ -30,9 +40,10 @@ public class SuspectNoteEntry
 /// [Serializable] để JsonUtility.ToJson()/FromJson() đọc/ghi được.
 ///
 /// Đáp ứng 6 yêu cầu từ Duy (level designer):
-///   Req 1 — Thời gian + sự kiện: CurrentDay, TimeRemaining, [TODO: CompletedEventIds — chờ xác nhận hệ thống event]
+///   Req 1 — Thời gian: CurrentDay, CurrentHour, CurrentMinute
 ///   Req 2 — Vật phẩm đã bị destroy: DestroyedEvidenceIds
-///   Req 3 — Danh sách đã tương tác (nhân chứng/vật chứng/nghi phạm): Interacted*Ids
+///   Req 3 — Đã tương tác: InteractedNpcIds (nhân chứng + nghi phạm). Vật chứng = keyword ở Req 5
+///   Req 7 — Ghi chú của từng vật chứng trong Notebook: EvidenceNotes
 ///   Req 4 — Đã kết tội những ai: ConvictedSuspectIds
 ///   Req 5 — Keyword (liên kết với Req 3): CollectedKeywordIds
 ///   Req 6 — Player's Note của từng nghi phạm: SuspectNotes
@@ -59,33 +70,28 @@ public class SaveData
     // là dữ liệu tĩnh trong asset, không phải state runtime.
     // Khi load lại game, hệ thống NPC Event tự đọc CurrentDay → đối chiếu với
     // Active Days → tính ra NPC nào xuất hiện ở đâu. Không có "event đã fire"
-    // nào cần lưu riêng. CurrentDay + TimeRemaining ở trên là đủ cho Req 1.
+    // nào cần lưu riêng. CurrentDay + CurrentHour + CurrentMinute ở trên là đủ cho Req 1.
 
     // ── Req 2 — Vật phẩm đã bị destroy ──────────────────────────────────
     // EvidenceObject (_destroyOnCollected = true): sau khi inspect xong → Destroy(gameObject).
     // Khi load lại scene, các object có ID trong list này sẽ KHÔNG được spawn lại.
     //
-    // *** YÊU CẦU VỚI THỊNH ***
-    // Thêm vào EvidenceObject.cs:
-    //   [SerializeField] private string _evidenceId;
-    //   public string EvidenceId => _evidenceId;
-    // Và trước Destroy(gameObject) thêm:
-    //   if (SaveLoadManager.Instance != null)
-    //       SaveLoadManager.Instance.NotifyEvidenceDestroyed(_evidenceId);
-    // Duy điền _evidenceId duy nhất cho từng EvidenceObject trong Inspector.
+    // ID dùng: EvidenceObject.EvidenceId = _evidenceId (nếu Duy điền) → nếu trống thì SaveKey của _keywordData.
+    // Chỉ cần điền _evidenceId cho vật KHÔNG có Keyword Data (vd: shelfbox) hoặc 2 vật dùng chung 1 keyword.
+    // Save: trước Destroy(gameObject) → SaveLoadManager.NotifyEvidenceDestroyed(EvidenceId)
+    // Load: EvidenceObject.Start() → ID có trong list → tự Destroy (kéo theo cả object con).
     public List<string> DestroyedEvidenceIds = new List<string>();
 
     // ── Req 3 — Danh sách đã tương tác ───────────────────────────────────
     // Nhân chứng VÀ nghi phạm đều là SuspectData, đều nằm trong SuspectManager.
     // → Gộp chung vào một list InteractedNpcIds (không tách riêng).
     //
-    // "Vật chứng" (PhysicalEvidence) là loại EvidenceObject._destroyOnCollected = false
-    // (cố định trong scene, không bị destroy) — quản lý riêng, chờ file.
-    //
     // Save: SuspectManager.Instance.DiscoveredSuspects → lấy NpcId từng item
     // Load: foreach id → SuspectManager.Instance.GetSuspectById(id) → AddSuspect()
-    public List<string> InteractedNpcIds = new List<string>(); // nhân chứng + nghi phạm
-    public List<string> InteractedEvidenceIds = new List<string>(); // vật chứng cố định (chờ file)
+    //
+    // Vật chứng cố định (_destroyOnCollected = false): KHÔNG lưu — Duy xác nhận Load lại thì giữ nguyên.
+    // Danh sách vật chứng trong Notebook chính là keyword đã mở khóa → nằm ở CollectedKeywordIds (Req 5).
+    public List<string> InteractedNpcIds = new List<string>();      // nhân chứng + nghi phạm
 
     // ── Req 4 — Đã kết tội những ai ──────────────────────────────────────
     // Khi người chơi bấm Convict → SuspectId đó được thêm vào list.
@@ -101,28 +107,30 @@ public class SaveData
     // Về mặt logic thì liên kết với Req 3, nhưng KeywordManager quản lý riêng
     // → vẫn cần lưu danh sách ID rõ ràng để load lại đúng.
     //
-    // Lưu keyword.Id (KeywordData.Id) — xác nhận từ KeywordManager.GetKeyword() dòng 27.
+    // Lưu KeywordData.SaveKey (Id, nếu trống thì KeywordName) — nhiều asset đang để trống Id.
+    // Load cần Duy điền ĐỦ mọi KeywordData của case vào KeywordManager._allKeywords.
     //
-    // *** YÊU CẦU VỚI THỊNH ***
-    // KeywordManager cần thêm:
-    //   [SerializeField] private List<KeywordData> _allKeywords; // catalog đầy đủ — Duy điền
-    //   public KeywordData GetKeywordById(string id) { /* tìm trong _allKeywords */ }
-    // Không có catalog này, Load không thể resolve ID → KeywordData để gọi UnlockKeyword lại.
-    //
-    // Save: foreach kw in KeywordManager.Instance.UnlockedKeywords → lưu kw.Id
-    // Load: foreach id → KeywordManager.Instance.GetKeywordById(id) → UnlockKeyword(result)
+    // Save: foreach kw in KeywordManager.Instance.UnlockedKeywords → lưu kw.SaveKey
+    // Load: foreach key → KeywordManager.Instance.GetKeywordById(key) → UnlockKeyword(result)
     public List<string> CollectedKeywordIds = new List<string>();
 
     // ── Req 6 — Player's Note của từng nghi phạm ─────────────────────────
     // Trong Suspect List, mỗi nghi phạm có ô "Player's Note" để người chơi tự gõ ghi chú.
-    // Đây là text tự do, không phải ID → cần lưu cả SuspectId lẫn NoteText.
+    // Đây là text tự do, không phải ID → cần lưu cả SuspectId lẫn danh sách Notes.
     //
-    // JsonUtility không hỗ trợ Dictionary<string, string> → dùng List<SuspectNoteEntry>.
-    // Mỗi entry = 1 nghi phạm + nội dung ghi chú.
+    // JsonUtility không hỗ trợ Dictionary → dùng List<SuspectNoteEntry>.
+    // Mỗi entry = 1 nghi phạm + danh sách ghi chú theo thứ tự gõ.
     //
-    // Save: foreach suspect → lấy List<string> notes từ UI → tạo SuspectNoteEntry {SuspectId, Notes}
-    // Load: foreach entry → tìm suspect theo SuspectId → render từng string trong Notes xuống dưới ô input
+    // Save: SuspectListUI (Enter) → SaveLoadManager.AddSuspectNote(npcId, text)
+    // Load: SuspectListUI chọn nghi phạm → SaveLoadManager.GetSuspectNotes(npcId) → hiện từng dòng
     public List<SuspectNoteEntry> SuspectNotes = new List<SuspectNoteEntry>();
+
+    // ── Req 7 — Ghi chú của từng vật chứng (Notebook) ────────────────────
+    // KeywordData.PlayerNote chỉ sống trong phiên chơi (_runtimeNote là NonSerialized)
+    // → tắt game là mất. Lưu lại ở đây.
+    // Save: NotebookDetailUI.SavePlayerNote() → SaveLoadManager.SetEvidenceNote(kw.SaveKey, text)
+    // Load: RestoreState() → kw.PlayerNote = entry.Note → NotebookDetailUI tự hiển thị
+    public List<EvidenceNoteEntry> EvidenceNotes = new List<EvidenceNoteEntry>();
 
     // ── Court Trial: lịch phiên tòa đang PENDING (UC15) ──────────────────
     // HasScheduledCourtTrial = true: có phiên tòa đã lên lịch nhưng CHƯA diễn ra.
