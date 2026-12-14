@@ -28,6 +28,7 @@ public class ContainerEvidenceObject : Interactable
     private Collider _collider;
     private Camera _mainCamera;
     private readonly List<EvidenceObject> _childItems = new List<EvidenceObject>();
+    private PlayerInputHandler _playerInputHandler;
 
     private void Awake()
     {
@@ -40,6 +41,7 @@ public class ContainerEvidenceObject : Interactable
         }
 
         CacheChildItems();
+        _playerInputHandler = FindFirstObjectByType<PlayerInputHandler>();
     }
 
     public override void Interact()
@@ -138,8 +140,9 @@ public class ContainerEvidenceObject : Interactable
         while (isInspecting)
         {
             if (mainCamTransform == null) yield break;
+            bool gameplayInputBlocked = IsGameplayInputBlocked();
 
-            if (Mouse.current != null)
+            if (!gameplayInputBlocked && Mouse.current != null)
             {
                 // Click chuột trái: Ưu tiên nhặt vật phẩm con qua CollectItem(), hoặc mở nắp hộp
                 if (Mouse.current.leftButton.wasPressedThisFrame)
@@ -169,7 +172,7 @@ public class ContainerEvidenceObject : Interactable
             }
 
             // Bấm phím E hoặc Space: Chỉ cho phép thoát nếu đã thu thập hết toàn bộ đồ con
-            if (Keyboard.current != null)
+            if (!gameplayInputBlocked && Keyboard.current != null)
             {
                 bool isSpacePressed = Keyboard.current.spaceKey.wasPressedThisFrame;
                 bool isEPressed = Keyboard.current.eKey.wasPressedThisFrame;
@@ -315,5 +318,15 @@ public class ContainerEvidenceObject : Interactable
         }
 
         return Vector3.zero;
+    }
+    private bool IsGameplayInputBlocked()
+    {
+        if (_playerInputHandler == null)
+        {
+            _playerInputHandler = Object.FindFirstObjectByType<PlayerInputHandler>();
+        }
+
+        return _playerInputHandler != null &&
+               _playerInputHandler.IsInteractingOrUILocked;
     }
 }

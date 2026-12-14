@@ -1,5 +1,4 @@
 ﻿using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class PlayerInteraction : MonoBehaviour
 {
@@ -22,12 +21,6 @@ public class PlayerInteraction : MonoBehaviour
     private void Update()
     {
         UpdateInteractPrompt();
-
-        // Chỉ dùng fallback phím E nếu bạn chưa nối sự kiện OnInteract qua PlayerInput Unity Events
-        if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
-        {
-            TryInteract();
-        }
     }
 
     private void UpdateInteractPrompt()
@@ -88,14 +81,6 @@ public class PlayerInteraction : MonoBehaviour
         _currentInteractable = null;
         _currentIInteractable = null;
         InteractPromptUI.Instance?.Hide();
-    }
-
-    public void OnInteract(InputAction.CallbackContext context)
-    {
-        if (context.performed)
-        {
-            TryInteract();
-        }
     }
 
     public void TryInteract()

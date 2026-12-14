@@ -28,6 +28,7 @@ public class EvidenceObject : Interactable
     private bool _hasClickedHotspot; // Đánh dấu đã click trúng điểm Hotspot (vết máu) chưa
     private Collider _collider;
     private Camera _mainCamera;
+    private PlayerInputHandler _playerInputHandler;
 
     private void Awake()
     {
@@ -39,6 +40,7 @@ public class EvidenceObject : Interactable
         }
 
         _mainCamera = Camera.main;
+        _playerInputHandler = FindFirstObjectByType<PlayerInputHandler>();
 
         // Lắng nghe sự kiện từ tất cả các Hotspot con (nếu có)
         InspectionHotspot[] childHotspots = GetComponentsInChildren<InspectionHotspot>();
@@ -147,7 +149,9 @@ public class EvidenceObject : Interactable
         bool isInspecting = true;
         while (isInspecting)
         {
-            if (Mouse.current != null)
+            bool gameplayInputBlocked = IsGameplayInputBlocked();
+
+            if (!gameplayInputBlocked && Mouse.current != null)
             {
                 // Nhấp chuột trái để kiểm tra Hotspot (vết máu)
                 if (Mouse.current.leftButton.wasPressedThisFrame)
@@ -171,7 +175,7 @@ public class EvidenceObject : Interactable
             transform.position = targetCenterPos - transform.TransformVector(centerOffset);
 
             // Bấm Space / E để thoát
-            if (Keyboard.current != null)
+            if (!gameplayInputBlocked && Keyboard.current != null)
             {
                 bool isSpacePressed = Keyboard.current.spaceKey.wasPressedThisFrame;
                 bool isEPressed = Keyboard.current.eKey.wasPressedThisFrame;
@@ -282,5 +286,16 @@ public class EvidenceObject : Interactable
         }
 
         return Vector3.zero;
+    }
+
+    private bool IsGameplayInputBlocked()
+    {
+        if (_playerInputHandler == null)
+        {
+            _playerInputHandler = FindFirstObjectByType<PlayerInputHandler>();
+        }
+
+        return _playerInputHandler != null &&
+               _playerInputHandler.IsInteractingOrUILocked;
     }
 }
