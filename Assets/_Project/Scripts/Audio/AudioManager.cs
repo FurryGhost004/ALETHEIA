@@ -1,13 +1,13 @@
-using System;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Audio;
+using UnityEngine.SceneManagement;
 
 public sealed class AudioManager : SingletonBase<AudioManager>
 {
-    private const double InitialStartDelaySeconds = 0.2d;
-    private const double MinimumScheduleBufferSeconds = 0.05d;
+    private const string MainMenuSceneName = "MainMenu";
+    private const string InvestigationSceneName = "Investigation-Case 1";
+    private const string CourtTrialSceneName = "CourtTrial";
     private const string MusicVolumeParameter = "MusicVolume";
     private const string SfxVolumeParameter = "SFXVolume";
     private const float MusicMaximumDb = -12f;
@@ -18,14 +18,10 @@ public sealed class AudioManager : SingletonBase<AudioManager>
     [SerializeField] private AudioSource _bgmSourceA;
     [SerializeField] private AudioSource _bgmSourceB;
 
-    [Header("Playlist Order")]
+    [Header("Scene BGM")]
     [SerializeField] private AudioClip _track1;
     [SerializeField] private AudioClip _track2;
     [SerializeField] private AudioClip _track3;
-
-    [Header("Scheduling")]
-    [Tooltip("How early the next track is scheduled before the current track ends.")]
-    [SerializeField, Min(0.1f)] private float _scheduleLeadTime = 1f;
 
     [Header("SFX")]
     [SerializeField] private SfxCatalog _sfxCatalog;
@@ -34,8 +30,8 @@ public sealed class AudioManager : SingletonBase<AudioManager>
     [SerializeField, Min(1)] private int _maximumSfxPoolSize = 32;
 
     private AudioSource[] _bgmSources;
-    private AudioClip[] _playlist;
     private bool _isPrimaryInstance;
+    private bool _isBgmReady;
 
     private readonly List<AudioSource> _sfxPool = new List<AudioSource>();
     private readonly Dictionary<SfxId, AudioClip> _lastPlayedSfxClips =
@@ -72,7 +68,7 @@ public sealed class AudioManager : SingletonBase<AudioManager>
         }
 
         _bgmSources = new[] { _bgmSourceA, _bgmSourceB };
-        _playlist = new[] { _track1, _track2, _track3 };
+        SceneManager.sceneLoaded += OnSceneLoaded;
 
         InitializeSfxSystem();
     }
@@ -92,7 +88,18 @@ public sealed class AudioManager : SingletonBase<AudioManager>
         }
 
         ConfigureSources();
-        StartCoroutine(PrepareAndSchedulePlaylist());
+        _isBgmReady = true;
+        PlayBgmForScene(SceneManager.GetActiveScene().name);
+    }
+
+    protected override void OnDestroy()
+    {
+        if (_isPrimaryInstance)
+        {
+            SceneManager.sceneLoaded -= OnSceneLoaded;
+        }
+
+        base.OnDestroy();
     }
 
     private bool ValidateConfiguration()
@@ -124,9 +131,10 @@ public sealed class AudioManager : SingletonBase<AudioManager>
             return false;
         }
 
-        for (int i = 0; i < _playlist.Length; i++)
+        AudioClip[] sceneTracks = { _track1, _track2, _track3 };
+        for (int i = 0; i < sceneTracks.Length; i++)
         {
-            AudioClip clip = _playlist[i];
+            AudioClip clip = sceneTracks[i];
             if (clip == null)
             {
                 Debug.LogError($"[AudioManager] Track {i + 1} is missing in the Inspector.", this);
@@ -146,8 +154,8 @@ public sealed class AudioManager : SingletonBase<AudioManager>
         if (_track1 == _track2 || _track1 == _track3 || _track2 == _track3)
         {
             Debug.LogWarning(
-                "[AudioManager] Two or more playlist fields reference the same AudioClip. " +
-                "The playlist will still run in field order, but verify the Inspector assignments.",
+                "[AudioManager] Two or more scene BGM fields reference the same AudioClip. " +
+                "Verify the Inspector assignments for MainMenu, Investigation, and CourtTrial.",
                 this
             );
         }
@@ -160,96 +168,79 @@ public sealed class AudioManager : SingletonBase<AudioManager>
         foreach (AudioSource source in _bgmSources)
         {
             source.Stop();
+            source.clip = null;
             source.playOnAwake = false;
-            source.loop = false;
+            source.loop = true;
             source.spatialBlend = 0f;
         }
     }
 
-    private IEnumerator PrepareAndSchedulePlaylist()
+    private void OnSceneLoaded(Scene scene, LoadSceneMode loadSceneMode)
     {
-        foreach (AudioClip clip in _playlist)
+        if (!_isPrimaryInstance || !_isBgmReady)
         {
-            if (clip.loadState == AudioDataLoadState.Unloaded)
-            {
-                clip.LoadAudioData();
-            }
+            return;
         }
 
-        while (AnyTrackIsLoading())
-        {
-            yield return null;
-        }
-
-        for (int i = 0; i < _playlist.Length; i++)
-        {
-            if (_playlist[i].loadState == AudioDataLoadState.Failed)
-            {
-                Debug.LogError(
-                    $"[AudioManager] Failed to load Track {i + 1} ('{_playlist[i].name}'). " +
-                    "The BGM playlist was not started.",
-                    this
-                );
-                yield break;
-            }
-        }
-
-        yield return SchedulePlaylist();
+        PlayBgmForScene(scene.name);
     }
 
-    private bool AnyTrackIsLoading()
+    private void PlayBgmForScene(string sceneName)
     {
-        foreach (AudioClip clip in _playlist)
+        AudioClip sceneTrack = GetTrackForScene(sceneName);
+        StopBgmSources();
+
+        if (sceneTrack == null)
         {
-            if (clip.loadState == AudioDataLoadState.Loading)
-            {
-                return true;
-            }
+            Debug.LogWarning(
+                $"[AudioManager] Scene '{sceneName}' has no assigned BGM track. " +
+                "BGM playback was stopped for this scene.",
+                this
+            );
+            return;
         }
 
-        return false;
+        if (sceneTrack.loadState == AudioDataLoadState.Failed)
+        {
+            Debug.LogError(
+                $"[AudioManager] Failed to load BGM '{sceneTrack.name}' " +
+                $"for scene '{sceneName}'.",
+                this
+            );
+            return;
+        }
+
+        _bgmSourceA.clip = sceneTrack;
+        _bgmSourceA.loop = true;
+        _bgmSourceA.Play();
     }
 
-    private IEnumerator SchedulePlaylist()
+    private AudioClip GetTrackForScene(string sceneName)
     {
-        int trackIndex = 0;
-        int sourceIndex = 0;
-        double nextStartTime = AudioSettings.dspTime + InitialStartDelaySeconds;
-
-        while (true)
+        switch (sceneName)
         {
-            AudioClip clip = _playlist[trackIndex];
-            AudioSource source = _bgmSources[sourceIndex];
+            case MainMenuSceneName:
+                return _track1;
+            case InvestigationSceneName:
+                return _track2;
+            case CourtTrialSceneName:
+                return _track3;
+            default:
+                return null;
+        }
+    }
 
-            double dspNow = AudioSettings.dspTime;
-            if (nextStartTime < dspNow + MinimumScheduleBufferSeconds)
+    private void StopBgmSources()
+    {
+        foreach (AudioSource source in _bgmSources)
+        {
+            if (source == null)
             {
-                Debug.LogWarning(
-                    $"[AudioManager] Scheduling for '{clip.name}' was late. " +
-                    "Recovering at the earliest safe DSP time.",
-                    this
-                );
-                nextStartTime = dspNow + MinimumScheduleBufferSeconds;
+                continue;
             }
 
-            source.clip = clip;
-            source.PlayScheduled(nextStartTime);
-
-            double clipDuration = (double)clip.samples / clip.frequency;
-            nextStartTime += clipDuration;
-
-            trackIndex = (trackIndex + 1) % _playlist.Length;
-            sourceIndex = (sourceIndex + 1) % _bgmSources.Length;
-
-            // Keep the lead time shorter than half of very short test clips.
-            // This ensures an AudioSource is not reused before its previous track ends.
-            double effectiveLeadTime = Math.Min(_scheduleLeadTime, clipDuration * 0.5d);
-            double nextSchedulingTime = nextStartTime - effectiveLeadTime;
-
-            while (AudioSettings.dspTime < nextSchedulingTime)
-            {
-                yield return null;
-            }
+            source.Stop();
+            source.clip = null;
         }
     }
 
