@@ -23,13 +23,18 @@ public class SuspectNoteEntry
 }
 
 // ── Wrapper cho ghi chú của từng vật chứng (Req 7) ───────────────────────────
-// Khác Req 6: Notebook vật chứng chỉ có 1 ô ghi chú sửa được + nút lưu
-// → mỗi vật chứng 1 chuỗi duy nhất, lưu lại sẽ ghi đè.
+// Giống Req 6: gõ vào ô Player's Note rồi Enter → thêm 1 dòng hiện bên dưới ô.
+// Mỗi entry = 1 vật chứng + danh sách ghi chú theo thứ tự gõ.
 [Serializable]
 public class EvidenceNoteEntry
 {
-    public string KeywordKey;   // KeywordData.SaveKey (Id, nếu trống thì KeywordName)
-    public string Note;
+    public string KeywordKey;       // KeywordData.SaveKey (Id, nếu trống thì KeywordName)
+    public List<string> Notes;      // Mỗi Enter = 1 phần tử
+
+    public EvidenceNoteEntry()
+    {
+        Notes = new List<string>();
+    }
 }
 
 /// <summary>
@@ -126,10 +131,8 @@ public class SaveData
     public List<SuspectNoteEntry> SuspectNotes = new List<SuspectNoteEntry>();
 
     // ── Req 7 — Ghi chú của từng vật chứng (Notebook) ────────────────────
-    // KeywordData.PlayerNote chỉ sống trong phiên chơi (_runtimeNote là NonSerialized)
-    // → tắt game là mất. Lưu lại ở đây.
-    // Save: NotebookDetailUI.SavePlayerNote() → SaveLoadManager.SetEvidenceNote(kw.SaveKey, text)
-    // Load: RestoreState() → kw.PlayerNote = entry.Note → NotebookDetailUI tự hiển thị
+    // Save: NotebookDetailUI (Enter hoặc nút lưu) → SaveLoadManager.AddEvidenceNote(kw.SaveKey, text)
+    // Load: NotebookDetailUI.DisplayDetails() → SaveLoadManager.GetEvidenceNotes(kw.SaveKey) → hiện từng dòng
     public List<EvidenceNoteEntry> EvidenceNotes = new List<EvidenceNoteEntry>();
 
     // ── Court Trial: lịch phiên tòa đang PENDING (UC15) ──────────────────

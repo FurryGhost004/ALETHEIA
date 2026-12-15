@@ -20,7 +20,8 @@ public class ContainerEvidenceObject : Interactable
     [SerializeField] private float _rotateSensitivity = 5f;
     [SerializeField] private bool _showChildItemsImmediatelyWhenInspected = true;
 
-    [Header("References")]
+    [Header("UI & References")]
+    [SerializeField] private GameObject _inspectPromptPanel;
     [SerializeField] private PlayerLook _playerLook;
 
     private bool _isInteracted;
@@ -28,7 +29,6 @@ public class ContainerEvidenceObject : Interactable
     private Collider _collider;
     private Camera _mainCamera;
     private readonly List<EvidenceObject> _childItems = new List<EvidenceObject>();
-    private PlayerInputHandler _playerInputHandler;
 
     private void Awake()
     {
@@ -40,32 +40,45 @@ public class ContainerEvidenceObject : Interactable
             _playerLook = FindFirstObjectByType<PlayerLook>();
         }
 
+        if (_inspectPromptPanel == null)
+        {
+            _inspectPromptPanel = FindInspectPanelInScene();
+        }
+
+        if (_inspectPromptPanel != null)
+        {
+            _inspectPromptPanel.SetActive(false);
+        }
+
         CacheChildItems();
-        _playerInputHandler = FindFirstObjectByType<PlayerInputHandler>();
+    }
+
+    private void OnDisable()
+    {
+        SetInspectPanelActive(false);
+    }
+
+    private void OnDestroy()
+    {
+        SetInspectPanelActive(false);
     }
 
     public override void Interact()
     {
         if (_isInteracted) return;
 
-        // 1. Kiểm tra khóa (nếu rương/hộp cần chìa khóa)
+        // 1. Kiểm tra khóa: Nếu hộp đang khóa và chưa có chìa -> Không cho tương tác/soi hộp, chỉ đọc Locked Dialogue
         if (_isLocked && !_isUnlocked)
         {
-            if (KeyManager.Instance != null && KeyManager.Instance.HasKey(_requiredKeyId))
+            bool hasKey = KeyManager.Instance != null && KeyManager.Instance.HasKey(_requiredKeyId);
+            if (hasKey)
             {
                 _isUnlocked = true;
                 Debug.Log($"<color=green>[Container]</color> Đã mở khóa hộp bằng chìa: {_requiredKeyId}");
             }
             else
             {
-                if (_lockedDialogue != null && DialogueManager.Instance != null)
-                {
-                    DialogueManager.Instance.StartDialogue(_lockedDialogue);
-                }
-                else
-                {
-                    Debug.Log($"<color=yellow>[Container]</color> Hộp đang bị khóa! Cần chìa khóa: {_requiredKeyId}");
-                }
+                PlayLockedFeedback();
                 return;
             }
         }
@@ -81,6 +94,25 @@ public class ContainerEvidenceObject : Interactable
         StartCoroutine(InspectContainerRoutine());
     }
 
+    private void PlayLockedFeedback()
+    {
+        // Giữ hộp đứng yên, không bật Panel_Inspect, không khóa camera để người chơi đọc hội thoại khóa
+        SetInspectPanelActive(false);
+
+        if (_lockedDialogue != null && DialogueManager.Instance != null)
+        {
+            DialogueManager.Instance.StartDialogue(_lockedDialogue);
+        }
+        else if (ThinkingFeatureUI.Instance != null)
+        {
+            ThinkingFeatureUI.Instance.ShowThinking($"Hộp bị khóa, cần chìa khóa: {_requiredKeyId}");
+        }
+        else
+        {
+            Debug.Log($"<color=yellow>[Container]</color> Hộp đang bị khóa! Cần chìa khóa: {_requiredKeyId}");
+        }
+    }
+
     private IEnumerator InspectContainerRoutine()
     {
         if (_mainCamera == null)
@@ -88,10 +120,12 @@ public class ContainerEvidenceObject : Interactable
             _mainCamera = Camera.main;
         }
 
-        Transform mainCamTransform = _mainCamera.transform;
+        Transform mainCamTransform = _mainCamera != null ? _mainCamera.transform : null;
 
-        // 2. Khóa xoay camera, mở con trỏ chuột tự do và ẩn prompt E
+        // 2. Khóa xoay camera, mở con trỏ chuột tự do, ẩn prompt E và bật Panel_Inspect
         InteractPromptUI.Instance?.Hide();
+        SetInspectPanelActive(true);
+
         if (_playerLook != null)
         {
             _playerLook.SetCanLook(false);
@@ -107,109 +141,136 @@ public class ContainerEvidenceObject : Interactable
 
         Vector3 centerOffset = GetLocalCenterOffset();
 
-        // GIAI ĐOẠN 1: Hộp bay mượt mà ra trước mặt camera
-        float elapsedTime = 0f;
-        while (elapsedTime < _moveDuration)
+        try
         {
-            if (mainCamTransform == null) yield break;
-
-            elapsedTime += Time.deltaTime;
-            float t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsedTime / _moveDuration));
-
-            Vector3 targetCenterPos = mainCamTransform.position + mainCamTransform.forward * _distanceFromCamera;
-            Vector3 targetPivotPos = targetCenterPos - transform.TransformVector(centerOffset);
-
-            transform.position = Vector3.Lerp(transform.position, targetPivotPos, t);
-            yield return null;
-        }
-
-        // Mở khóa keyword của chiếc hộp
-        if (_boxKeywordData != null && KeywordManager.Instance != null)
-        {
-            KeywordManager.Instance.UnlockKeyword(_boxKeywordData);
-        }
-
-        // Bật sẵn đồ vật con ngay khi hộp lên (nếu cấu hình bật sẵn)
-        if (_showChildItemsImmediatelyWhenInspected)
-        {
-            SetChildItemsActive(true);
-        }
-
-        // GIAI ĐOẠN 2: Vòng lặp khi hộp đang ở trước mặt camera
-        bool isInspecting = true;
-        while (isInspecting)
-        {
-            if (mainCamTransform == null) yield break;
-            bool gameplayInputBlocked = IsGameplayInputBlocked();
-
-            if (!gameplayInputBlocked && Mouse.current != null)
+            // GIAI ĐOẠN 1: Hộp bay mượt mà ra trước mặt camera
+            float elapsedTime = 0f;
+            while (elapsedTime < _moveDuration)
             {
-                // Click chuột trái: Ưu tiên nhặt vật phẩm con qua CollectItem(), hoặc mở nắp hộp
-                if (Mouse.current.leftButton.wasPressedThisFrame)
-                {
-                    TryClickInteraction();
+                if (mainCamTransform == null) yield break;
 
-                    // Chờ 1 frame để Unity hoàn tất Destroy() nếu vừa nhặt trúng món đồ con
-                    yield return null;
+                elapsedTime += Time.deltaTime;
+                float t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsedTime / _moveDuration));
 
-                    if (GetRemainingItemCount() == 0)
-                    {
-                        isInspecting = false;
-                        break;
-                    }
-                }
+                Vector3 targetCenterPos = mainCamTransform.position + mainCamTransform.forward * _distanceFromCamera;
+                Vector3 targetPivotPos = targetCenterPos - transform.TransformVector(centerOffset);
 
-                // Giữ chuột phải: Xoay hộp quan sát các góc độ
-                if (Mouse.current.rightButton.isPressed)
-                {
-                    Vector2 mouseDelta = Mouse.current.delta.ReadValue();
-                    float rotX = mouseDelta.x * _rotateSensitivity;
-                    float rotY = mouseDelta.y * _rotateSensitivity;
-
-                    transform.Rotate(mainCamTransform.up, -rotX, Space.World);
-                    transform.Rotate(mainCamTransform.right, rotY, Space.World);
-                }
+                transform.position = Vector3.Lerp(transform.position, targetPivotPos, t);
+                yield return null;
             }
 
-            // Bấm phím E hoặc Space: Chỉ cho phép thoát nếu đã thu thập hết toàn bộ đồ con
-            if (!gameplayInputBlocked && Keyboard.current != null)
+            // Mở khóa keyword của chiếc hộp
+            if (_boxKeywordData != null && KeywordManager.Instance != null)
             {
-                bool isSpacePressed = Keyboard.current.spaceKey.wasPressedThisFrame;
-                bool isEPressed = Keyboard.current.eKey.wasPressedThisFrame;
-
-                if (isSpacePressed || isEPressed)
-                {
-                    if (GetRemainingItemCount() == 0)
-                    {
-                        isInspecting = false;
-                    }
-                    else if (ThinkingFeatureUI.Instance != null)
-                    {
-                        ThinkingFeatureUI.Instance.ShowThinking("Vẫn còn vật phẩm bên trong hộp chưa thu thập...");
-                    }
-                    else
-                    {
-                        Debug.Log("[Container] Vẫn còn vật phẩm bên trong hộp chưa thu thập hết.");
-                    }
-                }
+                KeywordManager.Instance.UnlockKeyword(_boxKeywordData);
             }
 
-            // Giữ vị trí hộp cố định trước mặt camera trong lúc soi
-            Vector3 targetCenterPos = mainCamTransform.position + mainCamTransform.forward * _distanceFromCamera;
-            transform.position = targetCenterPos - transform.TransformVector(centerOffset);
+            // Bật sẵn đồ vật con ngay khi hộp lên (nếu cấu hình bật sẵn)
+            if (_showChildItemsImmediatelyWhenInspected)
+            {
+                SetChildItemsActive(true);
+            }
 
-            yield return null;
+            // GIAI ĐOẠN 2: Vòng lặp khi hộp đang ở trước mặt camera
+            bool isInspecting = true;
+            while (isInspecting)
+            {
+                if (mainCamTransform == null) yield break;
+
+                if (Mouse.current != null)
+                {
+                    // Click chuột trái: Ưu tiên nhặt vật phẩm con qua CollectItem(), hoặc mở nắp hộp
+                    if (Mouse.current.leftButton.wasPressedThisFrame)
+                    {
+                        TryClickInteraction();
+
+                        // Chờ 1 frame để Unity hoàn tất Destroy() nếu vừa nhặt trúng món đồ con
+                        yield return null;
+
+                        if (GetRemainingItemCount() == 0)
+                        {
+                            isInspecting = false;
+                            break;
+                        }
+                    }
+
+                    // Giữ chuột phải: Xoay hộp quan sát các góc độ
+                    if (Mouse.current.rightButton.isPressed)
+                    {
+                        Vector2 mouseDelta = Mouse.current.delta.ReadValue();
+                        float rotX = mouseDelta.x * _rotateSensitivity;
+                        float rotY = mouseDelta.y * _rotateSensitivity;
+
+                        transform.Rotate(mainCamTransform.up, -rotX, Space.World);
+                        transform.Rotate(mainCamTransform.right, rotY, Space.World);
+                    }
+                }
+
+                // Bấm phím E hoặc Space: Chỉ cho phép thoát nếu đã thu thập hết toàn bộ đồ con
+                if (Keyboard.current != null)
+                {
+                    bool isSpacePressed = Keyboard.current.spaceKey.wasPressedThisFrame;
+                    bool isEPressed = Keyboard.current.eKey.wasPressedThisFrame;
+
+                    if (isSpacePressed || isEPressed)
+                    {
+                        if (GetRemainingItemCount() == 0)
+                        {
+                            isInspecting = false;
+                        }
+                        else if (ThinkingFeatureUI.Instance != null)
+                        {
+                            ThinkingFeatureUI.Instance.ShowThinking("Vẫn còn vật phẩm bên trong hộp chưa thu thập...");
+                        }
+                        else
+                        {
+                            Debug.Log("[Container] Vẫn còn vật phẩm bên trong hộp chưa thu thập hết.");
+                        }
+                    }
+                }
+
+                // Giữ vị trí hộp cố định trước mặt camera trong lúc soi
+                Vector3 targetCenterPos = mainCamTransform.position + mainCamTransform.forward * _distanceFromCamera;
+                transform.position = targetCenterPos - transform.TransformVector(centerOffset);
+
+                yield return null;
+            }
+
+            // GIAI ĐOẠN 3: Đã tương tác & nhặt hết đồ -> Khôi phục điều khiển và xóa hộp
+            if (_playerLook != null)
+            {
+                _playerLook.SetCursorLocked(true);
+                _playerLook.SetCanLook(true);
+            }
+
+            Debug.Log($"[ContainerEvidenceObject] Đã thu thập hết đồ, hộp biến mất: {gameObject.name}");
+            Destroy(gameObject);
         }
-
-        // GIAI ĐOẠN 3: Đã tương tác & nhặt hết đồ -> Khôi phục điều khiển và xóa hộp
-        if (_playerLook != null)
+        finally
         {
-            _playerLook.SetCursorLocked(true);
-            _playerLook.SetCanLook(true);
+            SetInspectPanelActive(false);
         }
+    }
 
-        Debug.Log($"[ContainerEvidenceObject] Đã thu thập hết đồ, hộp biến mất: {gameObject.name}");
-        Destroy(gameObject);
+    private void SetInspectPanelActive(bool isActive)
+    {
+        if (_inspectPromptPanel != null)
+        {
+            _inspectPromptPanel.SetActive(isActive);
+        }
+    }
+
+    private GameObject FindInspectPanelInScene()
+    {
+        Transform[] allTransforms = Resources.FindObjectsOfTypeAll<Transform>();
+        foreach (Transform t in allTransforms)
+        {
+            if (t != null && t.name == "Panel_Inspect" && t.gameObject.scene.IsValid())
+            {
+                return t.gameObject;
+            }
+        }
+        return null;
     }
 
     private void TryClickInteraction()
@@ -318,15 +379,5 @@ public class ContainerEvidenceObject : Interactable
         }
 
         return Vector3.zero;
-    }
-    private bool IsGameplayInputBlocked()
-    {
-        if (_playerInputHandler == null)
-        {
-            _playerInputHandler = Object.FindFirstObjectByType<PlayerInputHandler>();
-        }
-
-        return _playerInputHandler != null &&
-               _playerInputHandler.IsInteractingOrUILocked;
     }
 }

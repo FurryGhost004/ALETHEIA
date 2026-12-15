@@ -149,15 +149,10 @@ public class SaveLoadManager : SingletonBase<SaveLoadManager>
                 if (kw != null) KeywordManager.Instance.UnlockKeyword(kw);
                 else Debug.LogWarning($"[SaveLoad] Không tìm thấy keyword '{id}' trong _allKeywords của KeywordManager.");
             }
-
-            // Req 7: Ghi chú vật chứng — trả về đúng KeywordData.PlayerNote,
-            // NotebookDetailUI.DisplayDetails() tự đọc ra khi mở Notebook.
-            foreach (EvidenceNoteEntry entry in data.EvidenceNotes)
-            {
-                KeywordData kw = KeywordManager.Instance.GetKeywordById(entry.KeywordKey);
-                if (kw != null) kw.PlayerNote = entry.Note;
-            }
         }
+
+        // Req 7: Ghi chú vật chứng — không cần làm gì ở đây.
+        //        NotebookDetailUI tự đọc GetEvidenceNotes() mỗi khi chọn một vật chứng.
 
         // Req 6: Không cần làm gì ở đây — SuspectListUI tự đọc GetSuspectNotes()
         //        mỗi khi chọn nghi phạm (OnEnable → RefreshList → OnSuspectSelected).
@@ -193,13 +188,12 @@ public class SaveLoadManager : SingletonBase<SaveLoadManager>
     }
 
     /// <summary>
-    /// Req 7 — Ghi chú vật chứng. Gọi bởi NotebookDetailUI.SavePlayerNote().
-    /// Mỗi vật chứng chỉ có 1 ghi chú (ô nhập sửa được) → ghi đè nội dung cũ.
+    /// Req 7 — Thêm 1 ghi chú cho vật chứng. Mỗi lần Enter (hoặc bấm nút lưu) gọi 1 lần.
     /// Ghi vào RAM, xuống ổ đĩa ở lần Save Case kế tiếp.
     /// </summary>
-    public void SetEvidenceNote(string keywordKey, string note)
+    public void AddEvidenceNote(string keywordKey, string note)
     {
-        if (string.IsNullOrEmpty(keywordKey)) return;
+        if (string.IsNullOrEmpty(keywordKey) || string.IsNullOrWhiteSpace(note)) return;
 
         SaveData data = _currentSaveData ?? new SaveData();
 
@@ -210,8 +204,21 @@ public class SaveLoadManager : SingletonBase<SaveLoadManager>
             data.EvidenceNotes.Add(entry);
         }
 
-        entry.Note = note ?? string.Empty;
+        entry.Notes.Add(note.Trim());
         _currentSaveData = data;
+    }
+
+    /// <summary>
+    /// Req 7 — Lấy toàn bộ ghi chú của 1 vật chứng theo đúng thứ tự đã gõ.
+    /// Trả về danh sách rỗng (không trả null) nếu chưa có ghi chú nào.
+    /// </summary>
+    public IReadOnlyList<string> GetEvidenceNotes(string keywordKey)
+    {
+        if (_currentSaveData == null || string.IsNullOrEmpty(keywordKey))
+            return new List<string>();
+
+        EvidenceNoteEntry entry = _currentSaveData.EvidenceNotes.Find(e => e.KeywordKey == keywordKey);
+        return entry != null ? entry.Notes : new List<string>();
     }
 
     /// <summary>

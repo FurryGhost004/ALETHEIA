@@ -19,15 +19,15 @@ public class SuspectListUI : MonoBehaviour
     [SerializeField] private Image _imgPortrait;
 
     [Header("Player Note")]
-    [SerializeField] private TMP_InputField _inputNoteValue;
+    [SerializeField] private TMP_InputField _inputNoteValue; // Txt_PlayerInput_Note — Line Type phải là Multi Line Submit
 
     [Header("Conviction Settings")]
     [SerializeField] private Button _btnConvict; // Kéo Btn_Convict vào đây
 
-    [Header("Player's Note (Req 6)")]
-    [SerializeField] private TMP_InputField _inputNote;     // Ô nhập ghi chú — Line Type phải là Multi Line Submit
-    [SerializeField] private Transform _noteListParent;     // Object NoteList (có Vertical Layout Group)
+    [Header("Player's Note List (Req 6)")]
+    [SerializeField] private Transform _noteListParent;     // Content_NoteList (nằm trong Viewport_NoteList)
     [SerializeField] private TextMeshProUGUI _notePrefab;   // Prefab PF_NoteLine — 1 dòng ghi chú
+    [SerializeField] private ScrollRect _noteScrollRect;    // ScrollView_NoteList — khung cuộn riêng, cao cố định
 
     private readonly List<SuspectItemUI> _spawnedItems = new List<SuspectItemUI>();
     private SuspectData _selectedSuspect; // Quản lý nghi phạm đang được chọn
@@ -39,18 +39,16 @@ public class SuspectListUI : MonoBehaviour
         if (_inputNoteValue != null)
         {
             _inputNoteValue.restoreOriginalTextOnEscape = false;
-            _inputNoteValue.onEndEdit.AddListener(OnNoteEndEdit);
+
+            // Req 6: bấm Enter = thêm 1 dòng ghi chú (cần Line Type = Multi Line Submit).
+            // KHÔNG dùng onEndEdit để tự lưu: bấm Enter cũng kích hoạt onEndEdit → ghi chú bị xử lý 2 lần.
+            _inputNoteValue.onSubmit.AddListener(OnNoteSubmitted);
         }
 
         if (_btnConvict != null)
         {
             _btnConvict.onClick.AddListener(OnConvictClicked);
             _btnConvict.interactable = false; // Mặc định khóa nút khi chưa chọn nghi phạm
-        }
-
-        if (_inputNote != null)
-        {
-            _inputNote.onSubmit.AddListener(OnNoteSubmitted);
         }
     }
 
@@ -60,26 +58,16 @@ public class SuspectListUI : MonoBehaviour
         RefreshList();
     }
 
-    private void OnDisable()
-    {
-        SaveSelectedSuspectNote();
-    }
-
     private void OnDestroy()
     {
         if (_inputNoteValue != null)
         {
-            _inputNoteValue.onEndEdit.RemoveListener(OnNoteEndEdit);
+            _inputNoteValue.onSubmit.RemoveListener(OnNoteSubmitted);
         }
 
         if (_btnConvict != null)
         {
             _btnConvict.onClick.RemoveListener(OnConvictClicked);
-        }
-
-        if (_inputNote != null)
-        {
-            _inputNote.onSubmit.RemoveListener(OnNoteSubmitted);
         }
     }
 
@@ -118,7 +106,6 @@ public class SuspectListUI : MonoBehaviour
 
     private void OnSuspectSelected(SuspectData selectedData)
     {
-        SaveSelectedSuspectNote();
         _selectedSuspect = selectedData;
 
         if (_selectedSuspect == null)
@@ -139,11 +126,10 @@ public class SuspectListUI : MonoBehaviour
             _imgPortrait.gameObject.SetActive(_selectedSuspect.Portrait != null);
         }
 
+        // Req 6: ô nhập để trống cho ghi chú mới, ghi chú cũ hiện thành danh sách bên dưới
         if (_inputNoteValue != null)
         {
-            _inputNoteValue.SetTextWithoutNotify(
-                _selectedSuspect.PlayerNote ?? string.Empty
-            );
+            _inputNoteValue.SetTextWithoutNotify(string.Empty);
         }
 
         // 2. Kích hoạt nút buộc tội Btn_Convict
@@ -208,7 +194,6 @@ public class SuspectListUI : MonoBehaviour
 
     private void ClearDetails()
     {
-        SaveSelectedSuspectNote();
         _selectedSuspect = null;
 
         if (_txtName != null) _txtName.text = string.Empty;
@@ -216,18 +201,16 @@ public class SuspectListUI : MonoBehaviour
         if (_txtHeight != null) _txtHeight.text = string.Empty;
         if (_txtDescription != null) _txtDescription.text = string.Empty;
         if (_imgPortrait != null) _imgPortrait.gameObject.SetActive(false);
-        if (_inputNoteValue != null)
-            _inputNoteValue.SetTextWithoutNotify(string.Empty);
+        if (_inputNoteValue != null) _inputNoteValue.SetTextWithoutNotify(string.Empty);
 
         if (_btnConvict != null) _btnConvict.interactable = false;
 
         // Req 6: xóa ghi chú đang hiển thị khi không còn nghi phạm nào được chọn
         ClearNoteDisplay();
-        if (_inputNote != null) _inputNote.text = string.Empty;
     }
 
     // ─────────────────────────────────────────────────────────────────────
-    // Req 6 — PLAYER'S NOTE
+    // Req 6 — PLAYER'S NOTE (kiểu nhật ký: mỗi Enter = 1 dòng)
     // ─────────────────────────────────────────────────────────────────────
 
     private void OnNoteSubmitted(string text)
@@ -237,8 +220,8 @@ public class SuspectListUI : MonoBehaviour
 
         SaveLoadManager.Instance.AddSuspectNote(_selectedSuspect.NpcId, text);
 
-        _inputNote.text = string.Empty;
-        _inputNote.ActivateInputField(); // Giữ con trỏ trong ô để gõ tiếp
+        _inputNoteValue.SetTextWithoutNotify(string.Empty);
+        _inputNoteValue.ActivateInputField(); // Giữ con trỏ trong ô để gõ tiếp
         RefreshNoteDisplay();
     }
 
@@ -246,15 +229,18 @@ public class SuspectListUI : MonoBehaviour
     {
         ClearNoteDisplay();
 
-        if (_selectedSuspect == null || SaveLoadManager.Instance == null) return;
-        if (_notePrefab == null || _noteListParent == null) return;
-
-        IReadOnlyList<string> notes = SaveLoadManager.Instance.GetSuspectNotes(_selectedSuspect.NpcId);
-        for (int i = 0; i < notes.Count; i++)
+        if (_selectedSuspect != null && SaveLoadManager.Instance != null
+            && _notePrefab != null && _noteListParent != null)
         {
-            TextMeshProUGUI line = Instantiate(_notePrefab, _noteListParent);
-            line.text = notes[i];
+            IReadOnlyList<string> notes = SaveLoadManager.Instance.GetSuspectNotes(_selectedSuspect.NpcId);
+            for (int i = 0; i < notes.Count; i++)
+            {
+                TextMeshProUGUI line = Instantiate(_notePrefab, _noteListParent);
+                line.text = notes[i];
+            }
         }
+
+        ScrollNotesToNewest();
     }
 
     private void ClearNoteDisplay()
@@ -263,8 +249,29 @@ public class SuspectListUI : MonoBehaviour
 
         for (int i = _noteListParent.childCount - 1; i >= 0; i--)
         {
-            Destroy(_noteListParent.GetChild(i).gameObject);
+            GameObject child = _noteListParent.GetChild(i).gameObject;
+            child.SetActive(false); // Tắt ngay để bố cục không tính dòng cũ (Destroy chỉ xóa ở cuối frame)
+            Destroy(child);
         }
+    }
+
+    /// <summary>
+    /// Cuộn khung ghi chú xuống đáy để luôn thấy dòng mới nhất.
+    /// Khung cao cố định (vd: 3 dòng) → có dòng thứ 4 thì dòng 1 bị đẩy khuất lên trên.
+    /// Người chơi để chuột lên khung và lăn chuột để xem lại dòng cũ.
+    /// </summary>
+    private void ScrollNotesToNewest()
+    {
+        if (_noteScrollRect == null) return;
+
+        RectTransform listRect = _noteListParent as RectTransform;
+        if (listRect != null)
+        {
+            // Tính lại chiều cao danh sách ngay, không chờ tới frame sau
+            LayoutRebuilder.ForceRebuildLayoutImmediate(listRect);
+        }
+
+        _noteScrollRect.verticalNormalizedPosition = 0f; // 0 = đáy, 1 = đỉnh
     }
 
     private void EnsureNoteInputField()
@@ -272,19 +279,6 @@ public class SuspectListUI : MonoBehaviour
         if (_inputNoteValue == null)
         {
             _inputNoteValue = GetComponentInChildren<TMP_InputField>(true);
-        }
-    }
-
-    private void OnNoteEndEdit(string _)
-    {
-        SaveSelectedSuspectNote();
-    }
-
-    private void SaveSelectedSuspectNote()
-    {
-        if (_selectedSuspect != null && _inputNoteValue != null)
-        {
-            _selectedSuspect.PlayerNote = _inputNoteValue.text;
         }
     }
 }
