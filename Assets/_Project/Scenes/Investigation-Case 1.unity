@@ -19750,7 +19750,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 46146597}
+      - m_Target: {fileID: 945874444}
         m_TargetAssemblyTypeName: PauseManager, Assembly-CSharp
         m_MethodName: OnSaveButtonPressed
         m_Mode: 1
@@ -22536,7 +22536,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 46146602}
-  - component: {fileID: 46146597}
   - component: {fileID: 46146601}
   - component: {fileID: 46146600}
   - component: {fileID: 46146599}
@@ -22550,24 +22549,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &46146597
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 46146596}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 455adf01f26543b48beb42c725450908, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PauseManager
-  pausePanel: {fileID: 184487391}
-  savePanel: {fileID: 0}
-  loadPanel: {fileID: 0}
-  settingsPanel: {fileID: 1574228186}
-  mainMenuSceneName: MainMenu
-  playerInputHandler: {fileID: 146365704}
 --- !u!114 &46146598
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29579,7 +29560,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 46146597}
+      - m_Target: {fileID: 945874444}
         m_TargetAssemblyTypeName: PauseManager, Assembly-CSharp
         m_MethodName: OnReturnToMainMenuPressed
         m_Mode: 1
@@ -39892,9 +39873,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: MainMenuUI, Assembly-CSharp
-        m_MethodName: backToMainMenu
+      - m_Target: {fileID: 945874444}
+        m_TargetAssemblyTypeName: PauseManager, Assembly-CSharp
+        m_MethodName: OnSaveReturnPressed
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -119463,8 +119444,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 769709298}
   m_HandleRect: {fileID: 769709297}
   m_Direction: 2
-  m_Value: 1
-  m_Size: 0.57319224
+  m_Value: 1.0000002
+  m_Size: 0.5731923
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -120963,7 +120944,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 46146597}
+      - m_Target: {fileID: 945874444}
         m_TargetAssemblyTypeName: PauseManager, Assembly-CSharp
         m_MethodName: OnLoadButtonPressed
         m_Mode: 1
@@ -152629,7 +152610,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: LOAD
+  m_text: SAVE
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ece349bbb44f61841a446ca58ae4d759, type: 2}
   m_sharedMaterial: {fileID: -7534737979186941291, guid: ece349bbb44f61841a446ca58ae4d759, type: 2}
@@ -206923,6 +206904,56 @@ MonoBehaviour:
   _distanceFromCamera: 1.2
   _rotateSensitivity: 0.2
   _playerLook: {fileID: 157253620}
+--- !u!1 &945874443
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 945874445}
+  - component: {fileID: 945874444}
+  m_Layer: 0
+  m_Name: PauseManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &945874444
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 945874443}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 455adf01f26543b48beb42c725450908, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PauseManager
+  pausePanel: {fileID: 184487391}
+  savePanel: {fileID: 1381825188}
+  loadPanel: {fileID: 1189711286}
+  settingsPanel: {fileID: 1574228186}
+  mainMenuSceneName: MainMenu
+  playerInputHandler: {fileID: 146365704}
+--- !u!4 &945874445
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 945874443}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &946285886
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -216304,7 +216335,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 46146597}
+      - m_Target: {fileID: 945874444}
         m_TargetAssemblyTypeName: PauseManager, Assembly-CSharp
         m_MethodName: OnSettingsButtonPressed
         m_Mode: 1
@@ -216899,7 +216930,7 @@ GameObject:
   - component: {fileID: 1116383316}
   - component: {fileID: 1116383315}
   m_Layer: 5
-  m_Name: Btn_LoadSelected
+  m_Name: Btn_SaveSelected
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -232909,7 +232940,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 46146597}
+      - m_Target: {fileID: 945874444}
         m_TargetAssemblyTypeName: PauseManager, Assembly-CSharp
         m_MethodName: OnContinuePressed
         m_Mode: 1
@@ -289428,7 +289459,7 @@ GameObject:
   - component: {fileID: 1381825191}
   - component: {fileID: 1381825190}
   m_Layer: 5
-  m_Name: Panel_Save
+  m_Name: Panel_SaveGame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -318092,7 +318123,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 46146597}
+      - m_Target: {fileID: 945874444}
         m_TargetAssemblyTypeName: PauseManager, Assembly-CSharp
         m_MethodName: OpenPauseFromGameplay
         m_Mode: 1
@@ -340521,9 +340552,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: MainMenuUI, Assembly-CSharp
-        m_MethodName: backToMainMenu
+      - m_Target: {fileID: 945874444}
+        m_TargetAssemblyTypeName: PauseManager, Assembly-CSharp
+        m_MethodName: OnLoadReturnPressed
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -361181,7 +361212,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 46146597}
+      - m_Target: {fileID: 945874444}
         m_TargetAssemblyTypeName: PauseManager, Assembly-CSharp
         m_MethodName: OnSettingsReturnPressed
         m_Mode: 1
@@ -429937,3 +429968,4 @@ SceneRoots:
   - {fileID: 1455288316}
   - {fileID: 1892217371}
   - {fileID: 1433818873}
+  - {fileID: 945874445}
