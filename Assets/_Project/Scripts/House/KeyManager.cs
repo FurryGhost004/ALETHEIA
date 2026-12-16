@@ -8,6 +8,15 @@ public class KeyManager : MonoBehaviour
     // Dùng HashSet để tìm kiếm chìa khóa với độ phức tạp O(1) và tránh lưu trùng keyId
     private readonly HashSet<string> _collectedKeys = new HashSet<string>();
 
+    // ─────────────────────────────────────────────────────────────────────
+    // [QUANG THÊM - Save/Load] 15/12/2026
+    // Cho phép script khác ĐỌC danh sách chìa khóa đang có (chỉ đọc, không sửa được).
+    // SaveLoadManager dùng để lưu chìa khóa vào file save.
+    // Khi tải bản lưu, SaveLoadManager gọi lại ClearAllKeys() và AddKey() có sẵn của Thịnh.
+    // Không sửa dòng code cũ nào, không ảnh hưởng luồng chơi hiện tại.
+    // ─────────────────────────────────────────────────────────────────────
+    public IReadOnlyCollection<string> CollectedKeys => _collectedKeys;
+
     private void Awake()
     {
         // Khởi tạo Singleton

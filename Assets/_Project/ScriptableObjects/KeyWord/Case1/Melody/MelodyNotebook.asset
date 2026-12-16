@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a13e220e0bebf4142a7c5d3711a6c42d, type: 3}
   m_Name: MelodyNotebook
   m_EditorClassIdentifier: Assembly-CSharp::KeywordData
-  _id: mel_12
+  _id: mel_08
   _keywordName: MeNotebook
   _itemName: Melody Notebook
   _description: Located underneath of her body
