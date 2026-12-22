@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a13e220e0bebf4142a7c5d3711a6c42d, type: 3}
   m_Name: RichmalSpoon1
   m_EditorClassIdentifier: Assembly-CSharp::KeywordData
-  _id: ric_32
+  _id: ric_34
   _keywordName: RISPOON1
   _itemName: Richmal spoon 1
   _description: Located on the table in living room

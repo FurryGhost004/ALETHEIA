@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using UnityEngine;
 
 public class TimeManager : MonoBehaviour
@@ -161,5 +161,23 @@ public class TimeManager : MonoBehaviour
 
         Debug.Log($"[TimeManager] Đã đặt lại thời gian: Ngày {_currentDay}, {_currentHour:00}:{_currentMinute:00}");
         NotifyTimeChanged();
+    }
+
+    // ─────────────────────────────────────────────────────────────────────
+    // [QUANG THÊM - Save/Load] 15/12/2026
+    // Khôi phục số lần thua ở tòa và điểm số khi tải bản lưu.
+    // Cần hàm này vì LossCount và CurrentScore là "private set" → script khác không đặt được.
+    //
+    // Vì sao phải đặt cả điểm số (không để SetTimeAndDay tự trừ):
+    //   SaveLoadManager khôi phục thời gian TRƯỚC Start() (để các script đọc ngày trong Start()
+    //   thấy đúng ngày). Lúc đó CurrentScore còn = 0 → SetTimeAndDay trừ điểm trên số 0 → vẫn 0,
+    //   rồi Start() thấy 0 lại đặt về 100 → sai. Nên điểm phải được đặt trực tiếp từ file save.
+    //
+    // Chỉ SaveLoadManager gọi hàm này. Không sửa dòng code cũ nào.
+    // ─────────────────────────────────────────────────────────────────────
+    public void RestoreProgress(int lossCount, int score)
+    {
+        LossCount = Mathf.Max(0, lossCount);
+        CurrentScore = Mathf.Max(0, score);
     }
 }

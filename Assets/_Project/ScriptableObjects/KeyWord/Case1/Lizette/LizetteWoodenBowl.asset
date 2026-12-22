@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a13e220e0bebf4142a7c5d3711a6c42d, type: 3}
   m_Name: LizetteWoodenBowl
   m_EditorClassIdentifier: Assembly-CSharp::KeywordData
-  _id: liz_43
+  _id: liz_42
   _keywordName: LIWB
   _itemName: Lizette wooden bowl
   _description: Stored on the cabinet in Lizette's kitchen

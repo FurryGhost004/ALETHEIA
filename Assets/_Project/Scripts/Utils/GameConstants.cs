@@ -20,9 +20,14 @@ public static class GameConstants
     public const string SCENE_MAIN_MENU = "MainMenu";
     public const string SCENE_INVESTIGATION = "Investigation";
     public const string SCENE_COURT_TRIAL = "CourtTrial";
+    // [QUANG THÊM - Save/Load] 15/12/2026 — tên scene thật của Case 1
+    // (SCENE_INVESTIGATION = "Investigation" ở trên KHÔNG khớp tên scene thật, giữ lại để không ảnh hưởng chỗ khác)
+    public const string SCENE_CASE_1 = "Investigation-Case 1";
 
     // ── Save System ───────────────────────────────
-    public const string SAVE_FILE_NAME = "savegame.json";
+    public const string SAVE_FILE_NAME = "savegame.json";   // File save cũ (1 file) — chỉ còn dùng cho hàm cũ đã đánh dấu Obsolete
+    // [QUANG THÊM - Save/Load] 15/12/2026 — mỗi ô lưu là 1 file: save_slot_0.json ... save_slot_6.json
+    public const string SAVE_SLOT_FILE_FORMAT = "save_slot_{0}.json";
 
     // ── Evidence / Inspection System ─────────────
     public const float DEFAULT_MOVE_DURATION = 0.6f;
