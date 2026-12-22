@@ -12,6 +12,7 @@ public class CourtTrialController : MonoBehaviour
     {
         IntroDialogue,
         TopicSelection,
+        TopicIntroDialogue, // Lời khai của nghi phạm khi chọn topic
         EvidenceSelection,
         ResultDialogueSuccess,
         ResultDialogueFail,
@@ -65,6 +66,7 @@ public class CourtTrialController : MonoBehaviour
 
     private GameObject _spawnedSuspect;
     private int _currentIntroIndex = 0;
+    private int _currentTopicIntroIndex = 0;
     private int _currentResultIndex = 0;
     private TrialState _currentState;
 
@@ -98,6 +100,7 @@ public class CourtTrialController : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Space))
         {
             if (_currentState == TrialState.IntroDialogue ||
+                _currentState == TrialState.TopicIntroDialogue ||
                 _currentState == TrialState.ResultDialogueSuccess ||
                 _currentState == TrialState.ResultDialogueFail ||
                 _currentState == TrialState.ResultDialogueOutOfHealth)
@@ -158,10 +161,29 @@ public class CourtTrialController : MonoBehaviour
 
     public void OnTopicSelected(TrialTopic topic)
     {
+        if (topic == null) return;
+
         _selectedTopic = topic;
 
         if (_panelTopic != null) _panelTopic.SetActive(false);
-        ShowEvidenceSelection();
+        if (_panelEvidence != null) _panelEvidence.SetActive(false);
+
+        if (topic.introDialogue != null && topic.introDialogue.Lines != null && topic.introDialogue.Lines.Count > 0)
+        {
+            _currentState = TrialState.TopicIntroDialogue;
+            _currentTopicIntroIndex = 0;
+
+            SwitchCamera(CameraView.Suspect);
+
+            if (_panelDialogue != null) _panelDialogue.SetActive(true);
+
+            string suspectName = (ConvictedSuspect != null) ? ConvictedSuspect.NpcName : "Nghi phạm";
+            ShowDialogueLine(topic.introDialogue, _currentTopicIntroIndex, suspectName);
+        }
+        else
+        {
+            ShowEvidenceSelection();
+        }
     }
 
     public void ShowEvidenceSelection()
@@ -293,6 +315,20 @@ public class CourtTrialController : MonoBehaviour
                 else
                 {
                     ShowTopicSelection();
+                }
+                break;
+
+            case TrialState.TopicIntroDialogue:
+                _currentTopicIntroIndex++;
+                if (_selectedTopic != null && _selectedTopic.introDialogue != null &&
+                    _currentTopicIntroIndex < _selectedTopic.introDialogue.Lines.Count)
+                {
+                    string suspectName = (ConvictedSuspect != null) ? ConvictedSuspect.NpcName : "Nghi phạm";
+                    ShowDialogueLine(_selectedTopic.introDialogue, _currentTopicIntroIndex, suspectName);
+                }
+                else
+                {
+                    ShowEvidenceSelection();
                 }
                 break;
 
