@@ -1,10 +1,10 @@
 #if UNITY_EDITOR
 using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
 using System.Text;
 using UnityEditor;
 using UnityEngine;
-using System.IO;
-
 
 public class DialogueImporterWindow : EditorWindow
 {
@@ -12,7 +12,12 @@ public class DialogueImporterWindow : EditorWindow
     private DialogueDatabase _targetDatabase;
     private SerializedObject _serializedDb;
     private Vector2 _scrollPosition;
+
     private const string SpriteRoot = "Assets/Art/UI/keyword";
+    private const string AudioRoot = "Assets";      // narrow this, e.g. "Assets/Audio"
+    private const char ListSeparator = '|';          // separates multiple animation triggers
+
+    private readonly HashSet<string> _warnedFields = new HashSet<string>();
 
     [MenuItem("Tools/Dialogue Importer Tool")]
     public static void ShowWindow()
@@ -64,17 +69,17 @@ public class DialogueImporterWindow : EditorWindow
         }
     }
 
-    // Accepts "bed", "Melody/bed" or "Melody/bed.png"
-    private Sprite FindSprite(string key, int row)
+    // ───────────────────────── Asset lookup ─────────────────────────
+
+    // Accepts "bed", "Melody/bed" or "Melody/bed.png" (same for audio)
+    private static List<string> FindAssetPaths(string key, string typeFilter, string root, out string name)
     {
         key = key.Replace('\\', '/').Trim();
-        string name = Path.GetFileNameWithoutExtension(key);
+        name = Path.GetFileNameWithoutExtension(key);
         string folderHint = Path.GetDirectoryName(key)?.Replace('\\', '/');
 
-        string[] guids = AssetDatabase.FindAssets($"{name} t:Sprite", new[] { SpriteRoot });
-
         var matches = new List<string>();
-        foreach (string guid in guids)
+        foreach (string guid in AssetDatabase.FindAssets($"{name} {typeFilter}", new[] { root }))
         {
             string path = AssetDatabase.GUIDToAssetPath(guid);
 
@@ -82,26 +87,31 @@ public class DialogueImporterWindow : EditorWindow
             if (!string.Equals(Path.GetFileNameWithoutExtension(path), name,
                     System.StringComparison.OrdinalIgnoreCase)) continue;
 
-            // If a folder was given ("Melody/bed"), it must be in that path
+            // If a folder was given ("Melody/bed"), it must be in the path
             if (!string.IsNullOrEmpty(folderHint) &&
                 path.IndexOf("/" + folderHint + "/", System.StringComparison.OrdinalIgnoreCase) < 0) continue;
 
             matches.Add(path);
         }
+        return matches;
+    }
+
+    private Sprite FindSprite(string key, int row)
+    {
+        List<string> matches = FindAssetPaths(key, "t:Sprite", SpriteRoot, out string name);
 
         if (matches.Count == 0)
         {
             Debug.LogWarning($"[DialogueImporter] Row {row}: no sprite '{key}' under {SpriteRoot}");
             return null;
         }
-
         if (matches.Count > 1)
         {
-            Debug.LogWarning($"[DialogueImporter] Row {row}: '{key}' matches {matches.Count} sprites, using {matches[0]}. " +
-                             $"Add the folder in the CSV (e.g. Melody/{name}) to be specific.");
+            Debug.LogWarning($"[DialogueImporter] Row {row}: sprite '{key}' matches {matches.Count} files, " +
+                             $"using {matches[0]}. Add the folder (e.g. Melody/{name}) to be specific.");
         }
 
-        // Works for Single and Multiple sprite modes (sprites are sub-assets of the texture)
+        // Works for Single and Multiple sprite modes
         Sprite fallback = null;
         foreach (Object asset in AssetDatabase.LoadAllAssetsAtPath(matches[0]))
         {
@@ -113,6 +123,26 @@ public class DialogueImporterWindow : EditorWindow
         }
         return fallback;
     }
+
+    private AudioClip FindAudioClip(string key, int row)
+    {
+        List<string> matches = FindAssetPaths(key, "t:AudioClip", AudioRoot, out string name);
+
+        if (matches.Count == 0)
+        {
+            Debug.LogWarning($"[DialogueImporter] Row {row}: no audio clip '{key}' under {AudioRoot}");
+            return null;
+        }
+        if (matches.Count > 1)
+        {
+            Debug.LogWarning($"[DialogueImporter] Row {row}: audio '{key}' matches {matches.Count} files, " +
+                             $"using {matches[0]}. Add the folder (e.g. Music/{name}) to be specific.");
+        }
+        return AssetDatabase.LoadAssetAtPath<AudioClip>(matches[0]);
+    }
+
+    // ───────────────────────── Import ─────────────────────────
+
     private void ImportCSV()
     {
         var db = new SerializedObject(_targetDatabase);
@@ -130,6 +160,7 @@ public class DialogueImporterWindow : EditorWindow
             return;
         }
 
+        _warnedFields.Clear();
         List<List<string>> rows = ParseCsv(_csvFile.text);
 
         Undo.RecordObject(_targetDatabase, "Import Dialogue CSV");
@@ -137,35 +168,37 @@ public class DialogueImporterWindow : EditorWindow
         linesProp.ClearArray();
 
         int imported = 0, skipped = 0;
-        bool warnedMissingField = false;
 
-        // i = 1 bỏ qua dòng tiêu đề
+        // Columns: 0 CharacterName | 1 Content | 2 AnimationTriggers (a|b|c) | 3 SpritePath
+        //          4 AudioClip | 5 LoopAudio | 6 AudioVolume
+        // i = 1 skips the header row
         for (int i = 1; i < rows.Count; i++)
         {
             List<string> data = rows[i];
             if (data.Count < 2 || string.IsNullOrWhiteSpace(data[1])) { skipped++; continue; }
 
-            string charName = data[0].Trim();
-            string content = data[1].Trim();
-            string animTrigger = data.Count >= 3 ? data[2].Trim() : string.Empty;
-            string spritePath = data.Count >= 4 ? data[3].Trim() : string.Empty;
+            string charName = Col(data, 0);
+            string content = Col(data, 1);
+            string triggers = Col(data, 2);
+            string spriteKey = Col(data, 3);
+            string audioKey = Col(data, 4);
+            bool loop = ParseBool(Col(data, 5));
+            float volume = ParseVolume(Col(data, 6), i + 1);
 
-            Sprite portrait = null;
-            if (!string.IsNullOrEmpty(spritePath))
-            {
-                portrait = FindSprite(spritePath, i + 1);
-            }
-            
+            Sprite portrait = string.IsNullOrEmpty(spriteKey) ? null : FindSprite(spriteKey, i + 1);
+            AudioClip clip = string.IsNullOrEmpty(audioKey) ? null : FindAudioClip(audioKey, i + 1);
 
             linesProp.InsertArrayElementAtIndex(linesProp.arraySize);
             SerializedProperty element = linesProp.GetArrayElementAtIndex(linesProp.arraySize - 1);
 
-            element.FindPropertyRelative("_characterName").stringValue = charName;
-            element.FindPropertyRelative("_content").stringValue = content;
-            element.FindPropertyRelative("_animationTrigger").stringValue = animTrigger;
-
-            SerializedProperty portraitProp = element.FindPropertyRelative("_characterPortrait");
-            if (portraitProp != null) portraitProp.objectReferenceValue = portrait;
+            // InsertArrayElementAtIndex copies the previous row, so EVERY field is set explicitly
+            SetString(element, "_characterName", charName);
+            SetString(element, "_content", content);
+            SetStringList(element, "_animationTriggers", triggers);
+            SetObject(element, "_characterPortrait", portrait);
+            SetObject(element, "_audioClip", clip);
+            SetBool(element, "_loopAudio", loop);
+            SetFloat(element, "_audioVolume", volume);
 
             imported++;
         }
@@ -179,21 +212,84 @@ public class DialogueImporterWindow : EditorWindow
             $"Đã import {imported} dòng thoại. Bỏ qua {skipped} dòng trống/không hợp lệ.", "OK");
     }
 
-    private static void SetString(SerializedProperty element, string field, string value, ref bool warned)
+    // ───────────────────────── Helpers ─────────────────────────
+
+    private static string Col(List<string> data, int index)
+    {
+        return data.Count > index ? data[index].Trim() : string.Empty;
+    }
+
+    private static bool ParseBool(string s)
+    {
+        if (string.IsNullOrEmpty(s)) return false;
+        s = s.ToLowerInvariant();
+        return s == "true" || s == "1" || s == "yes" || s == "y";
+    }
+
+    private static float ParseVolume(string s, int row)
+    {
+        if (string.IsNullOrEmpty(s)) return 1f;   // blank = full volume (not 0)
+
+        // Vietnamese Excel may write 0,5 instead of 0.5
+        s = s.Replace(',', '.');
+        if (float.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out float v))
+            return Mathf.Clamp01(v);
+
+        Debug.LogWarning($"[DialogueImporter] Row {row}: invalid AudioVolume '{s}', using 1.");
+        return 1f;
+    }
+
+    private SerializedProperty Prop(SerializedProperty element, string field)
     {
         SerializedProperty prop = element.FindPropertyRelative(field);
-        if (prop != null)
-        {
-            prop.stringValue = value;
-        }
-        else if (!warned)
-        {
+        if (prop == null && _warnedFields.Add(field))
             Debug.LogWarning($"[DialogueImporter] DialogueLine has no field '{field}' - that column was ignored.");
-            warned = true;
+        return prop;
+    }
+
+    private void SetString(SerializedProperty element, string field, string value)
+    {
+        SerializedProperty p = Prop(element, field);
+        if (p != null) p.stringValue = value;
+    }
+
+    private void SetBool(SerializedProperty element, string field, bool value)
+    {
+        SerializedProperty p = Prop(element, field);
+        if (p != null) p.boolValue = value;
+    }
+
+    private void SetFloat(SerializedProperty element, string field, float value)
+    {
+        SerializedProperty p = Prop(element, field);
+        if (p != null) p.floatValue = value;
+    }
+
+    private void SetObject(SerializedProperty element, string field, Object value)
+    {
+        SerializedProperty p = Prop(element, field);
+        if (p != null) p.objectReferenceValue = value;
+    }
+
+    private void SetStringList(SerializedProperty element, string field, string joined)
+    {
+        SerializedProperty list = Prop(element, field);
+        if (list == null) return;
+
+        list.ClearArray();   // removes the values copied from the previous row
+        if (string.IsNullOrEmpty(joined)) return;
+
+        foreach (string part in joined.Split(ListSeparator))
+        {
+            string trigger = part.Trim();
+            if (trigger.Length == 0) continue;
+
+            list.InsertArrayElementAtIndex(list.arraySize);
+            list.GetArrayElementAtIndex(list.arraySize - 1).stringValue = trigger;
         }
     }
 
-    // Parser CSV xử lý dấu ngoặc kép, dấu phẩy trong nội dung, xuống dòng trong ô, và BOM
+    // Handles quotes, commas inside content, line breaks inside cells, and BOM
     private static List<List<string>> ParseCsv(string text)
     {
         text = text.TrimStart('\uFEFF');
