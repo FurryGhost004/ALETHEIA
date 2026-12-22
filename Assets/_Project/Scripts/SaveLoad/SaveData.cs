@@ -23,17 +23,22 @@ public class SuspectNoteEntry
 }
 
 // ── Wrapper cho ghi chú của từng vật chứng (Req 7) ───────────────────────────
-// Khác Req 6: Notebook vật chứng chỉ có 1 ô ghi chú sửa được + nút lưu
-// → mỗi vật chứng 1 chuỗi duy nhất, lưu lại sẽ ghi đè.
+// Giống Req 6: gõ vào ô Player's Note rồi Enter → thêm 1 dòng hiện bên dưới ô.
+// Mỗi entry = 1 vật chứng + danh sách ghi chú theo thứ tự gõ.
 [Serializable]
 public class EvidenceNoteEntry
 {
-    public string KeywordKey;   // KeywordData.SaveKey (Id, nếu trống thì KeywordName)
-    public string Note;
+    public string KeywordKey;       // KeywordData.SaveKey (Id, nếu trống thì KeywordName)
+    public List<string> Notes;      // Mỗi Enter = 1 phần tử
+
+    public EvidenceNoteEntry()
+    {
+        Notes = new List<string>();
+    }
 }
 
 /// <summary>
-/// Class chứa toàn bộ data cần lưu khi người chơi Save Case hoặc Quit Game.
+/// Class chứa toàn bộ data của MỘT ô lưu (save_slot_X.json).
 /// Đây KHÔNG phải MonoBehaviour — chỉ là data container, được SaveSystem
 /// serialize ra JSON và lưu vào file (theo UC03 Continue Case).
 ///
@@ -51,11 +56,31 @@ public class EvidenceNoteEntry
 [Serializable]
 public class SaveData
 {
+    // ── Phiên bản định dạng file save ─────────────────────────────────────
+    // 0 = file save cũ (trước khi có nhiều ô lưu). 2 = bản hiện tại.
+    // SaveLoadManager dựa vào số này để KHÔNG khôi phục những trường mà file cũ chưa có
+    // (vd: file cũ không có Score → nếu khôi phục sẽ ra điểm 0).
+    public const int CURRENT_VERSION = 2;
+    public int SaveVersion;
+
+    // ── Thông tin chung của bản lưu (nhiều ô lưu) ─────────────────────────
+    public long SavedAtTicks;           // Thời điểm lưu (DateTime.Now.Ticks)
+    public string SceneName;            // Scene đang đứng khi lưu → tải lại đúng scene này
+    public float PlayTimeSeconds;       // Tổng thời gian đã chơi (không tính lúc tạm dừng)
+
+    // ── Phần tóm tắt để hiện lên ô lưu (PF_SaveSlot) ──────────────────────
+    // Lưu sẵn dạng chữ vì ở Main Menu không có SuspectManager để tra tên nghi phạm.
+    public string SummaryCase;          // vd: "Case 1"         → Txt_CaseDay  ("Case 1 - Day 3")
+    public string SummaryPhase;         // vd: "Investigation Phase" / "Court Trial Phase" → Txt_Phase
+    public string SummaryConvict;       // vd: "None" / "Marcus" → Txt_Convict ("Convict: Marcus")
+
     // ── Case hiện tại ─────────────────────────────────────────────────────
-    public string CurrentCaseId;
+    public string CurrentCaseId;        // Tên scene điều tra của vụ án (vd: "Investigation-Case 1")
 
     // ── Vị trí nhân vật (UC06) ────────────────────────────────────────────
+    public bool HasPlayerTransform;     // false = lúc lưu không tìm thấy Player (vd: đang ở tòa)
     public Vector3 PlayerPosition;
+    public float PlayerRotationY;       // Hướng quay ngang của nhân vật
 
     // ── Req 1 — Thời gian ─────────────────────────────────────────────────
     // TimeManager không có TimeRemaining — chỉ có CurrentDay, CurrentHour, CurrentMinute.
@@ -64,6 +89,11 @@ public class SaveData
     public int CurrentDay;
     public int CurrentHour;
     public int CurrentMinute;
+
+    // Điểm số và số lần thua ở tòa (nằm trong TimeManager)
+    // Load: TimeManager.Instance.RestoreProgress(LossCount, Score)
+    public int Score;
+    public int LossCount;
 
     // ── Req 1 (phần sự kiện) — ĐÃ XÁC NHẬN, KHÔNG CẦN THÊM FIELD ──────────
     // NPCEventData là ScriptableObject baked sẵn — Active Days và Day Locations
@@ -114,6 +144,11 @@ public class SaveData
     // Load: foreach key → KeywordManager.Instance.GetKeywordById(key) → UnlockKeyword(result)
     public List<string> CollectedKeywordIds = new List<string>();
 
+    // ── Chìa khóa đã nhặt (KeyManager) ───────────────────────────────────
+    // Save: KeyManager.Instance.CollectedKeys
+    // Load: KeyManager.Instance.ClearAllKeys() → AddKey() từng chìa
+    public List<string> CollectedKeyIds = new List<string>();
+
     // ── Req 6 — Player's Note của từng nghi phạm ─────────────────────────
     // Trong Suspect List, mỗi nghi phạm có ô "Player's Note" để người chơi tự gõ ghi chú.
     // Đây là text tự do, không phải ID → cần lưu cả SuspectId lẫn danh sách Notes.
@@ -126,10 +161,8 @@ public class SaveData
     public List<SuspectNoteEntry> SuspectNotes = new List<SuspectNoteEntry>();
 
     // ── Req 7 — Ghi chú của từng vật chứng (Notebook) ────────────────────
-    // KeywordData.PlayerNote chỉ sống trong phiên chơi (_runtimeNote là NonSerialized)
-    // → tắt game là mất. Lưu lại ở đây.
-    // Save: NotebookDetailUI.SavePlayerNote() → SaveLoadManager.SetEvidenceNote(kw.SaveKey, text)
-    // Load: RestoreState() → kw.PlayerNote = entry.Note → NotebookDetailUI tự hiển thị
+    // Save: NotebookDetailUI (Enter hoặc nút lưu) → SaveLoadManager.AddEvidenceNote(kw.SaveKey, text)
+    // Load: NotebookDetailUI.DisplayDetails() → SaveLoadManager.GetEvidenceNotes(kw.SaveKey) → hiện từng dòng
     public List<EvidenceNoteEntry> EvidenceNotes = new List<EvidenceNoteEntry>();
 
     // ── Court Trial: lịch phiên tòa đang PENDING (UC15) ──────────────────

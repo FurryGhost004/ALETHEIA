@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a13e220e0bebf4142a7c5d3711a6c42d, type: 3}
   m_Name: RichmalTomatoCan
   m_EditorClassIdentifier: Assembly-CSharp::KeywordData
-  _id: 
+  _id: ric_42
   _keywordName: RITC
   _itemName: Richmal tomato can
   _description: Stored inside the trash bin in Richmal's kitchen

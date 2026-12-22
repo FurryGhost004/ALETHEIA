@@ -287,6 +287,7 @@ GameObject:
   - component: {fileID: 4734843998710297651}
   - component: {fileID: 4140661530724154893}
   - component: {fileID: 3779768066433359958}
+  - component: {fileID: 8449714443695350201}
   m_Layer: 5
   m_Name: PF_SaveSlot
   m_TagString: Untagged
@@ -398,7 +399,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 4734843998710297651}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 8449714443695350201}
+        m_TargetAssemblyTypeName: SaveSlotUI, Assembly-CSharp
+        m_MethodName: OnSlotButtonPressed
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &3779768066433359958
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -419,6 +432,23 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &8449714443695350201
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7647678473898338688}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9609df74b740a504888bb400cd7481d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaveSlotUI
+  _txtCaseDay: {fileID: 8301302379386306786}
+  _txtPhase: {fileID: 4536406166989954123}
+  _txtPlayTime: {fileID: 1815291731837188843}
+  _txtConvict: {fileID: 1991496026168195991}
+  _selectedColor: {r: 1, g: 0.85, b: 0.55, a: 1}
 --- !u!1 &7988380375450334885
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -12,8 +13,13 @@ public class NotebookDetailUI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI _txtDescriptionValue;
 
     [Header("Player Note Customization")]
-    [SerializeField] private TMP_InputField _inputNoteValue; // Kéo Txt_Note_Value (InputField) vào đây
-    [SerializeField] private Button _btnSaveNote;            // Kéo Btn_Re-Inspect vào đây
+    [SerializeField] private TMP_InputField _inputNoteValue; // Kéo Txt_PlayerInput_Note (InputField) vào đây
+    [SerializeField] private Button _btnSaveNote;            // Không bắt buộc — để None thì chỉ lưu bằng Enter
+
+    [Header("Player Note List (Req 7)")]
+    [SerializeField] private Transform _noteListParent;      // Content_NoteList (nằm trong Viewport_NoteList)
+    [SerializeField] private TextMeshProUGUI _notePrefab;    // Prefab PF_NoteLine — 1 dòng ghi chú
+    [SerializeField] private ScrollRect _noteScrollRect;     // Scroll_NoteList — khung cuộn riêng, cao cố định
 
     private KeywordData _currentSelectedKeyword;
 
@@ -24,7 +30,10 @@ public class NotebookDetailUI : MonoBehaviour
         if (_inputNoteValue != null)
         {
             _inputNoteValue.restoreOriginalTextOnEscape = false;
-            _inputNoteValue.onEndEdit.AddListener(OnNoteEndEdit);
+
+            // Req 7: bấm Enter = thêm 1 dòng ghi chú (cần Line Type = Multi Line Submit).
+            // KHÔNG dùng onEndEdit để tự lưu: bấm Enter cũng kích hoạt onEndEdit → ghi chú bị thêm 2 lần.
+            _inputNoteValue.onSubmit.AddListener(OnNoteSubmitted);
         }
 
         if (_btnSaveNote != null)
@@ -33,16 +42,11 @@ public class NotebookDetailUI : MonoBehaviour
         }
     }
 
-    private void OnDisable()
-    {
-        SavePlayerNote();
-    }
-
     private void OnDestroy()
     {
         if (_inputNoteValue != null)
         {
-            _inputNoteValue.onEndEdit.RemoveListener(OnNoteEndEdit);
+            _inputNoteValue.onSubmit.RemoveListener(OnNoteSubmitted);
         }
 
         if (_btnSaveNote != null)
@@ -53,7 +57,6 @@ public class NotebookDetailUI : MonoBehaviour
 
     public void DisplayDetails(KeywordData data)
     {
-        SavePlayerNote();
         _currentSelectedKeyword = data;
 
         if (_currentSelectedKeyword == null)
@@ -71,11 +74,12 @@ public class NotebookDetailUI : MonoBehaviour
         // 3. Mô tả vật phẩm
         if (_txtDescriptionValue != null) _txtDescriptionValue.text = data.Description;
 
-        // Hiển thị ghi chú của người chơi đã nhập trước đó
+        // 4. Req 7: ô nhập để trống cho ghi chú mới, ghi chú cũ hiện thành danh sách bên dưới
         if (_inputNoteValue != null)
         {
-            _inputNoteValue.SetTextWithoutNotify(data.PlayerNote ?? string.Empty);
+            _inputNoteValue.SetTextWithoutNotify(string.Empty);
         }
+        RefreshNoteDisplay();
     }
 
     private void EnsureNoteInputField()
@@ -86,30 +90,82 @@ public class NotebookDetailUI : MonoBehaviour
         }
     }
 
-    private void OnNoteEndEdit(string _)
-    {
-        SavePlayerNote();
-    }
-
+    /// <summary>
+    /// Nút lưu (nếu có gán vào _btnSaveNote) gọi hàm này: thêm nội dung đang gõ thành 1 dòng ghi chú.
+    /// Giữ nguyên tên hàm cũ để không làm hỏng chỗ nào đang gọi nó.
+    /// </summary>
     public void SavePlayerNote()
     {
-        if (_currentSelectedKeyword != null && _inputNoteValue != null)
+        if (_inputNoteValue != null)
         {
-            _currentSelectedKeyword.PlayerNote = _inputNoteValue.text;
-
-            // Req 7: ghi chú trên KeywordData chỉ sống trong phiên chơi → đưa vào SaveData để còn sau khi tắt game
-            if (SaveLoadManager.Instance != null)
-            {
-                SaveLoadManager.Instance.SetEvidenceNote(_currentSelectedKeyword.SaveKey, _inputNoteValue.text);
-            }
-
-            Debug.Log($"[Notebook] Đã lưu ghi chú cho {_currentSelectedKeyword.KeywordName}: '{_inputNoteValue.text}'");
+            OnNoteSubmitted(_inputNoteValue.text);
         }
+    }
+
+    private void OnNoteSubmitted(string text)
+    {
+        if (_currentSelectedKeyword == null || string.IsNullOrWhiteSpace(text)) return;
+        if (SaveLoadManager.Instance == null) return;
+
+        SaveLoadManager.Instance.AddEvidenceNote(_currentSelectedKeyword.SaveKey, text);
+        Debug.Log($"[Notebook] Đã thêm ghi chú cho {_currentSelectedKeyword.KeywordName}: '{text}'");
+
+        _inputNoteValue.SetTextWithoutNotify(string.Empty);
+        _inputNoteValue.ActivateInputField(); // Giữ con trỏ trong ô để gõ tiếp
+        RefreshNoteDisplay();
+    }
+
+    private void RefreshNoteDisplay()
+    {
+        ClearNoteDisplay();
+
+        if (_currentSelectedKeyword != null && SaveLoadManager.Instance != null
+            && _notePrefab != null && _noteListParent != null)
+        {
+            IReadOnlyList<string> notes = SaveLoadManager.Instance.GetEvidenceNotes(_currentSelectedKeyword.SaveKey);
+            for (int i = 0; i < notes.Count; i++)
+            {
+                TextMeshProUGUI line = Instantiate(_notePrefab, _noteListParent);
+                line.text = notes[i];
+            }
+        }
+
+        ScrollNotesToNewest();
+    }
+
+    private void ClearNoteDisplay()
+    {
+        if (_noteListParent == null) return;
+
+        for (int i = _noteListParent.childCount - 1; i >= 0; i--)
+        {
+            GameObject child = _noteListParent.GetChild(i).gameObject;
+            child.SetActive(false); // Tắt ngay để bố cục không tính dòng cũ (Destroy chỉ xóa ở cuối frame)
+            Destroy(child);
+        }
+    }
+
+    /// <summary>
+    /// Cuộn khung ghi chú xuống đáy để luôn thấy dòng mới nhất.
+    /// Khung cao cố định (vd: 3 dòng) → có dòng thứ 4 thì dòng 1 bị đẩy khuất lên trên.
+    /// Người chơi để chuột lên khung và lăn chuột để xem lại dòng cũ.
+    /// </summary>
+    private void ScrollNotesToNewest()
+    {
+        if (_noteScrollRect == null) return;
+
+        RectTransform listRect = _noteListParent as RectTransform;
+        if (listRect != null)
+        {
+            // Tính lại chiều cao danh sách ngay, không chờ tới frame sau
+            LayoutRebuilder.ForceRebuildLayoutImmediate(listRect);
+        }
+
+        _noteScrollRect.verticalNormalizedPosition = 0f; // 0 = đáy, 1 = đỉnh
     }
 
     public void ClearDetails()
     {
-        SavePlayerNote();
         _currentSelectedKeyword = null;
         if (_txtEvidenceName != null) _txtEvidenceName.text = string.Empty;
         if (_txtKeywordValue != null) _txtKeywordValue.text = string.Empty;
@@ -117,6 +173,7 @@ public class NotebookDetailUI : MonoBehaviour
         if (_txtSizeValue != null) _txtSizeValue.text = string.Empty;
         if (_txtDescriptionValue != null) _txtDescriptionValue.text = string.Empty;
         if (_inputNoteValue != null) _inputNoteValue.SetTextWithoutNotify(string.Empty);
+        ClearNoteDisplay();
     }
     // Thêm vào script chi tiết Bằng chứng khi Player nhấn nút "Trình Bằng Chứng"
     public void OnClickPresentEvidence()

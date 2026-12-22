@@ -12,7 +12,7 @@ EditorBuildSettings:
     path: Assets/_Project/Scenes/UI_Prototype.unity
     guid: f5fc9f45d4131c345b6783f3a91b8621
   - enabled: 1
-    path: Assets/_Project/Scenes/Investigation-Case 1.unity
+    path: Assets/_Project/Scenes/Investigation-Case 1_MAP.unity
     guid: aa727078105605340a2528204eaaf46a
   - enabled: 1
     path: Assets/_Project/Scenes/CourtTrial.unity

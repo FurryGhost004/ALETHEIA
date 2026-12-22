@@ -852,7 +852,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &169601513
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2108,6 +2108,7 @@ GameObject:
   - component: {fileID: 382799910}
   - component: {fileID: 382799912}
   - component: {fileID: 382799911}
+  - component: {fileID: 382799913}
   m_Layer: 5
   m_Name: Panel_LoadGame
   m_TagString: Untagged
@@ -2176,6 +2177,24 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 382799909}
   m_CullTransparentMesh: 1
+--- !u!114 &382799913
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 382799909}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6270a8618d9ff294aaa4eb06c1188198, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaveLoadPanelUI
+  _mode: 1
+  _slotContainer: {fileID: 221272220}
+  _actionButton: {fileID: 1657313424}
+  _actionButtonLabel: {fileID: 1119432138}
+  _noSaveDataText: {fileID: 233581473}
+  _savedFeedbackSeconds: 1.2
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -4151,9 +4170,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 964029700}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4035f09b864a2744cb9049fd37430445, type: 3}
+  m_Script: {fileID: 11500000, guid: 14cc10d4aa1d8f74895d5a2c4f09c05b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SaveLoadManager
+  _restorePlayerPosition: 1
 --- !u!114 &964029703
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6486,9 +6506,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 572049681}
-        m_TargetAssemblyTypeName: MainMenuUI, Assembly-CSharp
-        m_MethodName: loadToCase1
+      - m_Target: {fileID: 382799913}
+        m_TargetAssemblyTypeName: SaveLoadPanelUI, Assembly-CSharp
+        m_MethodName: OnActionButtonPressed
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
