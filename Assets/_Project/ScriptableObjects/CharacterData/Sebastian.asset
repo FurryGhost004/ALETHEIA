@@ -18,9 +18,12 @@ MonoBehaviour:
   _address: 25/74 Birch Street,Room 2-Jules apartment
   _height: 1m78
   _description: First child of the Sterling family
+  _playerNote: 
   _isCulprit: 1
   _suspect3DPrefab: {fileID: 5587957144202828168, guid: 0dc74fafeabd10148b34ce3bcbb42b18, type: 3}
   _trialTopics:
-  - {fileID: 11400000, guid: 39cf24443b3096f43869fb209b99d4ad, type: 2}
-  - {fileID: 11400000, guid: 08d7617cfab75344fb29f4f5d64766fc, type: 2}
-  - {fileID: 11400000, guid: 47051dd583ce69649959eb3f6b3907b4, type: 2}
+  - {fileID: 11400000, guid: 37cb5750dd3e2e94d88d8b3d877cd53b, type: 2}
+  - {fileID: 11400000, guid: db96562799308c849ace09c8d9bc577b, type: 2}
+  - {fileID: 11400000, guid: 129f0cf58ff543c48a25a198a85f2314, type: 2}
+  - {fileID: 11400000, guid: 27be91a4968cbd04381a70773ab7cd8b, type: 2}
+  - {fileID: 11400000, guid: e3638f89e4c52644290a6e494470fc20, type: 2}

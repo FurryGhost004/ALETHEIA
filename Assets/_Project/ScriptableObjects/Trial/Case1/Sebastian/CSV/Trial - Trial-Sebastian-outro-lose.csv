@@ -1,0 +1,6 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Walt/Judge,"""While the prosecution has raised serious questions, the evidence presented today falls short of a conviction.""",Blink|Talk,Judge/Idle,,0,1
+Walt/Judge,"""However, in the interest of justice, I will grant a one-day continuance. Both sides will return tomorrow at nine sharp with any new findings. Court is recessed.""",Blink|Talk,Judge/Idle,,0,1
+Daren/Prosecutor:,"""Understood, Your Honour. We'll make every hour count.""",Blink|Talk,Prosecutor/Idle,,0,1
+Mathias/Lawyer,"""Enjoy the extra night, Prosecutor—it won't change the facts.""",Blink|Talk,Lawyer/Idle,,0,1
+Justine,"""We still have leads to chase. Let's move.""",Blink|Talk,Justine/Idle,,0,1

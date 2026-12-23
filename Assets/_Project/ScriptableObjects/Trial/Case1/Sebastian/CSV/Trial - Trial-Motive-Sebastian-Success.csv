@@ -1,0 +1,11 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Daren/Prosecutor:,"""Your Honour, please look at this pill container.""",Blink|Talk,Prosecutor/Idle,,0,1
+Daren/Prosecutor:,"""This pill container belonging to Mr. Arthur holds a dose of sleeping pills significantly higher than what's indicated on the label.""",Blink|Talk,Prosecutor/Idle,,0,1
+Daren/Prosecutor:,"""Coincidentally, the police had been investigating the incident that led to Mr. Arthur’s emergency hospitalization a few months earlier—an overdose caused by sleeping pills.""",Blink|Talk,Prosecutor/Idle,,0,1
+Daren/Prosecutor:,"""This indicates that Mr. Arthur’s sleeping-pill overdose was an attempted murder by Mr. Sterling—one that Mr. Arthur only survived by chance.""",Blink|Talk,Prosecutor/Idle,,0,1
+Mathias/Lawyer,"""Objection! The killer could have planted it there to frame him, and you have no proof that he did.""",Blink|Talk,Lawyer/Idle,,0,1
+Daren/Prosecutor:,"""Hold on a second, Mr. Mathias—I haven't finished yet. After running an analysis, we found Mr. Sterling’s fingerprints both on the pills inside this container and on the pills recovered from his room.""",Blink|Talk,Prosecutor/Idle,,0,1
+Daren/Prosecutor:,"""So, Mr. Mathias, how do you explain the fingerprints of the man supposedly being framed—a man who is completely healthy and would have had no reason to handle that medication?""",Blink|Talk,Prosecutor/Idle,,0,1
+Mathias/Lawyer,"""That....""",Blink|Talk,Lawyer/Idle,,0,1
+Walt/Judge,"""Counsel, I think you've had enough time. On this matter, I find that Mr. Sterling harbored enough malice toward his family to be capable of committing the crime.""",Blink|Talk,Judge/Idle,,0,1
+Daren/Prosecutor:,"""Thank you, Your Honour.""",Blink|Talk,Prosecutor/Idle,,0,1

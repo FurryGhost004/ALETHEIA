@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df355c007e887a942bb50226738e7812, type: 3}
+  m_Name: Sebastian-Alibi
+  m_EditorClassIdentifier: Assembly-CSharp::TrialTopic
+  topicName: Alibi
+  introDialogue: {fileID: 11400000, guid: ff044d337957e0f4f8e264bd9066d1fd, type: 2}
+  correctEvidence: {fileID: 11400000, guid: abaf6136b0ce62647a13a0fd93b0b79d, type: 2}
+  winDialogue: {fileID: 11400000, guid: 3e8ed994314faf144a4e3a19f252c47d, type: 2}
+  failDialogue: {fileID: 11400000, guid: 6d8b42b8e6aab354e9fcaaa7238d5a35, type: 2}

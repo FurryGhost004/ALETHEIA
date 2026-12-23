@@ -1,0 +1,14 @@
+CharacterName,Content,AnimationTrigger,SpritePath
+Daren/Prosecutor:,"""...The Mr Sterling's motive.""",,Judge/Idle
+Walt/Judge,"""Mr. Sterling, please begin your testimony.""",,Judge/Idle
+Sebastian,"""Motive—what motive could I possibly have? They’re my own family. A few minor disagreements certainly wouldn’t be enough to drive me to murder.""",,Judge/Idle
+Walt/Judge,"""Thank you for your testimony. The prosecution may now proceed with its examination.""",,Prosecutor/Idle
+Daren/Prosecutor:,"""I wouldn't call it a minor disagreement. According to our investigation, Mr. Sterling had a poor academic record and forged his credentials to deceive his parents.""",,Lawyer/Idle
+Daren/Prosecutor:,"""Matters came to a head when his younger sister, Melody, enrolled at the same school and uncovered the truth. She told their parents, triggering a heated argument—one that even escalated into a physical altercation between Arthur and Mr. Sterling.""",,Judge/Idle
+Daren/Prosecutor:,"""That alone establishes a clear motive for the crime.""",,Prosecutor/Idle
+Mathias/Lawyer,"""Objection!""",,Prosecutor/Idle
+Mathias/Lawyer,"""Your Honor, the prosecution's argument only proves he had a motive that could have led to the tragedy—it does not prove he harbored the malice required to slaughter his own family.""",,Prosecutor/Idle
+Mathias/Lawyer,"""If we're talking about malicious intent, look no further than Mr. Gib next door. The idea that he wanted to silence the victims once and for all because they kept him from sleeping.""",,Prosecutor/Idle
+Mathias/Lawyer,"""...makes far more sense than Mr. Sterling committing mass murder over a lie about a school transcript.""",,Prosecutor/Idle
+Walt/Judge,"""Prosecutor, do you have concrete evidence proving that Mr. Sterling harbored enough malice to kill his own family?""",,Prosecutor/Idle
+Daren/Prosecutor:,(Let's see... the evidence pointing to Sebastian's malice toward his own family is...),,

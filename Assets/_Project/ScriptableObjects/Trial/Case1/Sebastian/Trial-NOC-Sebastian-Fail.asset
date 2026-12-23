@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35691d6ad6e610f4b8cd762bd2bfd486, type: 3}
+  m_Name: Trial-NOC-Sebastian-Fail
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueDatabase
+  _lines:
+  - _characterName: Daren/Prosecutor
+    _characterPortrait: {fileID: 0}
+    _content: '"Your Honour, please look at this."'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Daren/Prosecutor
+    _characterPortrait: {fileID: 0}
+    _content: '"It shows Mr. Sterling tried to steal his father''s assets."'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Mathias/Lawyer
+    _characterPortrait: {fileID: 0}
+    _content: '"Did you even remember to bring evidence to back up your claims? Otherwise,
+      the only thing on display here is your declining reputation."'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Daren/Prosecutor
+    _characterPortrait: {fileID: 0}
+    _content: "\"Well, you see\u2014...\""
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Walt/Judge
+    _characterPortrait: {fileID: 0}
+    _content: "\"That\u2019s enough, Prosecutor. You\u2019ve had plenty of time,
+      yet you\u2019ve failed to explain how Mr. Sterling could have stolen those
+      assets.\""
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Walt/Judge
+    _characterPortrait: {fileID: 0}
+    _content: '"Prosecutor, do you want to drop this topic, or present more evidence?"'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1

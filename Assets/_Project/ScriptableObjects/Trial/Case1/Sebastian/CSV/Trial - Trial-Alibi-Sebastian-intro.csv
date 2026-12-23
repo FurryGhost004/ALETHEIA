@@ -1,0 +1,14 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Daren/Prosecutor:,"""...Mr.Sterling's alibi.""",Blink|Talk,Prosecutor/Idle,,0,1
+Walt/Judge,"""Mr. Sterling, please begin your testimony.""",Blink|Talk,Judge/Idle,,0,1
+Sebastian,"""On the day of the incident, I left the house at three o'clock to go to the supermarket and prepare for a party that evening.""",Blink|Talk,Sebastian/Nervous,,0,1
+Sebastian,"""I stayed at my friend's place until around eight o'clock the next morning. When I got back, I found my father's body.""",Blink|Talk,Sebastian/Nervous,,0,1
+Walt/Judge,"""Thank you for your testimony. The prosecution may now proceed with its examination.""",Blink|Talk,Judge/Idle,,0,1
+Daren/Prosecutor,"""Your Honor, there's a gap in his alibi. The shop owner confirmed he entered the store around 3:30 PM and left near 4:00 PM.""",Blink|Talk,Prosecutor/Idle,,0,1
+Daren/Prosecutor,"""After that, there's no confirmation that he didn't return home. Worse, his friend's claim that he was there at 6:00 PM is unreliable—they'd already been drinking since 5:00 PM.""",Blink|Talk,Prosecutor/Idle,,0,1
+Daren/Prosecutor,"""It's entirely possible he showed up just to establish his presence, then slipped away to return home and murder Mr. Arthur.""",Blink|Talk,Prosecutor/Idle,,0,1
+Mathias/Lawyer,"""Objection! That's just your theory.""",Blink|Talk,Lawyer/Idle,,0,1
+Mathias/Lawyer,"""Your hypothesis sounds plausible and could well be true, but you have no proof he actually went home.""",Blink|Talk,Lawyer/Idle,,0,1
+Mathias/Lawyer,"""He might have gone somewhere else entirely where no one happened to see him.""",Blink|Talk,Lawyer/Idle,,0,1
+Walt/Judge,"""Prosecutor, can you prove that Mr. Sterling returned home?""",Blink|Talk,Judge/Idle,,0,1
+Daren/Prosecutor:,(Let's see... is there any evidence or witness to prove that he did return home?),Blink|Talk,Prosecutor/Idle,,0,1

@@ -1,0 +1,8 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Daren/Prosecutor:,"""Your Honour, please look at this.""",Blink|Talk,Prosecutor/Idle,,0,1
+Daren/Prosecutor:,"""It connect Mr. Sterling and the weapon""",Blink|Talk,Prosecutor/Idle,,0,1
+Mathias/Lawyer,"""Household items connected to a family member aren't particularly significant.""",Blink|Talk,Lawyer/Idle,,0,1
+Walt/Judge,"""Indeed. We need to prove Mr. Sterling used it and hid it away—not just that he had something to do with it.""",Blink|Talk,Judge/Idle,,0,1
+Daren/Prosecutor:,"""Well—...""",Blink|Talk,Prosecutor/Idle,,0,1
+Walt/Judge,"""It seems the prosecution is unable to refute defense counsel's argument that anyone could have used and hidden the weapons.""",Blink|Talk,Judge/Idle,,0,1
+Walt/Judge,"""Prosecutor, do you want to drop this topic, or present more evidence?""",Blink|Talk,Judge/Idle,,0,1

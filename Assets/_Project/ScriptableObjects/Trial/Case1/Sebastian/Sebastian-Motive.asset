@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df355c007e887a942bb50226738e7812, type: 3}
+  m_Name: Sebastian-Motive
+  m_EditorClassIdentifier: Assembly-CSharp::TrialTopic
+  topicName: Motive
+  introDialogue: {fileID: 11400000, guid: da291e2e352b69947b058a5242d1363d, type: 2}
+  correctEvidence: {fileID: 11400000, guid: dff08ba9f1c2ac449acb81f4e2294c98, type: 2}
+  winDialogue: {fileID: 11400000, guid: d1dfcff8e2ab3cb448e8d464552ff3ea, type: 2}
+  failDialogue: {fileID: 11400000, guid: f780128c17d91fc428b4eff4eb4426f3, type: 2}
