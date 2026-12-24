@@ -16,9 +16,23 @@ MonoBehaviour:
   - _characterName: 123
     _characterPortrait: {fileID: 0}
     _content: qweqw
+    _animationTriggers: []
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 0
   - _characterName: 15125
     _characterPortrait: {fileID: 0}
-    _content: qwadssad
+    _content: '123456
+
+'
+    _animationTriggers: []
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 0
   - _characterName: 123
     _characterPortrait: {fileID: 0}
     _content: sdghdf
+    _animationTriggers: []
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 0
