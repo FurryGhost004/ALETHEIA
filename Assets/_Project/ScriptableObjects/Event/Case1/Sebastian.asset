@@ -10,25 +10,19 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 26a77595e1727ce46b26ff4db3287b83, type: 3}
-  m_Name: NewNPCEvent
+  m_Name: Sebastian
   m_EditorClassIdentifier: Assembly-CSharp::NPCEventData
   npcID: Sebastian
-  eventType: 2
-  specificDay: 2
+  eventType: 1
+  specificDay: 0
   activeDays: 0100000003000000
-  intervalDays: 2
-  defaultPosition: {x: -5.90952, y: 4.762, z: 2.287}
-  defaultRotation: {x: 0, y: 72.61645, z: 0}
+  intervalDays: 0
+  defaultPosition: {x: -26.262, y: -2.5781898, z: 3.829}
+  defaultRotation: {x: 0, y: 90, z: 0}
   dayLocations:
   - day: 1
-    position: {x: -2.03, y: 4.762, z: 2.287}
-    rotation: {x: 0, y: 72.61645, z: 0}
-  - day: 2
-    position: {x: -2.03, y: 4.762, z: -0.82}
+    position: {x: 106.43, y: 12.495091, z: 67.46}
     rotation: {x: 0, y: 72.61645, z: 0}
   - day: 3
-    position: {x: -2.03, y: 4.762, z: -0.82}
-    rotation: {x: 0, y: 72.61645, z: 0}
-  - day: 4
-    position: {x: -8.801, y: 4.762, z: -0.82}
+    position: {x: 106.43, y: 12.495091, z: 67.46}
     rotation: {x: 0, y: 72.61645, z: 0}
