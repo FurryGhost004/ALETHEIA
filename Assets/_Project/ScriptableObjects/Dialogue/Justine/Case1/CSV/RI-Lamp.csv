@@ -1,0 +1,4 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""An old lamp...""",,Justine/Think,,0,1
+Justine,"""Still works. I wonder if he actually used it much...""",,Justine/Suprise,,0,1
+Justine,"""Or if it's just built to last.""",,Justine/Think,,0,1

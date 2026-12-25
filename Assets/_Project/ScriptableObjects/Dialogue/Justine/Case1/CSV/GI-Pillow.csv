@@ -1,0 +1,6 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Gib's pillows...""",,Justine/Think,,0,1
+Justine,"""Wait... doesn't he live alone? Why are there two pillows in his room?""",,Justine/Suprise,,0,1
+Justine,"""Did someone come by yesterday?""",,Justine/Think,,0,1
+,,,,,,
+,,,,  ,,

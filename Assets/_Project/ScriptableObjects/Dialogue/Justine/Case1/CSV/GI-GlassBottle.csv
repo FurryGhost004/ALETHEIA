@@ -1,0 +1,6 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""This glass bottle is...""",,Justine/Think,,0,1
+Justine,"""Wine... Well, it's not strange for him to drink something different.""",,Justine/Think,,0,1
+Justine,"""But this bottle looks familiar. Oh, right—it looks just like one of the bottles in Sebastian's room.""",,Justine/Think,,0,1
+Justine,"""Did Sebastian give it to him?""",,Justine/Think,,0,1
+,,,,  ,,

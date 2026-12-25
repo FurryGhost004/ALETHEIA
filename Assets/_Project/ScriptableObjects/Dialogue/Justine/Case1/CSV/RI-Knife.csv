@@ -1,0 +1,4 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Mr. Richmal's knife in the sink...""",,Justine/Think,,0,1
+Justine,"""Everything around here is completely dry, so I doubt he was washing it.""",,Justine/Think,,0,1
+Justine,"""He probably just tossed it in here in a rush after hearing Sebastian shout for help.""",,Justine/Think,,0,1

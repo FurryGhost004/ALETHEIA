@@ -1,0 +1,5 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Ms. Beatrice keeps her ID card in her handbag.""",,Justine/Think,,0,1
+Justine,"""Hmm... nothing strange there. It's totally normal to carry your ID in your bag.""",,Justine/Think,,0,1
+Justine,"""Besides, the killer has no reason to steal it.""",,Justine/Think,,0,1
+Justine,"""Walking around with the ID of someone you just murdered? Talk about asking to get caught.""",,Justine/Think,,0,1

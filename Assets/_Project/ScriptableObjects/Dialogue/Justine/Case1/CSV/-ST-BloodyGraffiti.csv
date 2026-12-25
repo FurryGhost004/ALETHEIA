@@ -1,0 +1,6 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justin,"""There are words scrawled on the wall in blood.""",,Justine/Suprise,,0,1
+Justin,"""'Come on, try praying'...""",,Justine/Think,,0,1
+Justin,"""And it's even misspelled.""",,Justine/Think,,0,1
+Justin,"""The culprit might've been poorly educated, drunk, or struggling to write in the dark.""",,Justine/Think,,0,1
+Justin,"""Well, even so... it's not like they could just erase it and try again anyway.""",,Justine/Think,,0,1

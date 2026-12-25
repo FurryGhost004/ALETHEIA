@@ -1,0 +1,4 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""A candle? Still lit? Who on earth would light this?""",,Justine/Suprise,,0,1
+Justine,"""Did the forensic team forget to blow it out after removing Ms. Beatrice's corpse?""",,Justine/Suprise,,0,1
+Justine,"Did Ms.Beatrice light it before she died? But wait, can a tiny candle really burn for this long?""",,Justine/Think,,0,1

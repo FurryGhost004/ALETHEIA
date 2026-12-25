@@ -1,0 +1,6 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Ms. Beatrice's phone...""",,Justine/Think,,0,1
+Justine,"""Seems like it isn't broken.""",,Justine/Think,,0,1
+Justine,"""What the... why is her screen so damn bright?""",,Justine/Suprise,,0,1
+Justine,"""Let me take a quick look before it burns my eyes out.""",,Justine/Suprise,,0,1
+Justine,"""Okay... she's got several missed calls from Mr. Arthur, plus another name I don't recognize, coming in right after she was killed.""",,Justine/Think,,0,1

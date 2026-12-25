@@ -1,0 +1,3 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Laurissa's coffee maker...""",,Justine/Think,,0,1
+Justine,"""It's still warm—she probably made a cup not long ago.""",,Justine/Think,,0,1

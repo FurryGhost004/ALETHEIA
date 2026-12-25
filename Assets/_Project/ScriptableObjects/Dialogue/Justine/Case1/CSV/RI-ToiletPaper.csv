@@ -1,0 +1,6 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Toilet paper inside a bathroom...""",,Justine/Suprise,,0,1
+Justine,"""What an astounding find.""",,Justine/Smirk,,0,1
+Justine,"""...Wait. There wasn't any toilet paper in the Sterlings' bathroom—not even a holder.""",,Justine/Think,,0,1
+Justine,"""Did the killer use it to wipe off the blood?""",,Justine/Think,,0,1
+Justine,"""Nah, that makes no sense. The shower was right next to the toilet, so rinsing off would've been way easier—and there's zero reason to take the holder along with the paper.""",,Justine/Think,,0,1

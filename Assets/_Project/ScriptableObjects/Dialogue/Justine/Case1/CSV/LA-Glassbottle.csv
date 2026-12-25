@@ -1,0 +1,4 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""This glass bottle... This smell...""",,Justine/Think,,0,1
+Justine,"""Oh, it's Koce... or something that smells just like it.""",,Justine/Think,,0,1
+Justine,"""Koce stopped using glass bottles a while ago, and this one doesn't even have a label. What even is this drink?""",,Justine/Think,,0,1

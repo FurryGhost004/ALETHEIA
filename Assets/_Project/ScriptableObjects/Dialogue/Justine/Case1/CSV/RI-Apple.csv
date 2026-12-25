@@ -1,0 +1,4 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Mr. Richmal's apple...""",,Justine/Think,,0,1
+Justine,"""Looks like he's got other fruits around, too.""",,Justine/Think,,0,1
+Justine,"""I've heard older folks can't eat as much as they used to... maybe this sort of thing makes up most of his diet nowadays.""",,Justine/Think,,0,1

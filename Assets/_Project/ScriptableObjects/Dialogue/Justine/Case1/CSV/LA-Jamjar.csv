@@ -1,0 +1,4 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Laurissa's jam jar...""",,Justine/Think,,0,1
+Justine,"""According to the label, this is... blueberry jam...""",,Justine/Think,,0,1
+Justine,"""Wait—why is the stuff inside red?""",,Justine/Suprise,,0,1

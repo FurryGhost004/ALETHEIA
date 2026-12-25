@@ -1,0 +1,4 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""A round table...""",,Justine/Think,,0,1
+Justine,"""Doesn't seem that dirty.""",,Justine/Think,,0,1
+Justine,"""Even though they didn't spend much time cooking, they still made time to eat together.""",,Justine/Think,,0,1

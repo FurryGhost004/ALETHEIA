@@ -1,0 +1,4 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Mr. Richmal's banana...""",,Justine/Think,,0,1
+Justine,"""Soft, easy to chew, not too sweet.""",,Justine/Think,,0,1
+Justine,"""I'd bet that's what I'd be reaching for too, once my own teeth start giving out in old age.""",,Justine/Think,,0,1

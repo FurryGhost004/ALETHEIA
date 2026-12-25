@@ -1,0 +1,5 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Laurissa's coffee cups...""",,Justine/Suprise,,0,1
+Justine,"""She did mention she got a call around midnight last night.""",,Justine/Suprise,,0,1
+Justine,"""I wonder if she heard anything while she was up.""",,,,0,1
+Justine,"""The victims had already been dead for hours by that point, sure, but it's still worth asking in case the culprit came back around that time.""",,,,0,1

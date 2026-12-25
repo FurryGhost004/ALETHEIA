@@ -1,0 +1,3 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""A knife rack on the wall...""",,Justine/Think,,0,1
+Justine,"""Wait, one of the slots is empty. And that missing blade has got to be the weapon used to kill the Sterlings.""",,Justine/Suprise,,0,1

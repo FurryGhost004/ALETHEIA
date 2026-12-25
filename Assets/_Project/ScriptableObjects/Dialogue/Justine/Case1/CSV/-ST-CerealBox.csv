@@ -1,0 +1,4 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Why is this cereal box still standing upright?""",,Justine/Suprise,,0,1
+Justine,"""Didn't a violent struggle happen right here in the kitchen?""",,Justine/Suprise,,0,1
+Justine,"""It's still completely new... the seal hasn't even been broken. It must've just been bought.""",,Justine/Think,,0,1

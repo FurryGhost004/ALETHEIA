@@ -1,0 +1,4 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Coffee cup...""",,Justine/Think,,0,1
+Justine,"""Though I didn't see a single trace of actual coffee anywhere in his place.""",,Justine/Think,,0,1
+Justine,"""Then again... a 'coffee cup' is just a name. Technically, you can put whatever you want inside it.""",,Justine/Think,,0,1

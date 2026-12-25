@@ -1,0 +1,4 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Cheese... with holes?""",,Justine/Suprise,,0,1
+Justine,"""Wait, what kind of cheese actually has holes in it?""",,Justine/Suprise,,0,1
+Justine,"""Ah, right. Probably Emmental.""",,Justine/Think,,0,1

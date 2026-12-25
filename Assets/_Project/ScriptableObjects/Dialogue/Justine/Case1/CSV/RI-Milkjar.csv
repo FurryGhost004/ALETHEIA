@@ -1,0 +1,4 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""A big glass jar of milk...""",,Justine/Think,,0,1
+Justine,"""For someone who liked tea, having milk around isn't unusual.""",,Justine/Think,,0,1
+Justine,"""Still, keeping it in glass? These days most stores only sell it in plastic bottles or cartons. Makes me wonder where he got this from...""",,Justine/Think,,0,1

@@ -1,0 +1,4 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""A handbag right in the middle of the Sterlings' bedroom??""",,Justine/Think,,0,1
+Justine,"""This probably belongs to Ms. Beatrice, right?""",,Justine/Think,,0,1
+Justine,"""Was the killer trying to steal something? But all the valuables are still here... I wonder what they were actually looking for.""",,Justine/Think,,0,1

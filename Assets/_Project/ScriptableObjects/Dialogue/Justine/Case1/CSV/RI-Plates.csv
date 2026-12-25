@@ -1,0 +1,3 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""A stack of plates...""",,Justine/Think,,0,1
+Justine,"""Well, no actual meal ever got finished here, so these look completely untouched.""",,Justine/Think,,0,1

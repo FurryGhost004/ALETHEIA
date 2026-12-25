@@ -1,0 +1,4 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""A teaspoon...""",,Justine/Think,,0,1
+Justine,"""I feel like only someone truly dedicated to tea would own a spoon just for stirring it.""",,Justine/Think,,0,1
+Justine,"""Whenever I stir my tea, I just grab whatever's within reach—a fork, or even a single chopstick.""",,Justine/Think,,0,1

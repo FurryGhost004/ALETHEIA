@@ -1,0 +1,6 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""A beer keg...""",,Justine/Think,,0,1
+Justine,"""I could already smell alcohol just standing near him, so I figured this guy was a heavy drinker.""",,Justine/Think,,0,1
+Justine,"""But having an entire beer keg is in a whole other league.""",,Justine/Defeated,,0,1
+Justine,"""He even put it in an ice tub to keep it cold.""",,Justine/Defeated,,0,1
+,,,,  ,,

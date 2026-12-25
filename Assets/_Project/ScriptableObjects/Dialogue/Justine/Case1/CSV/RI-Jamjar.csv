@@ -1,0 +1,4 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Strawberry jam...""",,Justine/Think,,0,1
+Justine,"""I've heard jam and biscuits were a staple for troops in the war zone.""",,Justine/Think,,0,1
+Justine,"""Quick, easy to eat, no cooking required.""",,Justine/Think,,0,1

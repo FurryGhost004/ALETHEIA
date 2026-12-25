@@ -1,0 +1,8 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""There's bread in the oven... Somehow, it hasn't burned to a crisp.""",,Justine/Think,,0,1
+Justine,"""Ms. Beatrice came home and was killed way earlier than Mr. Arthur.""",,Justine/Think,,0,1
+Justine,"""So the one who put this in must've been him.""",,Justine/Think,,0,1
+Justine,"""If the oven was left on, the bread would've turned into charcoal long before Sebastian found his father's body this morning.""",,Justine/Think,,0,1
+Justine,"""Then who turned the oven off? The culprit?""",,Justine/Suprise,,0,1
+Justine,"""Wow!!How thoughtful...""",,Justine/Smirk,,0,1
+Justine,"""...Unless the culprit lives in this very same building, and didn't want the whole place catching fire.""",,Justine/Think,,0,1

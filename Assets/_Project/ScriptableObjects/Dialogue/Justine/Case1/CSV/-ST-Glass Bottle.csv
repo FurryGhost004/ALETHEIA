@@ -1,0 +1,4 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""A glass bottle...in the freezer??""",,Justine/Suprise,,0,1
+Justine,"""Isn't that going to make the glass shatter?""",,Justine/Suprise,,0,1
+Justine,"""Which genius came up with this idea?""",,Justine/Suprise,,0,1

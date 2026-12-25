@@ -1,0 +1,5 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justin,"""Wait! This bat is stained with blood.""",,Justine/Suprise,,0,1
+Justin,"""This must have been the weapon used to kill Melody.""",,Justine/Think,,0,1
+Justin,"""But why hide it in the kitchen cabinet? It's hardly a secure hiding spot.""",,Justine/Think,,0,1
+Justin,"""And why didn't the killer use this on Arthur and Beatrice as well... why switch to a knife instead?""",,Justine/Think,,0,1

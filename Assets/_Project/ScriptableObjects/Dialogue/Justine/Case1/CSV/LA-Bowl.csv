@@ -1,0 +1,4 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Laurissa's bowls...""",,Justine/Think,,0,1
+Justine,"""They're pretty clean, and I see some food cooking in the pan.""",,Justine/Think,,0,1
+Justine,"""It's a little surprising that she actually cooks—she seems more like the type to order fast food.""",,Justine/Think,,0,1

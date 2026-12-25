@@ -1,0 +1,4 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""A metal tin...""",,Justine/Think,,0,1
+Justine,"""Some dried leaves and flowers inside... I'm guessing it's tea.""",,Justine/Think,,0,1
+Justine,"""Still... why would anyone keep tea leaves in the fridge?""",,Justine/Think,,0,1
