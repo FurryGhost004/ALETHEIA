@@ -13,17 +13,26 @@ MonoBehaviour:
   m_Name: ST-JU-LetterTray
   m_EditorClassIdentifier: Assembly-CSharp::DialogueDatabase
   _lines:
-  - _characterName: Justin
+  - _characterName: Justine
     _characterPortrait: {fileID: 0}
     _content: '"Oh! A letter tray ..."'
-    _animationTrigger: 
-  - _characterName: Justin
+    _animationTriggers: []
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 0
+  - _characterName: Justine
     _characterPortrait: {fileID: 0}
     _content: '"I haven''t seen one of these in ages. Doesn''t everyone just use
       email nowadays?"'
-    _animationTrigger: 
-  - _characterName: Justin
+    _animationTriggers: []
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 0
+  - _characterName: Justine
     _characterPortrait: {fileID: 0}
     _content: '"Unless... the killer cleared out all the letters after murdering
       the Sterlings."'
-    _animationTrigger: 
+    _animationTriggers: []
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 0
