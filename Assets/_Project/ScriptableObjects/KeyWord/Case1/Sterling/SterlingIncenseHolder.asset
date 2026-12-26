@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a13e220e0bebf4142a7c5d3711a6c42d, type: 3}
-  m_Name: SterlingDiffuserVase
+  m_Name: SterlingIncenseHolder
   m_EditorClassIdentifier: Assembly-CSharp::KeywordData
   _id: ste_24
-  _keywordName: STDVASE
-  _itemName: Sterling diffuser vase
+  _keywordName: STIH
+  _itemName: Sterling incense holder
   _description: Located on the offering tray in Sterlings's room
   _icon: {fileID: 21300000, guid: 547bd192570b7e1489c39ea6e2ca6e42, type: 3}
   _playerNote: 
