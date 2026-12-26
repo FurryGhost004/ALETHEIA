@@ -1,0 +1,3 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Mr. Richmal, why did you leave the knife in the sink? It doesn't look dirty at all.""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""Oh, I put it in the sink? Well, after I heard Mr. Sebastian shout, I just set it down somewhere nearby.""",Blink|Talk,Richmal/Idle,,0,1

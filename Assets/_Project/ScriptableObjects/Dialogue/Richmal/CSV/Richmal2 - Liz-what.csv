@@ -1,0 +1,4 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Mr. Richmal, what does Lizette do?""",,Justine/Idle,,0,1
+Richmal,"""Miss Lizette... hmm, sorry, I don't know much about her.""",Blink|Talk,Richmal/Idle,,0,1
+Richmal,"""She’s a friend of Ryland’s, so they’re around the same age—I’m guessing she’s a student.""",Blink|Talk,Richmal/Idle,,0,1

@@ -1,0 +1,6 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Mr. Richmal, why don't you keep any medals?""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""Well, I left them back at the farm. My wife and son didn't want to throw them all away because I need them to claim veteran benefits, though keeping them around still triggers my trauma.""",Blink|Talk,Richmal/Idle,,0,1
+Justine,"""So that's why you became a landlord here? But why do you have this album with you if it's triggering your trauma?""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""I got over it a long time ago, so when my son brought the album here to test if it was true, he just left it here ever since.""",Blink|Talk,Richmal/Idle,,0,1
+Richmal,"""And I take no pride in those medals, either—for in the darkness, I couldn’t even tell whether I had taken out an enemy or killed one of my own men.""",Blink|Talk,Richmal/Idle,,0,1

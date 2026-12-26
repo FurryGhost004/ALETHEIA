@@ -1,0 +1,5 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Mr. Richmal, what are you planning to do with that fork?""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""Huh? Which fork?""",Blink|Talk,Richmal/Suprised,,0,1
+Justine,"""The one on the table.""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""Oh, that's a fork? I was planning to use a spoon—I guess my eyesight must be getting worse.""",Blink|Talk,Richmal/Laugh,,0,1

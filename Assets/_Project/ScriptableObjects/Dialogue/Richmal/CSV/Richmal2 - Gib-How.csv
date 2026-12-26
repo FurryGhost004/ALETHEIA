@@ -1,0 +1,4 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Mr. Richmal, how long has Gib lived here?""",,Justine/Idle,,0,1
+Richmal,"""He’s been here for just about 10 years now.""",Blink|Talk,Richmal/Idle,,0,1
+Richmal,"""He’s the last one left from the original tenants—the ones from when this building first opened.""",Blink|Talk,Richmal/Idle,,0,1

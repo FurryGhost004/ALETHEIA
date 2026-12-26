@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Sebastian
   m_EditorClassIdentifier: Assembly-CSharp::SuspectData
   _npcId: Sebastian
-  _npcName: Sebastian
+  _npcName: Sebastian Sterling
   _portrait: {fileID: 21300000, guid: 398836d11002c554488f0fd58d0947fb, type: 3}
   _address: 25/74 Birch Street,Room 2-Jules apartment
   _height: 1m78

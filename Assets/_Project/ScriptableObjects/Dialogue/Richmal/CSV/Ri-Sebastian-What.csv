@@ -1,0 +1,3 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""What do you know about Mr.Sebastian?""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""I rarely see or talk to him, so I’m not really sure. But according to his parents, he does well in his studies, though he also tends to spend a lot of time hanging out with his friends.""",Blink|Talk,Richmal/Idle,,0,1

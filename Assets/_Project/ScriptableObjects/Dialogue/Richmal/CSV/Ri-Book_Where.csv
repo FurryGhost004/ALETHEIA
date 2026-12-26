@@ -1,0 +1,15 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Mr. Richmal, where are your comrades in this album?""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""They're... all gone. I'm the lone survivor of the squad.""",Blink|Talk,Richmal/Idle,,0,1
+Justine,"""Oh, I'm sorry. That must have been horrible.""",Blink|Talk,Justine/Sad,,0,1
+Richmal,"""Indeed. That engagement was an unexpected encounter in the forest; because of the cold, we had lit a fire, but the moment it flared up, we realized a group of enemy troops was stationed nearby.""",Blink|Talk,Richmal/Idle,,0,1
+Richmal,"""We hurriedly extinguished the fire and scrambled for cover, spending the entire night in a fierce exchange of gunfire.""",Blink|Talk,Richmal/Idle,,0,1
+Richmal,"""It was a chaotic situation; both sides kept moving because the flashes and sound of gunfire constantly gave away their positions—to the point where we couldn't even tell whether the person firing was friend or foe.""",Blink|Talk,Richmal/Idle,,0,1
+Richmal,"""As dawn broke, I found myself surrounded by the bodies of both enemies and comrades. Ah, forgive me for wasting your time—I got lost in thought and ended up rambling on to you.""",Blink|Talk,Richmal/Idle,,0,1
+Justine,"""Oh, it's fine, you don't need to apologize. So after that, did you try to get out of the forest by yourself?""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""Well, I wasn't exactly alone—there was another survivor with me.""",Blink|Talk,Richmal/Idle,,0,1
+Richmal,"""Didn't you say you were the lone survivor of the squad?""",Blink|Talk,Richmal/Idle,,0,1
+Richmal,"""That’s true, but that person belonged to the opposing side; we had mistakenly believed we were comrades fighting alongside one another, only to realize—once daylight broke—that we were actually enemies.""",Blink|Talk,Richmal/Idle,,0,1
+Richmal,"""But both of us were completely exhausted, and we had run out of ammunition; eventually, we decided to help each other get out of the forest.""",Blink|Talk,Richmal/Idle,,0,1
+Richmal,"""Ironically, I ended up crossing paths with him again—and he’s the only person from that time I’ve stayed in touch with.""",Blink|Talk,Richmal/Laugh,,0,1
+Justine,"""I see""",Blink|Talk,Justine/Sad,,0,1

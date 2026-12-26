@@ -1,0 +1,4 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""What do you know about Ms.Beatrice?""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""Ms. Beatrice is a very meticulous person—and arguably quite stubborn, too. The younger residents don’t particularly like her, as she’s always nagging and nitpicking.""",Blink|Talk,Richmal/Idle,,0,1
+Richmal,"""She held an even stronger aversion toward Gib than Mr. Arthur did—for beyond their religious disagreements, she also loathed his slovenly ways and heavy drinking.""",Blink|Talk,Richmal/Idle,,0,1

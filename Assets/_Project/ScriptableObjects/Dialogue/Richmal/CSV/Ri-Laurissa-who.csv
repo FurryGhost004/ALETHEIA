@@ -1,0 +1,5 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Mr. Richmal, who is Laurissa?""",,Justine/Idle,,0,1
+Richmal,"""Oh, Miss Laurissa—she's the one who lives in Room 2.""",Blink|Talk,Richmal/Idle,,0,1
+Richmal,"""She may look a bit lethargic, but if you need her help, just ask. She might grumble, yet she always gets the job done.""",Blink|Talk,Richmal/Idle,,0,1
+Justine,"""Oh, is that so? Thanks for the advice.""",,Justine/Idle,,0,1

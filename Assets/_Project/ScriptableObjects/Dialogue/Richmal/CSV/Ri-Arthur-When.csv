@@ -1,0 +1,9 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""When was the last time you saw Mr. Arthur?""",Blink|Talk,Justine/Idle,,0,1
+Justine,"""Where did you last see Mr Arthur?""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""I didn't see or run into Mr. Arthur yesterday, as he and his wife usually take the stairs on the opposite side.""",Blink|Talk,Richmal/Idle,,0,1
+Richmal,"""However, I still heard them reciting their prayers in the morning, so I suppose the last time I noticed his presence was yesterday morning in their apartment.""",Blink|Talk,Richmal/Idle,,0,1
+Justine,"Speaking of sounds—did you hear anything suspicious yesterday?""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""Actually, wait—there was a sound last night, but it wasn’t anything suspicious.""",Blink|Talk,Richmal/Idle,,0,1
+Richmal,"""It was just the sound of a table or chair being knocked over.""",Blink|Talk,Richmal/Idle,,0,1
+Richmal,"""Their apartment had a wall added to make room for their two children, so it’s quite cramped now and bumping into furniture happens pretty often.""",Blink|Talk,Richmal/Idle,,0,1

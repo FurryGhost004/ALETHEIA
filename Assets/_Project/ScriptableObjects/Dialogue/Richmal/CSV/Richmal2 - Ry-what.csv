@@ -1,0 +1,4 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Mr. Richmal, what does Ryland do?""",,Justine/Idle,,0,1
+Richmal,"""Mr. Ryland is a student, but he also works as a supermarket warehouse worker.""",Blink|Talk,Richmal/Idle,,0,1
+Richmal,"""He’s quite strong, so he’s helped me carry a fair amount of stuff—though he’s also a bit of a chatterbox and rather nosy. Still, if you’re looking to hear some rumors, he’s the one to ask.""",Blink|Talk,Richmal/Idle,,0,1

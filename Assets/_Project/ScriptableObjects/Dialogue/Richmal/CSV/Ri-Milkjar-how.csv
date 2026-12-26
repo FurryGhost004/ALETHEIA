@@ -1,0 +1,3 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Mr. Richmal, how did you get this jar of milk? Usually, milk in supermarkets comes in paper cartons.""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""That jar of milk came from my son’s farm. He didn’t just share it with me—others in the apartment building received some, too.""",Blink|Talk,Richmal/Idle,,0,1

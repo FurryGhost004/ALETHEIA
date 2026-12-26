@@ -1,0 +1,9 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Mr. Richmal, why are you eating this can of beans? At your age, isn't that bad for your health?""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""You could say it’s a matter of nostalgia; during the Dark War, canned goods were the primary source of food.""",Blink|Talk,Richmal/Idle,,0,1
+Justine,"""I’ve heard that many energy sources were cut off during the Dark War—but why couldn’t you just build a fire to cook or warm things up?""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""Since smoke would reveal our position, if we wanted a fire, we would have to start it ourselves—we didn’t even have any matches.""",Blink|Talk,Richmal/Idle,,0,1
+Justine,"""Not even any matches? My grandmother used to tell me that people relied on matches to light candles.""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""As you already know, during the Dark War, power was concentrated in industrial zones and most power plants were destroyed—leading to a sharp decline in production; besides, there were many other things that needed to be produced, not just matches.""",Blink|Talk,Richmal/Idle,,0,1
+Richmal,"""So there was only enough to distribute to the civilians—oh, and another reason was that they didn’t want the soldiers wasting matches to light cigarettes.""",Blink|Talk,Richmal/Idle,,0,1
+Justine,"""Oh, I see""",Blink|Talk,Justine/Idle,,0,1

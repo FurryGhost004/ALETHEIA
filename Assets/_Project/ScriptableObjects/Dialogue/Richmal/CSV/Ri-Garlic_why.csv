@@ -1,0 +1,5 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Mr. Richmal, why are you putting a whole bulb of garlic in the fridge?""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""Oh, Ms. Beatrice recommended that I put it in to deodorize the refrigerator several days ago.""",Blink|Talk,Richmal/Idle,,0,1
+Justine,"""Ms. Beatrice?""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""Indeed. We had some tea and a brief conversation with Ms. Beatrice and Miss Laurissa around then.""",Blink|Talk,Richmal/Idle,,0,1

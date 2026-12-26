@@ -1,0 +1,4 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Mr. Richmal, who is Lizette?""",,Justine/Idle,,0,1
+Richmal,"""Oh, Miss Lizette—she's the one who lives in Room 5.""",Blink|Talk,Richmal/Idle,,0,1
+Richmal,"""My granddaughter is quite fond of her, since she has a lot of novels in her room.""",Blink|Talk,Richmal/Idle,,0,1

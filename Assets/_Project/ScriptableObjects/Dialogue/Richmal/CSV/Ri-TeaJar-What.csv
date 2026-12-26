@@ -1,0 +1,3 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Mr. Richmal, what are the red tea leaves in this jar?""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""Oh, that's hibiscus tea—it gives a vibrant red color when you brew it. Speaking of tea, I remember I have a tin box for tea that I lent to the Sterlings. I don’t think they’ve returned it yet.""",Blink|Talk,Richmal/Idle,,0,1

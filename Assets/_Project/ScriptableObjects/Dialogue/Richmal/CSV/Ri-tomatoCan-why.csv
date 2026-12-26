@@ -1,0 +1,5 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Mr. Richmal, why buy this can of tomatoes? Wouldn't your son send you some?""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""Well, they're currently out of season, so if I want tomatoes, I have to buy them.""",Blink|Talk,Richmal/Idle,,0,1
+Justine,"""Then why didn't you buy a fresh one?""",Blink|Talk,,,0,1
+Richmal,"""Canned tomatoes are already prepped, so I can skip a lot of hassle.""",Blink|Talk,,,0,1

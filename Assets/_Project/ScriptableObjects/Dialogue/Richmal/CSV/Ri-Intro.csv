@@ -1,0 +1,8 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Hello, sir. I'm Justine from the police department. I believe Marcus already spoke with you earlier, but could I get your name, what you do, and have you walk me through what happened one more time?""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""Of course, young man—would you like to come inside for a cup of tea while you listen to what I have to say?""",Blink|Talk,Richmal/Smile,,0,1
+Justine,"""Oh... thank you, sir, but please don't go to any trouble.""",Blink|Talk,Justine/Suprise,,0,1
+Richmal,"""Haha, youngsters these days are a bit hasty, aren't they? Well, alright then. If you have a change of mind and want a cup of tea, feel free to stop by my apartment.""",Blink|Talk,Richmal/Laugh,,0,1
+Richmal,"""Let's start, shall we? I'm Richmal Jules, and I'm the landlord of this apartment building.""",Blink|Talk,Richmal/Idle,,0,1
+Richmal,"""Earlier this morning, I heard Sebastian shouting for help from the upper floor. I hurried up there as quickly as I could, and I saw Sebastian sitting on the floor, crying, while Ryland stood next to him calling the police.""",Blink|Talk,Richmal/Idle,,0,1
+Richmal,"""That's about all I know. All I did was calm Sebastian down.""",Blink|Talk,Richmal/Idle,,0,1

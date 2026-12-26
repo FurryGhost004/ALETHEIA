@@ -1,0 +1,3 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Mr. Richmal, how long have you had this sofa?""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""I bought it like a year ago. I had an even older one, but I gave it to Lizette recently.""",Blink|Talk,Richmal/Idle,,0,1

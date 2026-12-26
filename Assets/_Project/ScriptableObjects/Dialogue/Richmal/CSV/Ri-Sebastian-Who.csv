@@ -1,0 +1,3 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Who is Mr.Sebastian?""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""As far as I know, he is the eldest son of the Sterling family and is currently attending Saint Victoria.""",Blink|Talk,Richmal/Idle,,0,1

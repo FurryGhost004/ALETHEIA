@@ -1,0 +1,5 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Mr. Richmal, who is Gib?""",,Justine/Idle,,0,1
+Richmal,"""Oh, Mr. Gib—he's the one who lives in Room 4.""",Blink|Talk,Richmal/Idle,,0,1
+Richmal,"""I rarely ever saw him sober. Even with his frequent drunkenness and crude language, he never went as far as a physical fight—at most, he'd just hurl insults or start arguments.""",Blink|Talk,Richmal/Idle,,0,1
+Justine,"""Hmm, I see.""",,Justine/Idle,,0,1

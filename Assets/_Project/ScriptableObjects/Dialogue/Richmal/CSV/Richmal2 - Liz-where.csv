@@ -1,0 +1,4 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Mr. Richmal, where does Lizette live?""",,Justine/Idle,,0,1
+Richmal,"""Currently, she is living in Room 5 on the third floor.""",Blink|Talk,Richmal/Idle,,0,1
+Richmal,"""Room 5 is next to Ryland's room.""",Blink|Talk,Richmal/Idle,,0,1

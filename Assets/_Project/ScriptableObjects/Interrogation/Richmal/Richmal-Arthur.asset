@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad21d791df3aed843918bf3457e3687a, type: 3}
+  m_Name: Richmal-Arthur
+  m_EditorClassIdentifier: Assembly-CSharp::InterrogationDatabase
+  _npcId: Richmal
+  _keyword: {fileID: 11400000, guid: e3dfd35b180bdbd4e9a3ef2833a704ba, type: 2}
+  _responses:
+  - _whType: 0
+    _dialogueResponse: {fileID: 11400000, guid: 36daf1a857be8ca45acca44ff13e9a30, type: 2}
+  - _whType: 1
+    _dialogueResponse: {fileID: 11400000, guid: a4fb559f3f2d8f347a7c65b284069963, type: 2}
+  - _whType: 2
+    _dialogueResponse: {fileID: 11400000, guid: d88ee68d12965d74bb7930ae0aa3d938, type: 2}
+  - _whType: 3
+    _dialogueResponse: {fileID: 11400000, guid: 27d75d7170f0efd43b0cc38bf489c2cb, type: 2}
+  - _whType: 4
+    _dialogueResponse: {fileID: 11400000, guid: 06836909613db304d86741e49052db7f, type: 2}
+  - _whType: 5
+    _dialogueResponse: {fileID: 11400000, guid: 9bf95d7307a5faf4089855c4c3965198, type: 2}

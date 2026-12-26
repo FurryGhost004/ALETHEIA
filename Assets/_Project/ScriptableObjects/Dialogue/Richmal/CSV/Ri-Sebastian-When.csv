@@ -1,0 +1,4 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""When was the last time you saw Mr. Sebastian?""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""I didn’t see him yesterday, and I didn’t notice whether he left in the morning or not. I only saw Miss Melody heading up the stairs around midday.""",Blink|Talk,Richmal/Idle,,0,1
+Richmal,"""Ah, I forgot about the afternoon—I saw Miss Lizette return, and Mrs. Cordell stopped by between 5:00 and 6:00 PM for just a few minutes before leaving again.""",Blink|Talk,Richmal/Idle,,0,1

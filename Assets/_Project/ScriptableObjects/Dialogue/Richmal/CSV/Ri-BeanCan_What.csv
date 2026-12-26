@@ -1,0 +1,7 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Mr. Richmal, what’s this can of beans on the table?""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""That’s my breakfast, young man.""",Blink|Talk,Richmal/Idle,,0,1
+Justine,"""You’re having bean stew for breakfast—isn’t that a bit heavy?""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""Haha, kids these days... Back when I was in the service, food was just food; whether you called it breakfast or dinner, that was really just a name, nothing more.""",Blink|Talk,Richmal/Smile,,0,1
+Justine,"""Were you in the military?""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""Yes, I’m a veteran who fought in the Dark War.""",Blink|Talk,Richmal/Idle,,0,1

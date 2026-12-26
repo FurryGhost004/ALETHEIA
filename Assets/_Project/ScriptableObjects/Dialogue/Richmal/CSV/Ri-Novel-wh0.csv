@@ -1,0 +1,3 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Mr. Richmal, who is this novel for?""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""That’s my granddaughter’s favorite novel, 'Into the Wonderland.' The little girl would only fall asleep after I read it to her.""",Blink|Talk,Richmal/Idle,,0,1
