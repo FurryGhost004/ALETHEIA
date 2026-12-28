@@ -1,0 +1,3 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""This round table...""",,Justine/Think,,0,1
+Justine,"""It seems dinner table of his family.""",,Justine/Think,,0,1

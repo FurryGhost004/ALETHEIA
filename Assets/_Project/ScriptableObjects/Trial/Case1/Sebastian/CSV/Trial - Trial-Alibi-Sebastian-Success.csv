@@ -1,0 +1,12 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Daren/Prosecutor,"""Your Honor, there is a witness saw Sebastian return home—or, to be more precise, saw him leave the house at 8 p.m..""",Blink|Talk,Prosecutor/Idle,,0,1
+Daren/Prosecutor,"""His name is Ryland Desiree.""",Blink|Talk,Prosecutor/Idle,,0,1
+Daren/Prosecutor,"""According to Ryland, he bumped into Mr. Sterling on the right staircase while carrying the delivered pizzas back to his room.""",Blink|Talk,Prosecutor/Idle,,0,1
+Daren/Prosecutor,"""I confirmed with the pizza shop that an order was indeed delivered to this building at 8:00 PM.""",Blink|Talk,Prosecutor/Idle,,0,1
+Mathias/Lawyer,"""Objection! Do you have any evidence that proves they bumped into each other?""",Blink|Talk,Lawyer/Idle,,0,1
+Justine,"""Your Honor, when I spoke individually with the four people who were in Ryland’s room watching the soccer match, they all confirmed that one of the pizzas had been folded over and the box appeared dented.""",Blink|Talk,Prosecutor/Idle,,0,1
+Mathias/Lawyer,"""Guh—...""",Blink|Talk,Prosecutor/Idle,,0,1
+Walt/Judge,"""Counsel, do you have any further objections?""",Blink|Talk,Prosecutor/Idle,,0,1
+Mathias/Lawyer,"""N—no, Your Honor.""",Blink|Talk,Lawyer/Idle,,0,1
+Walt/Judge,"""Then it is settled. On this matter, I find that Mr. Sterling's alibi is rejected.""",Blink|Talk,Judge/Idle,,0,1
+Daren/Prosecutor:,"""Thank you, Your Honor.""",Blink|Talk,Prosecutor/Idle,,0,1

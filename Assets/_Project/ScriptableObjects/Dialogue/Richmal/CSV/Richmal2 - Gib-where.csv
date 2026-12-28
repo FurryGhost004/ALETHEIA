@@ -1,0 +1,4 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Mr. Richmal, where does Gib live?""",,Justine/Idle,,0,1
+Richmal,"""Currently, he is living in Room 4 on the second floor.""",Blink|Talk,Richmal/Idle,,0,1
+Richmal,"""Room 4 is next to Sterlings room.""",Blink|Talk,Richmal/Idle,,0,1

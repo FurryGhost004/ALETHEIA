@@ -1,0 +1,5 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""A jar of tea...""",,Justine/Think,,0,1
+Justine,"""The tea leaves inside look dark and reddish. What kind of tea is this?""",,Justine/Think,,0,1
+Justine,"""I don't think it's red tea—that stuff isn't actually red despite its name.""",,Justine/Think,,0,1
+Justine,"""I should just ask Mr. Richmal about it.""",,Justine/Think,,0,1

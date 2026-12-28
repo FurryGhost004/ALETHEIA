@@ -1,0 +1,4 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""This red tube is... what, a tube of sleeping pills?""",,Justine/Suprise,,0,1
+Justine,"""There has to be a reason why it was locked in the bedside drawer right alongside the shoebox hiding the bloody knife.""",,Justine/Suprise,,0,1
+Justine,"""Either the killer hid it there along with the weapon, or it was already kept in this drawer all along.""",,,,0,1

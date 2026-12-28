@@ -13,11 +13,31 @@ MonoBehaviour:
   m_Name: ST-JU-Bible
   m_EditorClassIdentifier: Assembly-CSharp::DialogueDatabase
   _lines:
-  - _characterName: Justin
-    _characterPortrait: {fileID: 21300000, guid: 9451a01b621d3ee43a698227c12c5806, type: 3}
-    _content: 1
-    _animationTrigger: 
-  - _characterName: Justin
-    _characterPortrait: {fileID: 21300000, guid: f8e85528ff79c9747913f1b08536565b, type: 3}
-    _content: 2
-    _animationTrigger: 
+  - _characterName: Justine
+    _characterPortrait: {fileID: 0}
+    _content: '"Hmm... a Bible."'
+    _animationTriggers: []
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Justine
+    _characterPortrait: {fileID: 0}
+    _content: '"Well, nothing unusual about it."'
+    _animationTriggers: []
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Justine
+    _characterPortrait: {fileID: 0}
+    _content: '"They were dedicated believers, after all."'
+    _animationTriggers: []
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Justine
+    _characterPortrait: {fileID: 0}
+    _content: '"Compared to that huge statue over there, this is rather tame."'
+    _animationTriggers: []
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1

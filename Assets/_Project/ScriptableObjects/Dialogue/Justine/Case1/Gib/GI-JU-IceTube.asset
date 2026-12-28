@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35691d6ad6e610f4b8cd762bd2bfd486, type: 3}
+  m_Name: GI-JU-IceTube
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueDatabase
+  _lines:
+  - _characterName: Justine
+    _characterPortrait: {fileID: 0}
+    _content: '"Gib''s ice tub..."'
+    _animationTriggers: []
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Justine
+    _characterPortrait: {fileID: 0}
+    _content: '"The ice has mostly melted, though it''s still pretty cold."'
+    _animationTriggers: []
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Justine
+    _characterPortrait: {fileID: 0}
+    _content: '"So he drank late into the night..."'
+    _animationTriggers: []
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Justine
+    _characterPortrait: {fileID: 0}
+    _content: '"Wait... wasn''t he supposed to be on shift then? Why was he sitting
+      here drinking?"'
+    _animationTriggers: []
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Justine
+    _characterPortrait: {fileID: 0}
+    _content: '"Killers usually calm themselves down with things like tobacco or
+      alcohol after committing a crime."'
+    _animationTriggers: []
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Justine
+    _characterPortrait: {fileID: 0}
+    _content: "\"I shouldn't jump to conclusions too fast, but he's definitely one
+      of the main suspects here\u2014given his grudge against the Sterling family
+      and a lack of a solid alibi, especially with all that heavy drinking unaccounted
+      for.\""
+    _animationTriggers: []
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1

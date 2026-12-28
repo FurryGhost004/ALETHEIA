@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35691d6ad6e610f4b8cd762bd2bfd486, type: 3}
+  m_Name: Ri-FirstTime
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueDatabase
+  _lines:
+  - _characterName: Justine
+    _characterPortrait: {fileID: 0}
+    _content: '"Hello, sir. I''m Justine from the police department. I believe Marcus
+      already spoke with you earlier, but could I get your name, what you do, and
+      have you walk me through what happened one more time?"'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Richmal
+    _characterPortrait: {fileID: 0}
+    _content: "\"Of course, young man\u2014would you like to come inside for a cup
+      of tea while you listen to what I have to say?\""
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Justine
+    _characterPortrait: {fileID: 0}
+    _content: '"Oh... thank you, sir, but please don''t go to any trouble."'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Richmal
+    _characterPortrait: {fileID: 0}
+    _content: '"Haha, youngsters these days are a bit hasty, aren''t they? Well,
+      alright then. If you have a change of mind and want a cup of tea, feel free
+      to stop by my apartment."'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Richmal
+    _characterPortrait: {fileID: 0}
+    _content: '"Let''s start, shall we? I''m Richmal Jules, and I''m the landlord
+      of this apartment building."'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Richmal
+    _characterPortrait: {fileID: 0}
+    _content: '"Earlier this morning, I heard Sebastian shouting for help from the
+      upper floor. I hurried up there as quickly as I could, and I saw Sebastian
+      sitting on the floor, crying, while Ryland stood next to him calling the police."'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Richmal
+    _characterPortrait: {fileID: 0}
+    _content: '"That''s about all I know. All I did was calm Sebastian down."'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1

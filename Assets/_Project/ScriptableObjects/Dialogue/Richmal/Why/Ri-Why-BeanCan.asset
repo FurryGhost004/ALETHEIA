@@ -1,0 +1,98 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35691d6ad6e610f4b8cd762bd2bfd486, type: 3}
+  m_Name: Ri-Why-BeanCan
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueDatabase
+  _lines:
+  - _characterName: Justine
+    _characterPortrait: {fileID: 0}
+    _content: '"Mr. Richmal, why are you eating this can of beans? At your age, isn''t
+      that bad for your health?"'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Richmal
+    _characterPortrait: {fileID: 0}
+    _content: "\"You could say it\u2019s a matter of nostalgia; during the Dark War,
+      canned goods were the primary source of food.\""
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Justine
+    _characterPortrait: {fileID: 0}
+    _content: "\"I\u2019ve heard that many energy sources were cut off during the
+      Dark War\u2014but why couldn\u2019t you just build a fire to cook or warm things
+      up?\""
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Richmal
+    _characterPortrait: {fileID: 0}
+    _content: "\"Since smoke would reveal our position, if we wanted a fire, we would
+      have to start it ourselves\u2014we didn\u2019t even have any matches.\""
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Justine
+    _characterPortrait: {fileID: 0}
+    _content: '"Not even any matches? My grandmother used to tell me that people
+      relied on matches to light candles."'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Richmal
+    _characterPortrait: {fileID: 0}
+    _content: "\"As you already know, during the Dark War, power was concentrated
+      in industrial zones and most power plants were destroyed\u2014leading to a
+      sharp decline in production; besides, there were many other things that needed
+      to be produced, not just matches.\""
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Richmal
+    _characterPortrait: {fileID: 0}
+    _content: "\"So there was only enough to distribute to the civilians\u2014oh,
+      and another reason was that they didn\u2019t want the soldiers wasting matches
+      to light cigarettes.\""
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Justine
+    _characterPortrait: {fileID: 0}
+    _content: '"Oh, I see"'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1

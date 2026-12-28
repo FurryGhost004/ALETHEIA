@@ -1,0 +1,12 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Daren/Prosecutor,"""Your Honor, there are papers inside Mr. Arthur's drawer containing a will and a life insurance policy.""",Blink|Talk,Prosecutor/Idle,,0,1
+Daren/Prosecutor,"""The person who stands to inherit that sum is a member of his family. However, since both Beatrice and Melody have passed away, the money goes entirely to Mr. Sterling.""",Blink|Talk,Prosecutor/Idle,,0,1
+Walt/Judge,"""I see. Counsel, do you have any objection?""",Blink|Talk,Judge/Idle,,0,1
+Mathias/Lawyer,"""Yes, Your Honor. That hypothesis only works if Mr. Sterling was aware of the insurance. Do you have any proof of that?""",Blink|Talk,Lawyer/Idle,,0,1
+Justine,"""Hasn't he told you? Just a few days after the incident, he went to the insurance company to file a claim. The police are currently holding those documents as evidence, so we haven't returned them or notified him about them yet.""",Blink|Talk,Justine/Idle,,0,1
+Justine,"""That proves he knew about it all along.""",Blink|Talk,Justine/Idle,,0,1
+Mathias/Lawyer,"""Tsk—...""",Blink|Talk,Lawyer/Idle,,0,1
+Walt/Judge,"""Counsel, do you have any further objections?""",Blink|Talk,Judge/Idle,,0,1
+Mathias/Lawyer,"""N—no, Your Honor.""",Blink|Talk,Prosecutor/Idle,,0,1
+Walt/Judge,"""Then it is settled. On this matter, I accept the prosecution's argument regarding the true nature of this case.""",Blink|Talk,Judge/Idle,,0,1
+Daren/Prosecutor:,"""Thank you, Your Honor.""",Blink|Talk,Prosecutor/Idle,,0,1

@@ -1,0 +1,5 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Mr. Richmal, what was in that empty can?""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""That was my lunch and dinner yesterday.""",Blink|Talk,Richmal/Idle,,0,1
+Justine,"""You can't finish a whole can at once?""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""Not really—I usually eat it with other vegetables as well, so I only use half at a time.""",Blink|Talk,Richmal/Idle,,0,1

@@ -1,0 +1,4 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Laurissa's flower pot...",,Justine/Think,,0,1
+Justine,"""Going by the color, it looks like it's made of clay.""",,Justine/Think,,0,1
+Justine,"""There's no water inside—the flowers are probably fake.""",,Justine/Think,,0,1

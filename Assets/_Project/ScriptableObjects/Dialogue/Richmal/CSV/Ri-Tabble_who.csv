@@ -1,0 +1,3 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Mr. Richmal, who usually uses this table?""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""Those are for my son, his wife, and my granddaughter when they visit and share a meal, It is also my dinner table.""",Blink|Talk,Richmal/Idle,,0,1

@@ -1,0 +1,169 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35691d6ad6e610f4b8cd762bd2bfd486, type: 3}
+  m_Name: Trial-A&K-Sebastian-Intro
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueDatabase
+  _lines:
+  - _characterName: Daren/Prosecutor
+    _characterPortrait: {fileID: 0}
+    _content: '"...Mr. Sterling''s accessibility."'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Walt/Judge
+    _characterPortrait: {fileID: 0}
+    _content: '"Mr. Sterling, please begin your testimony."'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Sebastian
+    _characterPortrait: {fileID: 0}
+    _content: "\"Actually, as a family member, I had a key to the room, though it
+      was a rather run-down apartment building\u2014the locks were just ordinary
+      ones.\""
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Sebastian
+    _characterPortrait: {fileID: 0}
+    _content: '"Even with three floors, each level was low enough that I once managed
+      to climb up from the stairs to the window to get inside."'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Walt/Judge
+    _characterPortrait: {fileID: 0}
+    _content: '"Thank you for your testimony. The prosecution may now proceed with
+      its examination."'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Daren/Prosecutor
+    _characterPortrait: {fileID: 0}
+    _content: '"Your Honor, based on Mr. Sterling''s testimony, it''s established
+      that he could enter the room either through the front door or through the window."'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Mathias/Lawyer
+    _characterPortrait: {fileID: 0}
+    _content: '"And based on that same testimony, virtually anyone in the building
+      could have entered the room."'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Mathias/Lawyer
+    _characterPortrait: {fileID: 0}
+    _content: "\"As shown in the crime-scene photos, although it's the main staircase,
+      it's built like an emergency stairwell with windows right at eye level\u2014no
+      tiptoes required.\""
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Mathias/Lawyer
+    _characterPortrait: {fileID: 0}
+    _content: "\"Furthermore, Richmal Jules\u2014an elderly man\u2014ass the apartment
+      complex owner could simply accessed it through the main door using a master
+      key.\""
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Mathias/Lawyer
+    _characterPortrait: {fileID: 0}
+    _content: '"Of course, that assumes the front door was locked. If it wasn''t,
+      even a stranger could have walked in."'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Daren/Prosecutor
+    _characterPortrait: {fileID: 0}
+    _content: "\"If the window had been latched, the only way to open it would be
+      breaking the glass\u2014yet the window is clearly intact. That leaves the front
+      door as the only remaining possibility.\""
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Mathias/Lawyer
+    _characterPortrait: {fileID: 0}
+    _content: '"All of that is still purely hypothetical. Do you have any actual
+      evidence proving which scenario happened?"'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Mathias/Lawyer
+    _characterPortrait: {fileID: 0}
+    _content: "\"Logically speaking, since Melody was home in late summer and the
+      heat hadn't let up, she would have left the door slightly ajar\u2014unless
+      she wanted to turn the room into an oven.\""
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Walt/Judge
+    _characterPortrait: {fileID: 0}
+    _content: "\"I see. So, Prosecutor, do you have evidence showing which scenario
+      actually occurred\u2014and that Mr. Sterling was the one who got in?\""
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Daren/Prosecutor
+    _characterPortrait: {fileID: 0}
+    _content: (Hmm... is there any witness or evidence indicating the state of the
+      window and front door, and that Sebastian was the one who entered the room
+      at that moment?)
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1

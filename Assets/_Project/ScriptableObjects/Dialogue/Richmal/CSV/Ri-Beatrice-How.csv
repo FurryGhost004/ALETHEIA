@@ -1,0 +1,3 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""How long have Ms. Beatrice and Mr. Arthur been living here?""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""They’ve been living in this apartment building for about three years.""",Blink|Talk,Richmal/Idle,,0,1

@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35691d6ad6e610f4b8cd762bd2bfd486, type: 3}
+  m_Name: Ri-Why-Books
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueDatabase
+  _lines:
+  - _characterName: Justine
+    _characterPortrait: {fileID: 0}
+    _content: '"Mr. Richmal, why don''t you keep any medals?"'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Richmal
+    _characterPortrait: {fileID: 0}
+    _content: '"Well, I left them back at the farm. My wife and son didn''t want
+      to throw them all away because I need them to claim veteran benefits, though
+      keeping them around still triggers my trauma."'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Justine
+    _characterPortrait: {fileID: 0}
+    _content: '"So that''s why you became a landlord here? But why do you have this
+      album with you if it''s triggering your trauma?"'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Richmal
+    _characterPortrait: {fileID: 0}
+    _content: '"I got over it a long time ago, so when my son brought the album here
+      to test if it was true, he just left it here ever since."'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Richmal
+    _characterPortrait: {fileID: 0}
+    _content: "\"And I take no pride in those medals, either\u2014for in the darkness,
+      I couldn\u2019t even tell whether I had taken out an enemy or killed one of
+      my own men.\""
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1

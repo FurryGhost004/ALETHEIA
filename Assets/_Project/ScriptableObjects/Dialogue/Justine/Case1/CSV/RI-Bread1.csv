@@ -1,0 +1,4 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""A loaf of sandwich bread...""",,Justine/Think,,0,1
+Justine,"""There was also some bread over in the Sterlings' room.""",,Justine/Think,,0,1
+Justine,"""So there must be a bakery nearby, right?""",,Justine/Think,,0,1

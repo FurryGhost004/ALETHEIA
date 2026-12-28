@@ -1,0 +1,2 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Richmal,"""I don't know about that""",Blink|Talk,Justine/Idle,,0,1

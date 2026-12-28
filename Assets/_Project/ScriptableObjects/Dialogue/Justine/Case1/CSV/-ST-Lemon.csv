@@ -1,0 +1,3 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""A slice of lemon in the fridge....""",,Justine/Think,,0,1
+Justine,"""Right... some people put lemons, garlic, or charcoal in the fridge to absorb odors, don't they?""",,Justine/Think,,0,1

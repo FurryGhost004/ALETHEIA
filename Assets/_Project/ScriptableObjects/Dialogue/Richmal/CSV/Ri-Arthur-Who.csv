@@ -1,0 +1,5 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Who is Mr. Arthur?""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""Arthur is a chief architect; one of the projects he oversaw is the Parthenia Temple, dedicated to Enki—who also happens to be the deity he himself worships.""",Blink|Talk,Richmal/Idle,,0,1
+Justine,"""So, how many followers of Enki are there in this building? Since they belong to one of the major religions in Eurig—and this is one of their districts—there must be quite a few followers living here, right?""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""Not exactly; as far as I know, only the Sterling family and Ms. Laurissa follow Enki.""",Blink|Talk,Richmal/Idle,,0,1

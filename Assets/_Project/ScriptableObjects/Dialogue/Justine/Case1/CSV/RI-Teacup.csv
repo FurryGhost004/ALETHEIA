@@ -1,0 +1,4 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""A teacup...""",,Justine/Think,,0,1
+Justine,"""Based on its pattern...""",,Justine/Think,,0,1
+Justine,"""It seems to belong to the exact same set as the coffee cup and the teapot.""",,Justine/Think,,0,1

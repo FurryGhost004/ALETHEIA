@@ -1,0 +1,3 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""An incense holder... designed to hold the sticks and catch the ashes.""",,Justine/Think,,0,1
+Justine,"""There's not a single speck of ash inside. It must've been cleaned out recently.",,Justine/Think,,0,1

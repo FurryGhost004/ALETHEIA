@@ -1,0 +1,3 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Mr. Richmal, when did you buy this can of beans?""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""I bought it at a nearby supermarket every weakend; as for fresh produce, my son already sends that to me, so I rarely buy any myself.""",Blink|Talk,Richmal/Idle,,0,1

@@ -1,0 +1,5 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Mr. Richmal, what does Laurissa do?""",,Justine/Idle,,0,1
+Richmal,"""Hmm, as I recall, she works in customer service.""",Blink|Talk,Richmal/Idle,,0,1
+Richmal,"""Her hours are quite irregular; she heads to the office at 9:00 every morning, but there’s no telling when she’ll leave—the earliest she ever gets home is around 6:00 PM.""",Blink|Talk,Richmal/Idle,,0,1
+Justine,"""Hmm, I see.""",,Justine/Idle,,0,1

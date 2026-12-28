@@ -1,0 +1,3 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""This offering tray...""",,Justine/Think,,0,1
+Justine,"""Seems like a normal tray so nothing unusual.""",,Justine/Think,,0,1

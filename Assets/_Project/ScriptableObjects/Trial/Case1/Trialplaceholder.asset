@@ -15,10 +15,15 @@ MonoBehaviour:
   _lines:
   - _characterName: 123
     _characterPortrait: {fileID: 0}
-    _content: qweqw
+    _content: Chiec giay
+    _animationTriggers: []
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 0
   - _characterName: 15125
     _characterPortrait: {fileID: 0}
-    _content: qwadssad
-  - _characterName: 123
-    _characterPortrait: {fileID: 0}
-    _content: sdghdf
+    _content: "th\xEC sao"
+    _animationTriggers: []
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 0

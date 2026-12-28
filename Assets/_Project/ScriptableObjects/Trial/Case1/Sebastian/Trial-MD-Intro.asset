@@ -1,0 +1,147 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35691d6ad6e610f4b8cd762bd2bfd486, type: 3}
+  m_Name: Trial-MD-Intro
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueDatabase
+  _lines:
+  - _characterName: Daren/Prosecutor
+    _characterPortrait: {fileID: 0}
+    _content: '"...The murder weapon."'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Walt/Judge
+    _characterPortrait: {fileID: 0}
+    _content: '"Prosecutor, please present the information regarding the murder weapon."'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Daren/Prosecutor
+    _characterPortrait: {fileID: 0}
+    _content: "\"In this case, two weapons were used: a wooden bat\u2014used to kill
+      Melody\u2014and a knife, which was used to kill the Sterling couple.\""
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Daren/Prosecutor
+    _characterPortrait: {fileID: 0}
+    _content: '"For some reason, the bat was left carelessly in a kitchen cupboard,
+      whereas the knife was hidden inside a shoebox tucked into a storage compartment
+      built into the bed frame."'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Walt/Judge
+    _characterPortrait: {fileID: 0}
+    _content: '"Thank you. Defense counsel may now proceed."'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Mathias/Lawyer
+    _characterPortrait: {fileID: 0}
+    _content: "\"Your Honor, based on Mr. Sterling's account and the crime-scene
+      photos, both the wooden bat\u2014which doubled as a rolling pin\u2014and the
+      knife came from the Sterlings' own kitchen, so the perpetrator could have accessed
+      them easily.\""
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Mathias/Lawyer
+    _characterPortrait: {fileID: 0}
+    _content: "\"Moreover, the attacks were stealthy. Mr. Arthur\u201460 years old,
+      with a history of medical issues, and struck by a surprise stabbing\u2014would
+      have struggled to mount a defense even against a female assailant.\""
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Daren/Prosecutor
+    _characterPortrait: {fileID: 0}
+    _content: 'Objection! That explanation has a flaw: if the perpetrator wasn''t
+      from the household, how would they know about the key to that storage compartment?"'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Daren/Prosecutor
+    _characterPortrait: {fileID: 0}
+    _content: "\"The bed-frame compartment wasn't obvious either\u2014you wouldn't
+      spot it at a glance.\""
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Mathias/Lawyer
+    _characterPortrait: {fileID: 0}
+    _content: '"At the scene, Mr. Arthur''s phone was down and damaged; it could
+      have dropped during a struggle, and the key along with it."'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Mathias/Lawyer
+    _characterPortrait: {fileID: 0}
+    _content: "\"Even if Mr. Arthur was attacked shortly after getting home, he could
+      still have had the key on him\u2014and with only two keys on that ring, figuring
+      out the bed compartment isn't impossible; it's fairly straightforward.\""
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Walt/Judge
+    _characterPortrait: {fileID: 0}
+    _content: '"I see. So, Prosecutor, do you have evidence showing that the murder
+      weapons were used and hidden by Mr. Sterling?"'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Daren/Prosecutor
+    _characterPortrait: {fileID: 0}
+    _content: (Let's see... The evidence pointing to Mr. Sterling as the person who
+      handled and hid the weapons is...)
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1

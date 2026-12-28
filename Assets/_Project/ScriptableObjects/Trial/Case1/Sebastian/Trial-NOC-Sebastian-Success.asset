@@ -1,0 +1,122 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35691d6ad6e610f4b8cd762bd2bfd486, type: 3}
+  m_Name: Trial-NOC-Sebastian-Success
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueDatabase
+  _lines:
+  - _characterName: Daren/Prosecutor
+    _characterPortrait: {fileID: 0}
+    _content: '"Your Honor, there are papers inside Mr. Arthur''s drawer containing
+      a will and a life insurance policy."'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Daren/Prosecutor
+    _characterPortrait: {fileID: 0}
+    _content: '"The person who stands to inherit that sum is a member of his family.
+      However, since both Beatrice and Melody have passed away, the money goes entirely
+      to Mr. Sterling."'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Walt/Judge
+    _characterPortrait: {fileID: 0}
+    _content: '"I see. Counsel, do you have any objection?"'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Mathias/Lawyer
+    _characterPortrait: {fileID: 0}
+    _content: '"Yes, Your Honor. That hypothesis only works if Mr. Sterling was aware
+      of the insurance. Do you have any proof of that?"'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Justine
+    _characterPortrait: {fileID: 0}
+    _content: '"Hasn''t he told you? Just a few days after the incident, he went
+      to the insurance company to file a claim. The police are currently holding
+      those documents as evidence, so we haven''t returned them or notified him about
+      them yet."'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Justine
+    _characterPortrait: {fileID: 0}
+    _content: '"That proves he knew about it all along."'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Mathias/Lawyer
+    _characterPortrait: {fileID: 0}
+    _content: "\"Tsk\u2014...\""
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Walt/Judge
+    _characterPortrait: {fileID: 0}
+    _content: '"Counsel, do you have any further objections?"'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Mathias/Lawyer
+    _characterPortrait: {fileID: 0}
+    _content: "\"N\u2014no, Your Honor.\""
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Walt/Judge
+    _characterPortrait: {fileID: 0}
+    _content: '"Then it is settled. On this matter, I accept the prosecution''s argument
+      regarding the true nature of this case."'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Daren/Prosecutor
+    _characterPortrait: {fileID: 0}
+    _content: '"Thank you, Your Honor."'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1

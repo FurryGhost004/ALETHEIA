@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad21d791df3aed843918bf3457e3687a, type: 3}
+  m_Name: Richmal-CuttingBoard
+  m_EditorClassIdentifier: Assembly-CSharp::InterrogationDatabase
+  _npcId: Richmal
+  _keyword: {fileID: 11400000, guid: 70e3c15d2d1c54147a094ce014279007, type: 2}
+  _responses:
+  - _whType: 0
+    _dialogueResponse: {fileID: 11400000, guid: ed1627b68bd9cdc4e8a268ad8a55b282, type: 2}
+  - _whType: 1
+    _dialogueResponse: {fileID: 11400000, guid: 27d75d7170f0efd43b0cc38bf489c2cb, type: 2}
+  - _whType: 2
+    _dialogueResponse: {fileID: 11400000, guid: 27d75d7170f0efd43b0cc38bf489c2cb, type: 2}
+  - _whType: 3
+    _dialogueResponse: {fileID: 11400000, guid: b7baa1bd7b2500c479457a86468809fd, type: 2}
+  - _whType: 4
+    _dialogueResponse: {fileID: 11400000, guid: 27d75d7170f0efd43b0cc38bf489c2cb, type: 2}
+  - _whType: 5
+    _dialogueResponse: {fileID: 11400000, guid: 27d75d7170f0efd43b0cc38bf489c2cb, type: 2}

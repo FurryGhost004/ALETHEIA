@@ -1,0 +1,121 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35691d6ad6e610f4b8cd762bd2bfd486, type: 3}
+  m_Name: Trial-Alibi-Sebastian-Success
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueDatabase
+  _lines:
+  - _characterName: Daren/Prosecutor
+    _characterPortrait: {fileID: 0}
+    _content: "\"Your Honor, there is a witness saw Sebastian return home\u2014or,
+      to be more precise, saw him leave the house at 8 p.m..\""
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Daren/Prosecutor
+    _characterPortrait: {fileID: 0}
+    _content: '"His name is Ryland Desiree."'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Daren/Prosecutor
+    _characterPortrait: {fileID: 0}
+    _content: '"According to Ryland, he bumped into Mr. Sterling on the right staircase
+      while carrying the delivered pizzas back to his room."'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Daren/Prosecutor
+    _characterPortrait: {fileID: 0}
+    _content: '"I confirmed with the pizza shop that an order was indeed delivered
+      to this building at 8:00 PM."'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Mathias/Lawyer
+    _characterPortrait: {fileID: 0}
+    _content: '"Objection! Do you have any evidence that proves they bumped into
+      each other?"'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Justine
+    _characterPortrait: {fileID: 0}
+    _content: "\"Your Honor, when I spoke individually with the four people who were
+      in Ryland\u2019s room watching the soccer match, they all confirmed that one
+      of the pizzas had been folded over and the box appeared dented.\""
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Mathias/Lawyer
+    _characterPortrait: {fileID: 0}
+    _content: "\"Guh\u2014...\""
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Walt/Judge
+    _characterPortrait: {fileID: 0}
+    _content: '"Counsel, do you have any further objections?"'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Mathias/Lawyer
+    _characterPortrait: {fileID: 0}
+    _content: "\"N\u2014no, Your Honor.\""
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Walt/Judge
+    _characterPortrait: {fileID: 0}
+    _content: '"Then it is settled. On this matter, I find that Mr. Sterling''s alibi
+      is rejected."'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Daren/Prosecutor
+    _characterPortrait: {fileID: 0}
+    _content: '"Thank you, Your Honor."'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1

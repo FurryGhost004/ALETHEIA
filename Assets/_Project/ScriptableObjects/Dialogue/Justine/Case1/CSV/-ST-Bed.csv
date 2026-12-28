@@ -1,0 +1,4 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justin,"""A twin bed...""",,Justine/Think,,0,1
+Justin,"""There's no blood from Ms. Beatrice on it, even though the spatter pattern points right toward it.""",,Justine/Think,,0,1
+Justin,"""The culprit must have stood right at the edge of the bed, blocking the spray during the attack.""",,Justine/Think,,0,1

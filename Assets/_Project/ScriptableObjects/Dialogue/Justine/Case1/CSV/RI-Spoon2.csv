@@ -1,0 +1,5 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""This spoon...""",,Justine/Think,,0,1
+Justine,"""What's it doing in the sink?""",,Justine/Think,,0,1
+Justine,"""It smells faintly of milk, so it must be one of his teaspoons.""",,Justine/Think,,0,1
+Justine,"""Did he put it in here while stirring his tea?""",,Justine/Think,,0,1

@@ -1,0 +1,4 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""A magnifying glass...""",,Justine/Think,,0,1
+Justine,"""Did he use this to read?""",,Justine/Think,,0,1
+,"""Nah, it'd make way more sense to just buy a pair of reading glasses. Maybe it belongs to his granddaughter.""",,Justine/Think,,0,1

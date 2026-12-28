@@ -1,0 +1,3 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Mr. Richmal, what do you use this spoon for?""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""I usually use it just to stir milk or sugar into my tea—oh, and my granddaughter even uses it to eat ice cream.""",Blink|Talk,Richmal/Idle,,0,1

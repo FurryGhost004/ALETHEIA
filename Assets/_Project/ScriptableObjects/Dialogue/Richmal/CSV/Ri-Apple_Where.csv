@@ -1,0 +1,7 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Mr. Richmal, Where do those apples in your fridge come from?""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""Oh, those? Those are my son's apples.""",Blink|Talk,Richmal/Idle,,0,1
+Justine,"""Your son?""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""Uh-huh, I have a son. He works on the farm; he usually visits me on weekends and brings food from there.""",Blink|Talk,Richmal/Idle,,0,1
+Justine,"""So, does your family usually stay overnight, or just visit for a few hours?""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""They visited me, had a meal, and then left. My little granddaughter, however, wanted to explore the city, so she stayed for the weekend; her parents came to pick her up on Sunday evening.""",Blink|Talk,Richmal/Smile,,0,1

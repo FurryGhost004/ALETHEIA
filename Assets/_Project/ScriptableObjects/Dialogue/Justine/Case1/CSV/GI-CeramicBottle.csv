@@ -1,0 +1,6 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""A ceramic bottle...""",,Justine/Think,,0,1
+Justine,"""There's some liquid inside... *sniffs* Oh, it's beer...""",,Justine/Think,,0,1
+Justine,"""There's no label on it, so this one might be homemade.""",,Justine/Think,,0,1
+Justine,"""Is this guy even sober enough to brew beer? You can't just shove malt, hops, and sugar in like the way you make wine with fruit and sugar.""",,Justine/Think,,0,1
+,,,,  ,,

@@ -1,0 +1,9 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Where did you last see Ms. Beatrice?""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""I didn't see or run into Ms. Beatrice yesterday, as she and her husband usually take the stairs on the opposite side.""",Blink|Talk,Richmal/Idle,,0,1
+Richmal,"""However, I still heard them reciting their prayers in the morning, so I suppose the last time I noticed her presence was yesterday morning at her room.""",Blink|Talk,Richmal/Idle,,0,1
+Justine,"""You can hear their prayers?""",Blink|Talk,Justine/Suprise,,0,1
+Richmal,"""Indeed, they’re much more devout than people might think; they often recite their prayers out loud, and since the soundproofing in this apartment complex isn’t very good, other tenants have complained about it.""",Blink|Talk,Richmal/Idle,,0,1
+Justine,"""Who are the people complaining?""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""Mostly it was Mr. Gib, since it kept him from sleeping; Ryland was in the same boat, though to a much lesser extent, as his parties rarely lasted until morning.""",Blink|Talk,Richmal/Idle,,0,1
+Justine,"""I see.""",Blink|Talk,Justine/Idle,,0,1

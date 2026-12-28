@@ -1,0 +1,16 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Daren/Prosecutor:,"""...Mr. Sterling's accessibility.""",Blink|Talk,Prosecutor/Idle,,0,1
+Walt/Judge,"""Mr. Sterling, please begin your testimony.""",Blink|Talk,Judge/Idle,,0,1
+Sebastian,"""Actually, as a family member, I had a key to the room, though it was a rather run-down apartment building—the locks were just ordinary ones.""",Blink|Talk,Sebastian/Nervous,,0,1
+Sebastian,"""Even with three floors, each level was low enough that I once managed to climb up from the stairs to the window to get inside.""",Blink|Talk,Sebastian/Nervous,,0,1
+Walt/Judge,"""Thank you for your testimony. The prosecution may now proceed with its examination.""",Blink|Talk,Judge/Idle,,0,1
+Daren/Prosecutor,"""Your Honor, based on Mr. Sterling's testimony, it's established that he could enter the room either through the front door or through the window.""",Blink|Talk,Prosecutor/Idle,,0,1
+Mathias/Lawyer,"""And based on that same testimony, virtually anyone in the building could have entered the room.""",Blink|Talk,Lawyer/Idle,,0,1
+Mathias/Lawyer,"""As shown in the crime-scene photos, although it's the main staircase, it's built like an emergency stairwell with windows right at eye level—no tiptoes required.""",Blink|Talk,Lawyer/Idle,,0,1
+Mathias/Lawyer,"""Furthermore, Richmal Jules—an elderly man—ass the apartment complex owner could simply accessed it through the main door using a master key.""",Blink|Talk,Lawyer/Idle,,0,1
+Mathias/Lawyer,"""Of course, that assumes the front door was locked. If it wasn't, even a stranger could have walked in.""",Blink|Talk,Lawyer/Idle,,0,1
+Daren/Prosecutor:,"""If the window had been latched, the only way to open it would be breaking the glass—yet the window is clearly intact. That leaves the front door as the only remaining possibility.""",Blink|Talk,Prosecutor/Idle,,0,1
+Mathias/Lawyer,"""All of that is still purely hypothetical. Do you have any actual evidence proving which scenario happened?""",Blink|Talk,Lawyer/Idle,,0,1
+Mathias/Lawyer,"""Logically speaking, since Melody was home in late summer and the heat hadn't let up, she would have left the door slightly ajar—unless she wanted to turn the room into an oven.""",Blink|Talk,Lawyer/Idle,,0,1
+Walt/Judge,"""I see. So, Prosecutor, do you have evidence showing which scenario actually occurred—and that Mr. Sterling was the one who got in?""",Blink|Talk,Judge/Idle,,0,1
+Daren/Prosecutor:,"(Hmm... is there any witness or evidence indicating the state of the window and front door, and that Sebastian was the one who entered the room at that moment?)",Blink|Talk,Prosecutor/Idle,,0,1

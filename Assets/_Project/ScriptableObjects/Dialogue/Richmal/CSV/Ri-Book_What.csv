@@ -1,0 +1,9 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Mr. Richmal, what’s this album?""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""Oh, that’s my album from back when I was in Squad 4 during the civil war.""",Blink|Talk,Richmal/Idle,,0,1
+Justine,"""You mean that civil war?""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""Indeed. It goes by many names—the Energy War, the Irony War, the Blind War—but its official name is the Dark War.""",Blink|Talk,Richmal/Idle,,0,1
+Justine,"""As I recall, it was a conflict between the South and the North, where both sides sought to paralyze each other by striking at their energy supplies.""",Blink|Talk,Justine/Idle,,0,1
+Justine,"""And since they both employed nighttime attack tactics, that’s how those names came about, right?""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""Right. A bunch of fools from two different parts of the country—both sharing the same 'brilliant' ideas and strategies—ended up depleting their own energy and resources.""",Blink|Talk,Richmal/Idle,,0,1
+Richmal,"""It left civilians living like prehistoric humans, while soldiers fought one another like blind men in the dark.""",Blink|Talk,Richmal/Idle,,0,1

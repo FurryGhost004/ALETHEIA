@@ -1,0 +1,6 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Gib's glass...""",,Justine/Think,,0,1
+Justine,"""He drinks beer, right? Why does it look so clean? Shouldn't it be near his bed?""",,Justine/Suprise,,0,1
+Justine,"""There aren't any glasses near his bed either.*Sigh* Don't tell me he just drinks straight from the keg's tap.""",,Justine/Suprise,,0,1
+Justine,"""I really have no words for this guy.""",,Justine/Defeated,,0,1
+,,,,  ,,

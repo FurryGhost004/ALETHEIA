@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: GibSoupCan 1
   m_EditorClassIdentifier: Assembly-CSharp::KeywordData
   _id: gib_27
-  _keywordName: GISC1
-  _itemName: Gib soup can 1
+  _keywordName: GISC
+  _itemName: 'Gib soup can '
   _description: Stored inside the fridge at Gib's apartment room
   _icon: {fileID: 21300000, guid: 58040f60d74e9ef4eb4f1515ee1d3fa0, type: 3}
   _playerNote: 

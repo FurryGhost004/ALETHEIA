@@ -1,0 +1,4 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Mr. Richmal, who is Ryland?""",,Justine/Idle,,0,1
+Richmal,"""Oh, Mr. Ryland—he's the one who lives in Room 6.""",Blink|Talk,Richmal/Idle,,0,1
+Richmal,"""He's a friend of Lizette, who lives in the room next door. I often see them leaving the building together at 9:00 AM and returning around 6:00 PM—maybe they even work at the same place, or share the same commute.""",Blink|Talk,Richmal/Idle,,0,1

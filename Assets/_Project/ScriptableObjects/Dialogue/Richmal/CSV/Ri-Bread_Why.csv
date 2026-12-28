@@ -1,0 +1,6 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Mr. Richmal, why you bought those pastries? You don't seem like someone who should be eating sugary treats.""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""Oh, those are for my granddaughter; they're one of her favorite foods. If you happen to question my son, please keep this a secret from him.""",Blink|Talk,Richmal/Idle,,0,1
+Justine,"""But even so, you shouldn't spoil her like that.""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""Haha, she only comes to visit me on the weekends, so how bad could it possibly be?""",Blink|Talk,Richmal/Smile,,0,1
+Justine,"""Oh, okay, if you say so.""",Blink|Talk,Justine/Idle,,0,1

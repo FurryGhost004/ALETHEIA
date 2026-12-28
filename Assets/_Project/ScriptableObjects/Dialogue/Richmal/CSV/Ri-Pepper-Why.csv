@@ -1,0 +1,3 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Mr. Richmal, why is this bell pepper on the table? Shouldn't it be on the cutting board?""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""I must've left it there in a hurry. I was in the middle of cutting it when I heard the scream—I put the knife down, and halfway there, I realized the bell pepper was still in my hand, so I set it down nearby.""",Blink|Talk,Richmal/Idle,,0,1

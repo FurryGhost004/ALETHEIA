@@ -1,0 +1,4 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Mr. Richmal, when did you brew that pot of tea?""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""I brewed it early this morning. It's gotten somewhat cold now—if you want some, I'll brew a fresh pot for you.""",Blink|Talk,Richmal/Idle,,0,1
+Justine,"""Thanks, but I still have to investigate.""",Blink|Talk,Justine/Idle,,0,1

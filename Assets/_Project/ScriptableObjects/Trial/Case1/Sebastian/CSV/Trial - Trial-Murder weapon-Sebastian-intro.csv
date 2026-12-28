@@ -1,0 +1,14 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Daren/Prosecutor:,"""...The murder weapon.""",Blink|Talk,Prosecutor/Idle,,0,1
+Walt/Judge,"""Prosecutor, please present the information regarding the murder weapon.""",Blink|Talk,Judge/Idle,,0,1
+Daren/Prosecutor,"""In this case, two weapons were used: a wooden bat—used to kill Melody—and a knife, which was used to kill the Sterling couple.""",Blink|Talk,Prosecutor/Idle,,0,1
+Daren/Prosecutor,"""For some reason, the bat was left carelessly in a kitchen cupboard, whereas the knife was hidden inside a shoebox tucked into a storage compartment built into the bed frame.""",Blink|Talk,Prosecutor/Idle,,0,1
+Walt/Judge,"""Thank you. Defense counsel may now proceed.""",Blink|Talk,Prosecutor/Idle,,0,1
+Mathias/Lawyer,"""Your Honor, based on Mr. Sterling's account and the crime-scene photos, both the wooden bat—which doubled as a rolling pin—and the knife came from the Sterlings' own kitchen, so the perpetrator could have accessed them easily.""",Blink|Talk,Lawyer/Idle,,0,1
+Mathias/Lawyer,"""Moreover, the attacks were stealthy. Mr. Arthur—60 years old, with a history of medical issues, and struck by a surprise stabbing—would have struggled to mount a defense even against a female assailant.""",Blink|Talk,Lawyer/Idle,,0,1
+Daren/Prosecutor:,"Objection! That explanation has a flaw: if the perpetrator wasn't from the household, how would they know about the key to that storage compartment?""",Blink|Talk,Prosecutor/Idle,,0,1
+Daren/Prosecutor:,"""The bed-frame compartment wasn't obvious either—you wouldn't spot it at a glance.""",Blink|Talk,Prosecutor/Idle,,0,1
+Mathias/Lawyer,"""At the scene, Mr. Arthur's phone was down and damaged; it could have dropped during a struggle, and the key along with it.""",Blink|Talk,Lawyer/Idle,,0,1
+Mathias/Lawyer,"""Even if Mr. Arthur was attacked shortly after getting home, he could still have had the key on him—and with only two keys on that ring, figuring out the bed compartment isn't impossible; it's fairly straightforward.""",Blink|Talk,Lawyer/Idle,,0,1
+Walt/Judge,"""I see. So, Prosecutor, do you have evidence showing that the murder weapons were used and hidden by Mr. Sterling?""",Blink|Talk,Judge/Idle,,0,1
+Daren/Prosecutor:,(Let's see... The evidence pointing to Mr. Sterling as the person who handled and hid the weapons is...),Blink|Talk,Prosecutor/Idle,,0,1

@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26a77595e1727ce46b26ff4db3287b83, type: 3}
+  m_Name: Cordell
+  m_EditorClassIdentifier: Assembly-CSharp::NPCEventData
+  npcID: Cordell
+  eventType: 2
+  specificDay: 0
+  activeDays: 
+  intervalDays: 2
+  defaultPosition: {x: 50.97, y: 2.7888653, z: 62.42004}
+  defaultRotation: {x: 0, y: -90, z: 0}
+  dayLocations:
+  - day: 1
+    position: {x: 106.43, y: 12.495091, z: 67.46}
+    rotation: {x: 0, y: 0, z: 0}
+  - day: 4
+    position: {x: 106.43, y: 12.495091, z: 67.46}
+    rotation: {x: 0, y: 0, z: 0}
+  - day: 7
+    position: {x: 106.43, y: 12.495091, z: 67.46}
+    rotation: {x: 0, y: 0, z: 0}
+  - day: 10
+    position: {x: 106.43, y: 12.495091, z: 67.46}
+    rotation: {x: 0, y: 0, z: 0}
+  - day: 13
+    position: {x: 106.43, y: 12.495091, z: 67.46}
+    rotation: {x: 0, y: 0, z: 0}
+  - day: 16
+    position: {x: 106.43, y: 12.495091, z: 67.46}
+    rotation: {x: 0, y: 0, z: 0}
+  - day: 19
+    position: {x: 106.43, y: 12.495091, z: 67.46}
+    rotation: {x: 0, y: 0, z: 0}
+  - day: 22
+    position: {x: 106.43, y: 12.495091, z: 67.46}
+    rotation: {x: 0, y: 0, z: 0}
+  - day: 25
+    position: {x: 106.43, y: 12.495091, z: 67.46}
+    rotation: {x: 0, y: 0, z: 0}
+  - day: 28
+    position: {x: 106.43, y: 12.495091, z: 67.46}
+    rotation: {x: 0, y: 0, z: 0}
+  - day: 31
+    position: {x: 106.43, y: 12.495091, z: 67.46}
+    rotation: {x: 0, y: 0, z: 0}

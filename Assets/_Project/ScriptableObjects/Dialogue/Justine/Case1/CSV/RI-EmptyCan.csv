@@ -1,0 +1,4 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""An empty can...""",,Justine/Think,,0,1
+Justine,"""Though I haven't seen any other signs of actual cooking around.""",,Justine/Think,,0,1
+Justine,"""So this was probably from his dinner last night.""",,Justine/Think,,0,1

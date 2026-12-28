@@ -1,0 +1,4 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""These chairs are knocked all over the kitchen floor...""",,Justine/Think,,0,1
+Justine,"""Mr. Arthur must've fought back against the killer, but didn't stand a chance given his age.""",,Justine/Think,,0,1
+Justine,"""Based on where Mr. Arthur's body was found... I bet the killer was the one who knocked these chairs over during the struggle.""",,Justine/Think,,0,1

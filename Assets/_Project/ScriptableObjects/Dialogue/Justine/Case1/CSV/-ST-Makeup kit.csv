@@ -1,0 +1,4 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Ms. Beatrice's makeup kit...""",,Justine/Think,,0,1
+Justine,"""It looks fancy. Even someone completely clueless about makeup can tell it costs a fortune just from the packaging.""",,Justine/Think,,0,1
+Justine,"""If this was about robbery, there's no way the killer would've left this behind.""",,Justine/Think,,0,1

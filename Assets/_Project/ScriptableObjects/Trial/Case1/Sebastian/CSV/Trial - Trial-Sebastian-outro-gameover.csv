@@ -1,0 +1,5 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Walt/Judge,"""The prosecution has exhausted its time, and the record remains insufficient to sustain these charges.""",Blink|Talk,Judge/Idle,,0,1
+Walt/Judge,"""No further continuances will be granted. This court enters a verdict of not guilty—and the matter is closed. Court is dismissed.""",Blink|Talk,Judge/Idle,,0,1
+Mathias/Lawyer,"""Thank you, Your Honor. My client is a free man.""",Blink|Talk,Lawyer/Happy,,0,1
+Sebastian,"""Thank you, Your Honor; you are truly insightful.""",Blink|Talk,Sebastian/Happy,,0,1

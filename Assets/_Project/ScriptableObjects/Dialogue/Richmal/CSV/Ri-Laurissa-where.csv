@@ -1,0 +1,4 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Mr. Richmal, where does Laurissa live?""",,Justine/Idle,,0,1
+Richmal,"""Currently, she is living in Room 2 on the ground floor.""",Blink|Talk,Richmal/Idle,,0,1
+Richmal,"""Room 2 is right next to mine.""",Blink|Talk,Richmal/Idle,,0,1

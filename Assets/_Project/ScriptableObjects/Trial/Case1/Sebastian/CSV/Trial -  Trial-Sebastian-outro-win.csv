@@ -1,0 +1,7 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Walt/Judge,"""The prosecution has established motive, refuted the alibi, and demonstrated the true nature of this crime beyond reasonable doubt.""",Blink|Talk,Judge/Idle,,0,1
+Walt/Judge,"""This court finds Mr. Sebastian Sterling guilty as charged. We will proceed immediately to sentencing.""",Blink|Talk,Judge/Idle,,0,1
+Walt/Judge,"""On the charges of three counts of first-degree murder—with aggravating circumstances of financial gain and staging—this court sentences Mr. Sebastian Sterling to three consecutive terms of life imprisonment without the possibility of parole. Court is adjourned.""",Blink|Talk,Judge/Idle,,0,1
+Daren/Prosecutor:,"""Thank you, Your Honour.""",Blink|Talk,Prosecutor/Idle,,0,1
+Mathias/Lawyer,"""We... we will review the record for an appeal.""",Blink|Talk,Lawyer/Idle,,0,1
+Sebastian,"""Damn it, I was far too careless.""",Blink|Talk,Sebastian/Angry,,0,1

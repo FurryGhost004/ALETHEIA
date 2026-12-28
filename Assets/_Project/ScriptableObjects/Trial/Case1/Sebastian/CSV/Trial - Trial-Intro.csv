@@ -1,0 +1,13 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Walt/Judge,"""Court is now in session. Today, we are hearing the proceedings for the Sterlings Massacre Case.""",Blink|Talk,Judge/Idle,,0,1
+Walt/Judge,"""Both the prosecution and the defense have had time to review the evidence gathered from the scene.""",Blink|Talk,Judge/Idle,,0,1
+Walt/Judge,"""Are both sides ready to proceed?""",Blink|Talk,Judge/Idle,,0,1
+Daren/Prosecutor:,"""The prosecution is ready, Your Honor.""",Blink|Talk,Prosecutor/Idle,,0,1
+Mathias/Lawyer,"""The defense is ready, Your Honor—though I trust the prosecution has brought actual facts today, not just wild speculation.""",Blink|Talk,Lawyer/Idle,,0,1
+Walt/Judge,"""The prosecutor may begin recounting the case.""",Blink|Talk,Judge/Idle,,0,1
+Daren/Prosecutor:,"""Before we examine the finer details, let me briefly review the timeline of the Sterlings Massacre Case as established by the preliminary investigation.""",Blink|Talk,Prosecutor/Idle,,0,1
+Daren/Prosecutor:,"""On the afternoon of August 12th, around 4:30 PM, the first victim, Melody, was struck from behind while seated at her study desk.""",Blink|Talk,Prosecutor/Idle,,0,1
+Daren/Prosecutor:,"""Roughly an hour later, at around 5:30 PM, Beatrice was fatally stabbed multiple times in the bedroom, her body collapsing in the bedroom.""",Blink|Talk,Prosecutor/Idle,,0,1
+Daren/Prosecutor:,"""Then, at approximately 7:00 PM, Arthur was attacked in the kitchen. He suffered eleven stab wounds, along with defensive cuts across both palms—indicating he fought back against his assailant.""",Blink|Talk,Prosecutor/Idle,,0,1
+Daren/Prosecutor:,"""The scene remained undiscovered until the following morning, August 13th, at around 8:00 AM, when Sebastian returned home, found the bodies, and cried out for help—prompting a neighbor to contact the police.""",Blink|Talk,Prosecutor/Idle,,0,1
+Daren/Prosecutor:,"""Now that the court has the sequence of events in front of it, let's dive into the contradictions. Let's start with...""",Blink|Talk,Prosecutor/Idle,,0,1

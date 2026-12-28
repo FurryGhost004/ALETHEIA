@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad21d791df3aed843918bf3457e3687a, type: 3}
+  m_Name: Richmal-FlowerPot
+  m_EditorClassIdentifier: Assembly-CSharp::InterrogationDatabase
+  _npcId: Richmal
+  _keyword: {fileID: 11400000, guid: 0828506c34cfdbf4f9b0a7f608a70b07, type: 2}
+  _responses:
+  - _whType: 0
+    _dialogueResponse: {fileID: 11400000, guid: 27d75d7170f0efd43b0cc38bf489c2cb, type: 2}
+  - _whType: 1
+    _dialogueResponse: {fileID: 11400000, guid: 27d75d7170f0efd43b0cc38bf489c2cb, type: 2}
+  - _whType: 2
+    _dialogueResponse: {fileID: 11400000, guid: 58e720330c8e6784aa1bdf0a0dd1a1a7, type: 2}
+  - _whType: 3
+    _dialogueResponse: {fileID: 11400000, guid: 5526f1413eed9a84a9ddc0f276a6cc9b, type: 2}
+  - _whType: 4
+    _dialogueResponse: {fileID: 11400000, guid: 27d75d7170f0efd43b0cc38bf489c2cb, type: 2}
+  - _whType: 5
+    _dialogueResponse: {fileID: 11400000, guid: 27d75d7170f0efd43b0cc38bf489c2cb, type: 2}

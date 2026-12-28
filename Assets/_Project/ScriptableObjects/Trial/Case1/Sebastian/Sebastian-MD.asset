@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df355c007e887a942bb50226738e7812, type: 3}
+  m_Name: Sebastian-MD
+  m_EditorClassIdentifier: Assembly-CSharp::TrialTopic
+  topicName: Nature of crime
+  introDialogue: {fileID: 11400000, guid: 37b4a456a6bedd64582a409c048982c0, type: 2}
+  correctEvidence: {fileID: 0}
+  winDialogue: {fileID: 11400000, guid: f9e11f5fda239f345a801c0fa644a7f1, type: 2}
+  failDialogue: {fileID: 11400000, guid: 4b734d924ccadfc4e9ac758bf1090ea1, type: 2}

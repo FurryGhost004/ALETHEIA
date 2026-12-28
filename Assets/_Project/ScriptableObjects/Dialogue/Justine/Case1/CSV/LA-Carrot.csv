@@ -1,0 +1,4 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Laurissa's sausages...""",,Justine/Think,,0,1
+Justine,"""Wait... these are carrots, not sausages. These skinny carrots weirdly resemble sausages at a glance, though.""",,Justine/Suprise,,0,1
+Justine,"""Did she even realize she was frying carrots, or was she so tired she cooked them up thinking they were sausages?""",,Justine/Suprise,,0,1

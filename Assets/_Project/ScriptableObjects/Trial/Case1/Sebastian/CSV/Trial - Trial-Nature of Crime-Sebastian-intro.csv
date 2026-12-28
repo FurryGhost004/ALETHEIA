@@ -1,0 +1,25 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Daren/Prosecutor:,"""...Nature of this case.""",Blink|Talk,Prosecutor/Idle,,0,1
+Walt/Judge,"""Mr. Sterling, please begin your testimony.""",Blink|Talk,Judge/Idle,,0,1
+Sebastian,"""Some people in this apartment complex don’t have a favorable opinion of our family—especially that guy, Gib.""",Blink|Talk,Sebastian/Nervous,,0,1
+Sebastian,"""That guy held a grudge against my father for disturbing his sleep; he must have murdered my family to take revenge.""",Blink|Talk,Sebastian/Nervous,,0,1
+Walt/Judge,"""Thank you for your testimony. The prosecution may now proceed with its examination.""",Blink|Talk,Judge/Idle,,0,1
+Daren/Prosecutor,"""Your honor, the nature of this case is quite muddled; while there are signs of a robbery-homicide, nothing at all was actually taken from the house and the bag sat on top of the blood puddle with no other blood spray on beside the face that contact direct with the puddle.""",Blink|Talk,Prosecutor/Idle,,0,1
+Daren/Prosecutor,"""This suggests that the ransacking of the home was likely intended to divert the investigation.""",Blink|Talk,Prosecutor/Idle,,0,1
+Mathias/Lawyer,"""The fact that nothing was stolen is not sufficient evidence to conclude that the perpetrator was attempting to divert the investigation; theft is not limited to money, and it is possible that the culprit simply did not find what he was looking for.""",Blink|Talk,Lawyer/Idle,,0,1
+Mathias/Lawyer,"""Or perhaps the perpetrator had no intention of committing theft in the first place. As Mr. Sterling suggested, it is highly likely that the suspect, Gib Maxton, is the culprit.""",Blink|Talk,Lawyer/Idle,,0,1
+Mathias/Lawyer,"""He is perpetually dead drunk, has a long-standing grudge against the Sterling family, and—notably—there is that scrawled message on the wall: 'Go on, try praying.'""",Blink|Talk,Lawyer/Idle,,0,1
+Mathias/Lawyer,"""Given the evidence—and the absence of any alibi—it is clear that Maxton is the one responsible.""",Blink|Talk,Lawyer/Idle,,0,1
+Daren/Prosecutor,"""Objection!.""",Blink|Talk,Prosecutor/Idle,,0,1
+Daren/Prosecutor,"""If Mr. Maxton is the culprit, there are three things that don’t make sense.""",Blink|Talk,Prosecutor/Idle,,0,1
+Daren/Prosecutor:,"""First, while the victim Arthur put up a fight, the other two victims were completely off guard.""",Blink|Talk,Prosecutor/Idle,,0,1
+Daren/Prosecutor:,"""Melody appeared to ignore the intruder entirely, and given the angle of the attack, it suggests that Beatrice actually let him into her room—hardly the way two women would react to a drunk man.""",Blink|Talk,Prosecutor/Idle,,0,1
+Daren/Prosecutor:,"""Second, the duration of the attacks was too long; three hours elapsed between the death of the first victim and that of the last.""",Blink|Talk,Prosecutor/Idle,,0,1
+Daren/Prosecutor:,"""It is unlikely that a drunk person would simply sit and wait without having more to drink—and if there was nothing left to consume, he would most likely have fallen asleep right where he was or returned to his own room.""",Blink|Talk,Prosecutor/Idle,,0,1
+Daren/Prosecutor:,"""Finally, the actions taken were far too calculated for someone in a drunken state.""",Blink|Talk,Prosecutor/Idle,,0,1
+Daren/Prosecutor:,"""Even assuming he had left to fetch more beer and then waited, the crime scene reveals a level of deliberate planning: he managed to relieve himself without leaving fingerprints, stashed the murder weapon, staged items to frame others, locked the cabinet door on the bed frame, overpowered Arthur despite his own intoxication, and cleaned up the empty beer cans and bottles.""",Blink|Talk,Prosecutor/Idle,,0,1
+Daren/Prosecutor:,"""Given these points, even a sober person might have overlooked some of these details—let alone someone who was drunk.""",Blink|Talk,Prosecutor/Idle,,0,1
+Mathias/Lawyer,"""What do you think is the true nature of this case? All these points merely prove that Maxton couldn't have been the culprit, yet there’s no indication of what Sterling stood to gain by committing these murders.",Blink|Talk,Lawyer/Idle,,0,1
+Daren/Prosecutor,"""To get straight to the point, I believe this was a murder committed for the purpose of robbery; the method used to carry out this theft was highly unique—something only Mr. Sterling could have pulled off.""",Blink|Talk,Prosecutor/Idle,,0,1
+Walt/Judge,"""Procescutor, what do you mean by that?""",Blink|Talk,Judge/Idle,,0,1
+Daren/Prosecutor,"(All right, the evidence indicating that Mr. Sterling would receive a massive benefit—exclusively for himself—in the event of his family’s death is...)",Blink|Talk,Prosecutor/Idle,,0,1

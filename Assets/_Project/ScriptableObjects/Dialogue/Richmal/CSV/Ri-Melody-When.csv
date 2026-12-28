@@ -1,0 +1,4 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""When was the last time you saw Ms. Melody?""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""I last saw her through the window, heading up to her room, sometime between 1 and 2 p.m. yesterday.""",Blink|Talk,Richmal/Idle,,0,1
+Richmal,"""I think she had just returned from school.""",Blink|Talk,Justine/Idle,,0,1

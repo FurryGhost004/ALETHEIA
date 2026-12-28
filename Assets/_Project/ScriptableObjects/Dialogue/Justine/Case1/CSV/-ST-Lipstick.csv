@@ -1,0 +1,4 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Ms. Beatrice's lipstick...""",,Justine/Think,,0,1
+Justine,"""Looks expensive, but honestly... I wouldn't know the first thing about high-end makeup.""",,Justine/Think,,0,1
+,"""Guess I'll have to ask some of the women around here about it.""",,Justine/Think,,0,1

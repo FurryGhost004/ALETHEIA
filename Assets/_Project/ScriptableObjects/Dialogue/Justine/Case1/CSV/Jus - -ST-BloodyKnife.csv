@@ -1,0 +1,4 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justin,"""Wait! This knife is stained with blood.""",,Justine/Suprise,,0,1
+Justin,"""I think this must be the murder weapon..""",,Justine/Think,,0,1
+Justin,"""But why hide it in the bed cabinet? The killer should have taken it with him rather than hiding it somewhere.""",,Justine/Think,,0,1

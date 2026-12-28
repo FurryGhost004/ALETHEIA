@@ -1,0 +1,4 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""A ruler...""",,Justine/Think,,0,1
+Justine,"""There's also a pencil nearby—they probably belong to his granddaughter.""",,Justine/Think,,0,1
+Justine,"""Back when I was still in school, whenever I visited my grandma with unfinished homework, I'd have to bring it along and finish it at her place.""",,Justine/Think,,0,1

@@ -1,0 +1,3 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Mr. Richmal, where did you buy this bread? I saw some in the Sterlings' room, too.""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""There's a place nearby called Bran Bakery. We usually buy all sorts of baked goods there—my son's even one of their suppliers.""",Blink|Talk,Richmal/Idle,,0,1

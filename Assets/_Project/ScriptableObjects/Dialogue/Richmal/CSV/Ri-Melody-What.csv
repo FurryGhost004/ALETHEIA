@@ -1,0 +1,4 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""What do you know about Miss.Melody?""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""I find Melody to be quite a friendly girl; she often helps me carry my things into my apartment. Mr. and Mrs. Sterling mentioned that while she's a decent student, she's also very hardworking.""",Blink|Talk,Richmal/Idle,,0,1
+Justine,"""Hmm...I see""",Blink|Talk,Justine/Idle,,0,1

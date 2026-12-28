@@ -1,0 +1,3 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Mr. Richmal, where was this tea tray made? It looks similar to the teapot and coffee cup; are they part of the same set?""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""Oh, that set was a gift from Mr. Gib. His wife’s family is in ceramics, so whenever she visits, she often brings pieces over—or sometimes people place orders through her.""",Blink|Talk,Richmal/Idle,,0,1

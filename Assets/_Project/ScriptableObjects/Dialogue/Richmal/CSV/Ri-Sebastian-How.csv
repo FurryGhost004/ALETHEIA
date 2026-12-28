@@ -1,0 +1,3 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""How often do you see Mr. Sebastian?""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""I rarely see him; I mostly catch sight of him when he comes downstairs to head off to school.""",Blink|Talk,Richmal/Idle,,0,1

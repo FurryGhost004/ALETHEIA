@@ -1,0 +1,14 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Daren/Prosecutor:,"""...The Mr Sterling's motive.""",Blink|Talk,Prosecutor/Idle,track1,1,1
+Walt/Judge,"""Mr. Sterling, please begin your testimony.""",Blink|Talk,Judge/Idle,,0,1
+Sebastian,"""Motive—what motive could I possibly have? They’re my own family. A few minor disagreements certainly wouldn’t be enough to drive me to murder.""",Blink|Talk,Sebastian/Nervous,,0,1
+Walt/Judge,"""Thank you for your testimony. The prosecution may now proceed with its examination.""",Blink|Talk,Prosecutor/Idle,,0,1
+Daren/Prosecutor:,"""I wouldn't call it a minor disagreement. According to our investigation, Mr. Sterling had a poor academic record and forged his credentials to deceive his parents.""",Blink|Talk,Prosecutor/Idle,,0,1
+Daren/Prosecutor:,"""Matters came to a head when his younger sister, Melody, enrolled at the same school and uncovered the truth. She told their parents, triggering a heated argument—one that even escalated into a physical altercation between Arthur and Mr. Sterling.""",Blink|Talk,Prosecutor/Idle,,0,1
+Daren/Prosecutor:,"""That alone establishes a clear motive for the crime.""",Blink|Talk,Prosecutor/Idle,,0,1
+Mathias/Lawyer,"""Objection!""",Blink|Talk,Lawyer/Idle,track2,1,1
+Mathias/Lawyer,"""Your Honor, the prosecution's argument only proves he had a motive that could have led to the tragedy—it does not prove he harbored the malice required to slaughter his own family.""",Blink|Talk,Lawyer/Idle,,0,1
+Mathias/Lawyer,"""If we're talking about malicious intent, look no further than Mr. Gib next door. The idea that he wanted to silence the victims once and for all because they kept him from sleeping.""",Blink|Talk,Lawyer/Idle,,0,1
+Mathias/Lawyer,"""...makes far more sense than Mr. Sterling committing mass murder over a lie about a school transcript.""",Blink|Talk,Lawyer/Idle,,0,1
+Walt/Judge,"""Prosecutor, do you have concrete evidence proving that Mr. Sterling harbored enough malice to kill his own family?""",Blink|Talk,Prosecutor/Idle,track1,1,1
+Daren/Prosecutor:,(Let's see... the evidence pointing to Sebastian's malice toward his own family is...),Blink|Talk,Prosecutor/Idle,,0,1

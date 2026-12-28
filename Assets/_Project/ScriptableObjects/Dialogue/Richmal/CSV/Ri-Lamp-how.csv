@@ -1,0 +1,3 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Mr. Richmal, how long have you had this bedside lamp? It seems quite old.""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""Oh, that one? I’ve had it for thirty years now—you could consider it an antique.""",Blink|Talk,Richmal/Idle,,0,1

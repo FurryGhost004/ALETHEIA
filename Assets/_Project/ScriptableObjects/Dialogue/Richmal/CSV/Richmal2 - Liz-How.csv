@@ -1,0 +1,4 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Mr. Richmal, how long has Lizette lived here?""",,Justine/Idle,,0,1
+Richmal,"""She’s only been here for about three months.""",Blink|Talk,Richmal/Idle,,0,1
+Richmal,"""Ryland was the one who introduced her to this apartment.""",Blink|Talk,Richmal/Idle,,0,1

@@ -1,0 +1,3 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Mr. Richmal,when did you buy those croissant?""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""I just bought it this morning.""",Blink|Talk,Richmal/Idle,,0,1

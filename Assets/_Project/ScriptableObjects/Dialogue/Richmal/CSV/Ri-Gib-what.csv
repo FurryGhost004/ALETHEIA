@@ -1,0 +1,5 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Mr. Richmal, what does Gib do?""",,Justine/Idle,,0,1
+Richmal,"""Mr. Gib works as a night-shift security guard at a cemetery.""",Blink|Talk,Richmal/Idle,,0,1
+Richmal,"""He usually leaves home at 8:00 PM, and I often see him returning around 5:00 AM while I'm out exercising.""",Blink|Talk,Richmal/Idle,,0,1
+Justine,"""Hmm, I see.""",,Justine/Idle,,0,1

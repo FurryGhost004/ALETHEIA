@@ -13,22 +13,34 @@ MonoBehaviour:
   m_Name: ST-JU-Document
   m_EditorClassIdentifier: Assembly-CSharp::DialogueDatabase
   _lines:
-  - _characterName: Justin
+  - _characterName: Justine
     _characterPortrait: {fileID: 0}
     _content: '"Hmm... building blueprints, construction contracts, material supply
       agreements..."'
-    _animationTrigger: 
-  - _characterName: Justin
+    _animationTriggers: []
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Justine
     _characterPortrait: {fileID: 0}
     _content: '"Oh right! Mr. Arthur is a chief architect, and Ms. Beatrice is an
       interior designer."'
-    _animationTrigger: 
-  - _characterName: Justin
+    _animationTriggers: []
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 0
+  - _characterName: Justine
     _characterPortrait: {fileID: 0}
     _content: '"So these are just their work documents."'
-    _animationTrigger: 
-  - _characterName: Justin
+    _animationTriggers: []
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Justine
     _characterPortrait: {fileID: 0}
     _content: '"It doesn''t look like they''ve been rummaged through. The killer
       probably wasn''t interested in any of this."'
-    _animationTrigger: 
+    _animationTriggers: []
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1

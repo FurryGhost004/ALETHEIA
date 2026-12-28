@@ -1,0 +1,6 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Gib's futon...""",,Justine/Think,Justine/Think,0,1
+Justine,"""This thing reeks of beer.""",,Justine/Suprise,,0,1
+,"""Not much of a surprise for a guy who keeps an entire beer keg right next to his bed.""",,Justine/Defeated,,0,1
+,,,,,,
+,,,,  ,,

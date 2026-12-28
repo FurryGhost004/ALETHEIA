@@ -1,0 +1,4 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Richmal's cutting board...""",,Justine/Think,,0,1
+Justine,"""A pepper is on his table right now.""",,Justine/Think,,0,1
+Justine,"""Guess he was right in the middle of prepping breakfast when he heard Sebastian shouting for help... and just had to drop everything and run.""",,Justine/Think,,0,1

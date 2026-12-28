@@ -1,0 +1,3 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""A fork... for eating bean stew?""",,Justine/Suprise,,0,1
+Justine,"""Personally, I'd prefer a spoon for this, but I guess some folks just use whatever's closest for every meal.""",,Justine/Think,,0,1

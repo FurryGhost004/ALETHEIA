@@ -1,0 +1,4 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""A croissant...""",,Justine/Think,,0,1
+Justine,"""When I was a kid, I used to throw one of these and expect it to fly back like a boomerang.""",,Justine/Think,,0,1
+Justine,"""Naturally, it never did. Lost my breakfast just like that.""",,Justine/Think,,0,1

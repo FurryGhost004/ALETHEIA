@@ -1,0 +1,4 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Mr. Richmal, how long has Ryland lived here?""",,Justine/Idle,,0,1
+Richmal,"""He’s only been here for about two years.""",Blink|Talk,Richmal/Idle,,0,1
+Richmal,"""I believe he recently asked for my permission to redo the wall.""",Blink|Talk,Richmal/Idle,,0,1

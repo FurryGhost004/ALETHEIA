@@ -1,0 +1,147 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35691d6ad6e610f4b8cd762bd2bfd486, type: 3}
+  m_Name: Trial-Motive-Sebastian-Intro
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueDatabase
+  _lines:
+  - _characterName: Daren/Prosecutor
+    _characterPortrait: {fileID: 0}
+    _content: '"...The Mr Sterling''s motive."'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 8300000, guid: 28707e98844e54a4fb116f2446084e90, type: 3}
+    _loopAudio: 1
+    _audioVolume: 1
+  - _characterName: Walt/Judge
+    _characterPortrait: {fileID: 0}
+    _content: '"Mr. Sterling, please begin your testimony."'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Sebastian
+    _characterPortrait: {fileID: 0}
+    _content: "\"Motive\u2014what motive could I possibly have? They\u2019re my own
+      family. A few minor disagreements certainly wouldn\u2019t be enough to drive
+      me to murder.\""
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Walt/Judge
+    _characterPortrait: {fileID: 0}
+    _content: '"Thank you for your testimony. The prosecution may now proceed with
+      its examination."'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Daren/Prosecutor
+    _characterPortrait: {fileID: 0}
+    _content: '"I wouldn''t call it a minor disagreement. According to our investigation,
+      Mr. Sterling had a poor academic record and forged his credentials to deceive
+      his parents."'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Daren/Prosecutor
+    _characterPortrait: {fileID: 0}
+    _content: "\"Matters came to a head when his younger sister, Melody, enrolled
+      at the same school and uncovered the truth. She told their parents, triggering
+      a heated argument\u2014one that even escalated into a physical altercation
+      between Arthur and Mr. Sterling.\""
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Daren/Prosecutor
+    _characterPortrait: {fileID: 0}
+    _content: '"That alone establishes a clear motive for the crime."'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Mathias/Lawyer
+    _characterPortrait: {fileID: 0}
+    _content: '"Objection!"'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 8300000, guid: dfef6632490e96445897b7e6e03a445b, type: 3}
+    _loopAudio: 1
+    _audioVolume: 1
+  - _characterName: Mathias/Lawyer
+    _characterPortrait: {fileID: 0}
+    _content: "\"Your Honor, the prosecution's argument only proves he had a motive
+      that could have led to the tragedy\u2014it does not prove he harbored the malice
+      required to slaughter his own family.\""
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Mathias/Lawyer
+    _characterPortrait: {fileID: 0}
+    _content: '"If we''re talking about malicious intent, look no further than Mr.
+      Gib next door. The idea that he wanted to silence the victims once and for
+      all because they kept him from sleeping."'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Mathias/Lawyer
+    _characterPortrait: {fileID: 0}
+    _content: '"...makes far more sense than Mr. Sterling committing mass murder
+      over a lie about a school transcript."'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Walt/Judge
+    _characterPortrait: {fileID: 0}
+    _content: '"Prosecutor, do you have concrete evidence proving that Mr. Sterling
+      harbored enough malice to kill his own family?"'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 8300000, guid: 28707e98844e54a4fb116f2446084e90, type: 3}
+    _loopAudio: 1
+    _audioVolume: 1
+  - _characterName: Daren/Prosecutor
+    _characterPortrait: {fileID: 0}
+    _content: (Let's see... the evidence pointing to Sebastian's malice toward his
+      own family is...)
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1

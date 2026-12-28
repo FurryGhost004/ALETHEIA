@@ -1,0 +1,4 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Garlic...",,Justine/Think,,0,1
+Justine,"""There's a rumor it can keep monsters away.""",,Justine/Think,,0,1
+Justine,"""But why, though? Is it because it stinks? If so, does durian work too?""",,Justine/Think,,0,1

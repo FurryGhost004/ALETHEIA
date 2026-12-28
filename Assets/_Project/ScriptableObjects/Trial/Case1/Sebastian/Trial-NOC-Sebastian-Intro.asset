@@ -1,0 +1,265 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35691d6ad6e610f4b8cd762bd2bfd486, type: 3}
+  m_Name: Trial-NOC-Sebastian-Intro
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueDatabase
+  _lines:
+  - _characterName: 'Daren/Prosecutor:'
+    _characterPortrait: {fileID: 0}
+    _content: '"...Nature of this case."'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Walt/Judge
+    _characterPortrait: {fileID: 0}
+    _content: '"Mr. Sterling, please begin your testimony."'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Sebastian
+    _characterPortrait: {fileID: 0}
+    _content: "\"Some people in this apartment complex don\u2019t have a favorable
+      opinion of our family\u2014especially that guy, Gib.\""
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Sebastian
+    _characterPortrait: {fileID: 0}
+    _content: '"That guy held a grudge against my father for disturbing his sleep;
+      he must have murdered my family to take revenge."'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Walt/Judge
+    _characterPortrait: {fileID: 0}
+    _content: '"Thank you for your testimony. The prosecution may now proceed with
+      its examination."'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Daren/Prosecutor
+    _characterPortrait: {fileID: 0}
+    _content: '"Your honor, the nature of this case is quite muddled; while there
+      are signs of a robbery-homicide, nothing at all was actually taken from the
+      house and the bag sat on top of the blood puddle with no other blood spray
+      on beside the face that contact direct with the puddle."'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Daren/Prosecutor
+    _characterPortrait: {fileID: 0}
+    _content: '"This suggests that the ransacking of the home was likely intended
+      to divert the investigation."'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Mathias/Lawyer
+    _characterPortrait: {fileID: 0}
+    _content: '"The fact that nothing was stolen is not sufficient evidence to conclude
+      that the perpetrator was attempting to divert the investigation; theft is not
+      limited to money, and it is possible that the culprit simply did not find what
+      he was looking for."'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Mathias/Lawyer
+    _characterPortrait: {fileID: 0}
+    _content: '"Or perhaps the perpetrator had no intention of committing theft in
+      the first place. As Mr. Sterling suggested, it is highly likely that the suspect,
+      Gib Maxton, is the culprit."'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Mathias/Lawyer
+    _characterPortrait: {fileID: 0}
+    _content: "\"He is perpetually dead drunk, has a long-standing grudge against
+      the Sterling family, and\u2014notably\u2014there is that scrawled message on
+      the wall: 'Go on, try praying.'\""
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Mathias/Lawyer
+    _characterPortrait: {fileID: 0}
+    _content: "\"Given the evidence\u2014and the absence of any alibi\u2014it is
+      clear that Maxton is the one responsible.\""
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Daren/Prosecutor
+    _characterPortrait: {fileID: 0}
+    _content: '"Objection!."'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Daren/Prosecutor
+    _characterPortrait: {fileID: 0}
+    _content: "\"If Mr. Maxton is the culprit, there are three things that don\u2019t
+      make sense.\""
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Daren/Prosecutor
+    _characterPortrait: {fileID: 0}
+    _content: '"First, while the victim Arthur put up a fight, the other two victims
+      were completely off guard."'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Daren/Prosecutor
+    _characterPortrait: {fileID: 0}
+    _content: "\"Melody appeared to ignore the intruder entirely, and given the angle
+      of the attack, it suggests that Beatrice actually let him into her room\u2014hardly
+      the way two women would react to a drunk man.\""
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Daren/Prosecutor
+    _characterPortrait: {fileID: 0}
+    _content: '"Second, the duration of the attacks was too long; three hours elapsed
+      between the death of the first victim and that of the last."'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Daren/Prosecutor
+    _characterPortrait: {fileID: 0}
+    _content: "\"It is unlikely that a drunk person would simply sit and wait without
+      having more to drink\u2014and if there was nothing left to consume, he would
+      most likely have fallen asleep right where he was or returned to his own room.\""
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Daren/Prosecutor
+    _characterPortrait: {fileID: 0}
+    _content: '"Finally, the actions taken were far too calculated for someone in
+      a drunken state."'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Daren/Prosecutor
+    _characterPortrait: {fileID: 0}
+    _content: '"Even assuming he had left to fetch more beer and then waited, the
+      crime scene reveals a level of deliberate planning: he managed to relieve himself
+      without leaving fingerprints, stashed the murder weapon, staged items to frame
+      others, locked the cabinet door on the bed frame, overpowered Arthur despite
+      his own intoxication, and cleaned up the empty beer cans and bottles."'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Daren/Prosecutor
+    _characterPortrait: {fileID: 0}
+    _content: "\"Given these points, even a sober person might have overlooked some
+      of these details\u2014let alone someone who was drunk.\""
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Mathias/Lawyer
+    _characterPortrait: {fileID: 0}
+    _content: "\"What do you think is the true nature of this case? All these points
+      merely prove that Maxton couldn't have been the culprit, yet there\u2019s no
+      indication of what Sterling stood to gain by committing these murders."
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Daren/Prosecutor
+    _characterPortrait: {fileID: 0}
+    _content: "\"To get straight to the point, I believe this was a murder committed
+      for the purpose of robbery; the method used to carry out this theft was highly
+      unique\u2014something only Mr. Sterling could have pulled off.\""
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Walt/Judge
+    _characterPortrait: {fileID: 0}
+    _content: '"Procescutor, what do you mean by that?"'
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1
+  - _characterName: Daren/Prosecutor
+    _characterPortrait: {fileID: 0}
+    _content: "(All right, the evidence indicating that Mr. Sterling would receive
+      a massive benefit\u2014exclusively for himself\u2014in the event of his family\u2019s
+      death is...)"
+    _animationTriggers:
+    - Blink
+    - Talk
+    _audioClip: {fileID: 0}
+    _loopAudio: 0
+    _audioVolume: 1

@@ -1,0 +1,5 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Mr. Richmal, how long has Laurissa lived here?""",,Justine/Idle,,0,1
+Richmal,"""Hmm, she's lived here for roughly seven years.""",Blink|Talk,Richmal/Idle,,0,1
+Richmal,"""She moved in after the first tenant—who had lived there for three years—moved out.""",Blink|Talk,Richmal/Idle,,0,1
+,,,,,0,1

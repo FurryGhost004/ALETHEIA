@@ -1,0 +1,4 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""A teapot...""",,Justine/Think,,0,1
+Justine,"""Not hot, just warm?""",,Justine/Think,,0,1
+Justine,"""It must've been sitting here for a while, so I guess he brewed it earlier this morning.""",,Justine/Think,,0,1

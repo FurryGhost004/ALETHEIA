@@ -1,0 +1,3 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""Mr. Richmal, why don't some of the rooms have toilet paper?""",Blink|Talk,Justine/Idle,,0,1
+Richmal,"""They used to just keep loose rolls around. Recently, I suggested installing holders, but some of them said it wasn't necessary.""",Blink|Talk,Richmal/Idle,,0,1

@@ -1,0 +1,7 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Daren/Prosecutor:,"""Your Honour, please look at this.""",Blink|Talk,Prosecutor/Idle,,0,1
+Walt/Judge,"""...How is that relevant to what we are trying to prove?""",Blink|Talk,Judge/Idle,,0,1
+Daren/Prosecutor:,"""Well, you see—...""",Blink|Talk,Prosecutor/Idle,,0,1
+Mathias/Lawyer,"""So, what next? You want to bring out Mr. Sterling's fingerprints? That's his house, of course—it has his fingerprints.""",Blink|Talk,Lawyer/Idle,,0,1
+Walt/Judge,"""It seems the prosecution is unable to provide an explanation. I find that we do not yet have sufficient evidence to prove which scenario actually occurred—or that Mr. Sterling was the one who got in.""",Blink|Talk,Prosecutor/Idle,,0,1
+Walt/Judge,"""Prosecutor, do you want to drop this topic, or present more evidence?""",Blink|Talk,Judge/Idle,,0,1

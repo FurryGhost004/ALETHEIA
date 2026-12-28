@@ -1,0 +1,5 @@
+CharacterName,Content,AnimationTrigger,SpritePath,AudioClip,LoopAudio,AudioVolume
+Justine,"""This can is...""",,Justine/Think,,0,1
+Justine,"""A can of tomatoes.""",,Justine/Think,,0,1
+Justine,"""It's Hans brand. I thought Hans only made ready-to-eat food—they make canned ingredients as well?""",,Justine/Think,,0,1
+Justine,"""Well, it's already cooked. Technically, you could eat this straight out of the can, but... I don't think anyone would enjoy a meal of just tomatoes and juice.""",,Justine/Think,,0,1
