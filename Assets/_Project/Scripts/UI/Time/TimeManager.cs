@@ -180,4 +180,8 @@ public class TimeManager : MonoBehaviour
         LossCount = Mathf.Max(0, lossCount);
         CurrentScore = Mathf.Max(0, score);
     }
+    public void AdvanceToNextDay()
+    {
+        NextDay();
+    }
 }
