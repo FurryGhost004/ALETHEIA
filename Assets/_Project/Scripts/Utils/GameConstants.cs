@@ -22,7 +22,7 @@ public static class GameConstants
     public const string SCENE_COURT_TRIAL = "CourtTrial";
     // [QUANG THÊM - Save/Load] 15/12/2026 — tên scene thật của Case 1
     // (SCENE_INVESTIGATION = "Investigation" ở trên KHÔNG khớp tên scene thật, giữ lại để không ảnh hưởng chỗ khác)
-    public const string SCENE_CASE_1 = "Investigation-Case 1";
+    public const string SCENE_CASE_1 = "Investigation-Case 1(Map)";
 
     // ── Save System ───────────────────────────────
     public const string SAVE_FILE_NAME = "savegame.json";   // File save cũ (1 file) — chỉ còn dùng cho hàm cũ đã đánh dấu Obsolete

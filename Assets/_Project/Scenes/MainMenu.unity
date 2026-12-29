@@ -931,16 +931,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CaseSelectUI
   cases:
   - caseName: CASE 1
-    caseDescription: An old case involving a mysterious incident in the city.
-    previewImage: {fileID: 21300000, guid: dd5c236a1181ce642beb6de9d8cd5c87, type: 3}
-    sceneName: Investigation-Case 1
+    caseDescription: The Sterlings Massacre
+    previewImage: {fileID: 21300000, guid: 31ebaab631c56ac42a76d76edd183386, type: 3}
+    sceneName: Investigation-Case 1(Map)
   - caseName: CASE 2
-    caseDescription: A new investigation leads to another suspicious location.
-    previewImage: {fileID: 21300000, guid: 1a22a6834867183478299f8d27a8d6df, type: 3}
+    caseDescription: 'COMING SOON
+
+
+      A new mystery awaits. This case remains
+      classified until further notice.'
+    previewImage: {fileID: 21300000, guid: 4737fc9adda02b44386ec5df61d04a3f, type: 3}
     sceneName: Investigation-Case 2
   - caseName: CASE 3
-    caseDescription: The final case reveals a deeper mystery.
-    previewImage: {fileID: 21300000, guid: 45de274d428cad340a679937550a38ca, type: 3}
+    caseDescription: 'COMING SOON
+
+
+      Some secrets are yet to be uncovered. This
+      investigation is not currently available.'
+    previewImage: {fileID: 21300000, guid: 4737fc9adda02b44386ec5df61d04a3f, type: 3}
     sceneName: Investigation-Case 3
   Txt_CaseName: {fileID: 2078491531}
   Txt_CaseDescription: {fileID: 612023108}
@@ -3413,8 +3421,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 34
-  m_fontSizeBase: 34
+  m_fontSize: 36
+  m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -8093,8 +8101,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 45
-  m_fontSizeBase: 45
+  m_fontSize: 48
+  m_fontSizeBase: 48
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
