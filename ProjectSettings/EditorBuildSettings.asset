@@ -11,12 +11,15 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/UI_Prototype.unity
     guid: f5fc9f45d4131c345b6783f3a91b8621
-  - enabled: 1
+  - enabled: 0
     path: Assets/_Project/Scenes/Investigation-Case 1(Map).unity
     guid: 2e010eb5808667e4f98d898ee3441e24
   - enabled: 1
     path: Assets/_Project/Scenes/CourtTrial.unity
     guid: d42e38b02e16f9247a82fb20decbf71c
+  - enabled: 1
+    path: Assets/_Project/Scenes/Investigation-Case 1(Map) (BackUp).unity
+    guid: 166f8f1553e49834087219723ee9e4c3
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
