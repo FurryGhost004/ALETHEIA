@@ -179,8 +179,19 @@ public class ContainerEvidenceObject : Interactable
 
                 if (Mouse.current != null)
                 {
-                    // Click chuột trái: Ưu tiên nhặt vật phẩm con qua CollectItem(), hoặc mở nắp hộp
-                    if (Mouse.current.leftButton.wasPressedThisFrame)
+                    // Giữ chuột trái: Xoay hộp quan sát các góc độ
+                    if (Mouse.current.leftButton.isPressed)
+                    {
+                        Vector2 mouseDelta = Mouse.current.delta.ReadValue();
+                        float rotX = mouseDelta.x * _rotateSensitivity;
+                        float rotY = mouseDelta.y * _rotateSensitivity;
+
+                        transform.Rotate(mainCamTransform.up, -rotX, Space.World);
+                        transform.Rotate(mainCamTransform.right, rotY, Space.World);
+                    }
+
+                    // Click chuột phải: Ưu tiên nhặt vật phẩm con qua CollectItem(), hoặc mở nắp hộp
+                    if (Mouse.current.rightButton.wasPressedThisFrame)
                     {
                         TryClickInteraction();
 
@@ -192,17 +203,6 @@ public class ContainerEvidenceObject : Interactable
                             isInspecting = false;
                             break;
                         }
-                    }
-
-                    // Giữ chuột phải: Xoay hộp quan sát các góc độ
-                    if (Mouse.current.rightButton.isPressed)
-                    {
-                        Vector2 mouseDelta = Mouse.current.delta.ReadValue();
-                        float rotX = mouseDelta.x * _rotateSensitivity;
-                        float rotY = mouseDelta.y * _rotateSensitivity;
-
-                        transform.Rotate(mainCamTransform.up, -rotX, Space.World);
-                        transform.Rotate(mainCamTransform.right, rotY, Space.World);
                     }
                 }
 

@@ -56,7 +56,7 @@ public class InterrogationUIController : SingletonBase<InterrogationUIController
 
     private void Update()
     {
-        if (Keyboard.current == null) return;
+        if (!_isOpen || Keyboard.current == null) return;
 
         // 1. Phím ESC để đóng giao diện
         if (Keyboard.current.escapeKey.wasPressedThisFrame)
@@ -68,16 +68,32 @@ public class InterrogationUIController : SingletonBase<InterrogationUIController
         // 2. Nếu đang hiển thị lời thoại trả lời
         if (_isShowingResponse)
         {
-            // Chỉ cho phép bấm chuyển thoại sau khi đã qua thời gian chống dính (0.25s)
             if (Time.time >= _canAcceptInputTime)
             {
-                if (Keyboard.current.spaceKey.wasPressedThisFrame || Mouse.current.leftButton.wasPressedThisFrame)
+                bool spacePressed = Keyboard.current.spaceKey.wasPressedThisFrame;
+                bool leftClickPressed = Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
+
+                if (spacePressed || leftClickPressed)
                 {
                     AdvanceResponseDialogue();
                 }
             }
-            return;
         }
+    }
+
+    private void ResetState()
+    {
+        if (_typeCoroutine != null)
+        {
+            StopCoroutine(_typeCoroutine);
+            _typeCoroutine = null;
+        }
+
+        _currentResponseDialogue = null;
+        _currentLineIndex = 0;
+        _isShowingResponse = false;
+        _isTyping = false;
+        _isSubmitting = false;
     }
 
     protected override void OnDestroy()
@@ -88,12 +104,7 @@ public class InterrogationUIController : SingletonBase<InterrogationUIController
         if (_inputKeyword != null) _inputKeyword.onSubmit.RemoveListener(OnInputSubmit);
     }
 
-    private void ResetState()
-    {
-        if (_typeCoroutine != null) StopCoroutine(_typeCoroutine);
-        _isShowingResponse = false;
-        _isTyping = false;
-    }
+    
     public void SetTargetNPC(string npcId, string npcName, Sprite npcPortrait)
     {
         if (_isOpen) return;   // ignore re-triggers while already open
@@ -294,10 +305,9 @@ public class InterrogationUIController : SingletonBase<InterrogationUIController
 
     private void EndResponseDialogue()
     {
-        _isShowingResponse = false;
-        _isSubmitting = false; // Mở khóa để cho phép đặt câu hỏi tiếp theo
+        ResetState();
+        if (_responseText != null) _responseText.text = string.Empty;
 
-        // Bật lại thanh nhập liệu
         SetInputGroupActive(true);
 
         if (_inputKeyword != null)
