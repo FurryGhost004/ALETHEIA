@@ -55,7 +55,7 @@ MonoBehaviour:
     _loopAudio: 0
     _audioVolume: 1
   - _characterName: Richmal
-    _characterPortrait: {fileID: 0}
+    _characterPortrait: {fileID: 21300000, guid: e308517d5a7ab854f9edc4a92ba9fed1, type: 3}
     _content: '"Let''s start, shall we? I''m Richmal Jules, and I''m the landlord
       of this apartment building."'
     _animationTriggers:
@@ -65,7 +65,7 @@ MonoBehaviour:
     _loopAudio: 0
     _audioVolume: 1
   - _characterName: Richmal
-    _characterPortrait: {fileID: 0}
+    _characterPortrait: {fileID: 21300000, guid: e308517d5a7ab854f9edc4a92ba9fed1, type: 3}
     _content: '"Earlier this morning, I heard Sebastian shouting for help from the
       upper floor. I hurried up there as quickly as I could, and I saw Sebastian
       sitting on the floor, crying, while Ryland stood next to him calling the police."'
@@ -76,7 +76,7 @@ MonoBehaviour:
     _loopAudio: 0
     _audioVolume: 1
   - _characterName: Richmal
-    _characterPortrait: {fileID: 0}
+    _characterPortrait: {fileID: 21300000, guid: e308517d5a7ab854f9edc4a92ba9fed1, type: 3}
     _content: '"That''s about all I know. All I did was calm Sebastian down."'
     _animationTriggers:
     - Blink

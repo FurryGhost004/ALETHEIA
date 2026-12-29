@@ -470,4 +470,14 @@ public class CourtTrialController : MonoBehaviour
             _txtScoreDisplay.text = $"Điểm số: {TimeManager.Instance.CurrentScore}";
         }
     }
+
+    public void ReturnToMainMenu()
+    {
+        Time.timeScale = 1f;
+
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
+        SceneManager.LoadScene("MainMenu");
+    }
 }

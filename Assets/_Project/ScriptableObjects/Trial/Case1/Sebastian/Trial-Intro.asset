@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueDatabase
   _lines:
   - _characterName: Walt/Judge
-    _characterPortrait: {fileID: 0}
+    _characterPortrait: {fileID: 21300000, guid: 08662a5275ed7ad41838b9f00b4cfff4, type: 3}
     _content: '"Court is now in session. Today, we are hearing the proceedings for
       the Sterlings Massacre Case."'
     _animationTriggers:
@@ -24,7 +24,7 @@ MonoBehaviour:
     _loopAudio: 0
     _audioVolume: 1
   - _characterName: Walt/Judge
-    _characterPortrait: {fileID: 0}
+    _characterPortrait: {fileID: 21300000, guid: 08662a5275ed7ad41838b9f00b4cfff4, type: 3}
     _content: '"Both the prosecution and the defense have had time to review the
       evidence gathered from the scene."'
     _animationTriggers:
@@ -34,7 +34,7 @@ MonoBehaviour:
     _loopAudio: 0
     _audioVolume: 1
   - _characterName: Walt/Judge
-    _characterPortrait: {fileID: 0}
+    _characterPortrait: {fileID: 21300000, guid: 08662a5275ed7ad41838b9f00b4cfff4, type: 3}
     _content: '"Are both sides ready to proceed?"'
     _animationTriggers:
     - Blink
@@ -42,8 +42,8 @@ MonoBehaviour:
     _audioClip: {fileID: 0}
     _loopAudio: 0
     _audioVolume: 1
-  - _characterName: Daren/Prosecutor
-    _characterPortrait: {fileID: 0}
+  - _characterName: 'Daren/Prosecutor:'
+    _characterPortrait: {fileID: 21300000, guid: ff900d0432d16294e942ff4d3ffe7107, type: 3}
     _content: '"The prosecution is ready, Your Honor."'
     _animationTriggers:
     - Blink
@@ -52,7 +52,7 @@ MonoBehaviour:
     _loopAudio: 0
     _audioVolume: 1
   - _characterName: Mathias/Lawyer
-    _characterPortrait: {fileID: 0}
+    _characterPortrait: {fileID: 21300000, guid: 05675282c5c462f4daaeadbcc169026f, type: 3}
     _content: "\"The defense is ready, Your Honor\u2014though I trust the prosecution
       has brought actual facts today, not just wild speculation.\""
     _animationTriggers:
@@ -62,7 +62,7 @@ MonoBehaviour:
     _loopAudio: 0
     _audioVolume: 1
   - _characterName: Walt/Judge
-    _characterPortrait: {fileID: 0}
+    _characterPortrait: {fileID: 21300000, guid: 08662a5275ed7ad41838b9f00b4cfff4, type: 3}
     _content: '"The prosecutor may begin recounting the case."'
     _animationTriggers:
     - Blink
@@ -70,8 +70,8 @@ MonoBehaviour:
     _audioClip: {fileID: 0}
     _loopAudio: 0
     _audioVolume: 1
-  - _characterName: Daren/Prosecutor
-    _characterPortrait: {fileID: 0}
+  - _characterName: 'Daren/Prosecutor:'
+    _characterPortrait: {fileID: 21300000, guid: ff900d0432d16294e942ff4d3ffe7107, type: 3}
     _content: '"Before we examine the finer details, let me briefly review the timeline
       of the Sterlings Massacre Case as established by the preliminary investigation."'
     _animationTriggers:
@@ -80,8 +80,8 @@ MonoBehaviour:
     _audioClip: {fileID: 0}
     _loopAudio: 0
     _audioVolume: 1
-  - _characterName: Daren/Prosecutor
-    _characterPortrait: {fileID: 0}
+  - _characterName: 'Daren/Prosecutor:'
+    _characterPortrait: {fileID: 21300000, guid: ff900d0432d16294e942ff4d3ffe7107, type: 3}
     _content: '"On the afternoon of August 12th, around 4:30 PM, the first victim,
       Melody, was struck from behind while seated at her study desk."'
     _animationTriggers:
@@ -90,8 +90,8 @@ MonoBehaviour:
     _audioClip: {fileID: 0}
     _loopAudio: 0
     _audioVolume: 1
-  - _characterName: Daren/Prosecutor
-    _characterPortrait: {fileID: 0}
+  - _characterName: 'Daren/Prosecutor:'
+    _characterPortrait: {fileID: 21300000, guid: ff900d0432d16294e942ff4d3ffe7107, type: 3}
     _content: '"Roughly an hour later, at around 5:30 PM, Beatrice was fatally stabbed
       multiple times in the bedroom, her body collapsing in the bedroom."'
     _animationTriggers:
@@ -100,8 +100,8 @@ MonoBehaviour:
     _audioClip: {fileID: 0}
     _loopAudio: 0
     _audioVolume: 1
-  - _characterName: Daren/Prosecutor
-    _characterPortrait: {fileID: 0}
+  - _characterName: 'Daren/Prosecutor:'
+    _characterPortrait: {fileID: 21300000, guid: ff900d0432d16294e942ff4d3ffe7107, type: 3}
     _content: "\"Then, at approximately 7:00 PM, Arthur was attacked in the kitchen.
       He suffered eleven stab wounds, along with defensive cuts across both palms\u2014indicating
       he fought back against his assailant.\""
@@ -111,8 +111,8 @@ MonoBehaviour:
     _audioClip: {fileID: 0}
     _loopAudio: 0
     _audioVolume: 1
-  - _characterName: Daren/Prosecutor
-    _characterPortrait: {fileID: 0}
+  - _characterName: 'Daren/Prosecutor:'
+    _characterPortrait: {fileID: 21300000, guid: ff900d0432d16294e942ff4d3ffe7107, type: 3}
     _content: "\"The scene remained undiscovered until the following morning, August
       13th, at around 8:00 AM, when Sebastian returned home, found the bodies, and
       cried out for help\u2014prompting a neighbor to contact the police.\""
@@ -122,8 +122,8 @@ MonoBehaviour:
     _audioClip: {fileID: 0}
     _loopAudio: 0
     _audioVolume: 1
-  - _characterName: Daren/Prosecutor
-    _characterPortrait: {fileID: 0}
+  - _characterName: 'Daren/Prosecutor:'
+    _characterPortrait: {fileID: 21300000, guid: ff900d0432d16294e942ff4d3ffe7107, type: 3}
     _content: '"Now that the court has the sequence of events in front of it, let''s
       dive into the contradictions. Let''s start with..."'
     _animationTriggers:
