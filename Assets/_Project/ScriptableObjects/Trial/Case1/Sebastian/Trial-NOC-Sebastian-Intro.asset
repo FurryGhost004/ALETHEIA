@@ -63,10 +63,10 @@ MonoBehaviour:
     _audioVolume: 1
   - _characterName: Daren/Prosecutor
     _characterPortrait: {fileID: 0}
-    _content: '"Your honor, the nature of this case is quite muddled; while there
+    _content: "\"Your Honor, the nature of this case is quite muddled. While there
       are signs of a robbery-homicide, nothing at all was actually taken from the
-      house and the bag sat on top of the blood puddle with no other blood spray
-      on beside the face that contact direct with the puddle."'
+      house\u2014and the bag sat on top of the blood puddle with no blood splatter
+      anywhere except on the side in direct contact with it.\""
     _animationTriggers:
     - Blink
     - Talk
