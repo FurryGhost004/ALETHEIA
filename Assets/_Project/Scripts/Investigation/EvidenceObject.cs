@@ -88,7 +88,10 @@ public class EvidenceObject : Interactable
         // LOẠI 1: ĐỒ CỐ ĐỊNH (Giường, Ghế...)
         if (!_destroyOnCollected)
         {
-            CheckClickHotspot();
+            if (!IsGameplayInputBlocked())
+            {
+                CheckClickHotspot();
+            }
             return;
         }
 
@@ -120,6 +123,7 @@ public class EvidenceObject : Interactable
             _mainCamera = Camera.main;
         }
 
+        if (_mainCamera == null) yield break;
         Transform mainCamTransform = _mainCamera.transform;
 
         // 1. Khóa xoay Camera & Mở con trỏ chuột
@@ -135,8 +139,10 @@ public class EvidenceObject : Interactable
         float elapsedTime = 0f;
         while (elapsedTime < _moveDuration)
         {
+            if (mainCamTransform == null) yield break;
+
             elapsedTime += Time.deltaTime;
-            float t = Mathf.SmoothStep(0f, 1f, elapsedTime / _moveDuration);
+            float t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsedTime / _moveDuration));
 
             Vector3 targetCenterPos = mainCamTransform.position + mainCamTransform.forward * _distanceFromCamera;
             Vector3 targetPivotPos = targetCenterPos - transform.TransformVector(centerOffset);
@@ -145,20 +151,16 @@ public class EvidenceObject : Interactable
             yield return null;
         }
 
-        // GIAI ĐOẠN 2: Xoay đồ vật & Click kiểm tra Hotspot
+        // GIAI ĐOẠN 2: Giữ chuột trái để xoay & Nhấp chuột phải để kiểm tra Hotspot
         bool isInspecting = true;
         while (isInspecting)
         {
+            if (mainCamTransform == null) yield break;
+
             bool gameplayInputBlocked = IsGameplayInputBlocked();
 
             if (!gameplayInputBlocked && Mouse.current != null)
             {
-                // Nhấp chuột trái để kiểm tra Hotspot (vết máu)
-                if (Mouse.current.leftButton.wasPressedThisFrame)
-                {
-                    CheckClickHotspot();
-                }
-
                 // Giữ chuột trái để xoay đồ vật
                 if (Mouse.current.leftButton.isPressed)
                 {
@@ -168,6 +170,12 @@ public class EvidenceObject : Interactable
 
                     transform.Rotate(mainCamTransform.up, -rotX, Space.World);
                     transform.Rotate(mainCamTransform.right, rotY, Space.World);
+                }
+
+                // Nhấp chuột phải để tương tác / kiểm tra Hotspot
+                if (Mouse.current.rightButton.wasPressedThisFrame)
+                {
+                    CheckClickHotspot();
                 }
             }
 
@@ -219,7 +227,8 @@ public class EvidenceObject : Interactable
 
     private void CheckClickHotspot()
     {
-        if (_mainCamera == null) return;
+        if (_mainCamera == null) _mainCamera = Camera.main;
+        if (_mainCamera == null || Mouse.current == null) return;
 
         Vector2 mousePos = Mouse.current.position.ReadValue();
         Ray ray = _mainCamera.ScreenPointToRay(mousePos);
@@ -228,7 +237,7 @@ public class EvidenceObject : Interactable
 
         if (Physics.Raycast(ray, out RaycastHit hit, 100f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Collide))
         {
-            InspectionHotspot hotspot = hit.collider.GetComponent<InspectionHotspot>();
+            InspectionHotspot hotspot = hit.collider.GetComponentInParent<InspectionHotspot>();
             if (hotspot != null)
             {
                 hotspot.OnDiscovered();
