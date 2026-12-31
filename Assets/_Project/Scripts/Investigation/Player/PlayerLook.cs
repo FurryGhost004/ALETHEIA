@@ -20,7 +20,7 @@ public class PlayerLook : MonoBehaviour
 
     private void Start()
     {
-        SetCursorState(true);
+        SetCursorLocked(true);
     }
 
     public void SetMouseSensitivity(float sensitivity)
@@ -34,13 +34,18 @@ public class PlayerLook : MonoBehaviour
 
     private void Update()
     {
-        if (!_isCursorLocked || !_canLook || _cameraHolder == null)
+        Vector2 mouseDelta = _lookInput;
+        _lookInput = Vector2.zero;
+
+        if (!_isCursorLocked || !_canLook || _cameraHolder == null || Time.timeScale == 0f)
         {
             return;
         }
 
-        float mouseX = _lookInput.x * _mouseSensitivity * Time.deltaTime;
-        float mouseY = _lookInput.y * _mouseSensitivity * Time.deltaTime;
+        // Preserve the original 60 FPS sensitivity for each unit of mouse travel.
+        float degreesPerUnit = _mouseSensitivity / 60f;
+        float mouseX = mouseDelta.x * degreesPerUnit;
+        float mouseY = mouseDelta.y * degreesPerUnit;
 
         _pitch -= mouseY;
         _pitch = Mathf.Clamp(_pitch, -80f, 80f);
@@ -56,29 +61,22 @@ public class PlayerLook : MonoBehaviour
 
     public void SetCanLook(bool canLook)
     {
-        _canLook = canLook;
-        if (!_canLook)
+        if (_canLook != canLook)
         {
             _lookInput = Vector2.zero;
         }
+        _canLook = canLook;
     }
 
     public void SetCursorLocked(bool isLocked)
     {
+        if (_isCursorLocked != isLocked)
+        {
+            _lookInput = Vector2.zero;
+        }
         _isCursorLocked = isLocked;
 
         Cursor.lockState = isLocked ? CursorLockMode.Locked : CursorLockMode.None;
-        Cursor.visible = !isLocked;
-    }
-
-    private void SetCursorState(bool isLocked)
-    {
-        _isCursorLocked = isLocked;
-
-        Cursor.lockState = isLocked
-            ? CursorLockMode.Locked
-            : CursorLockMode.None;
-
         Cursor.visible = !isLocked;
     }
 

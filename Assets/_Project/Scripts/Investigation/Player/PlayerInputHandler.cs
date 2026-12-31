@@ -81,6 +81,9 @@ public class PlayerInputHandler : MonoBehaviour
         _input.Player.ToggleNotebook.performed -= OnToggleNotebook;
 
         _input.Disable();
+
+        if (_playerLook != null)
+            _playerLook.SetLookInput(Vector2.zero);
     }
 
     public void SetInterrogating(bool isInterrogating)
