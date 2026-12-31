@@ -56,6 +56,7 @@ public class InterrogationUIController : SingletonBase<InterrogationUIController
 
     private void Update()
     {
+        if (SceneLoader.IsLoading) return;
         if (!_isOpen || Keyboard.current == null) return;
 
         // 1. Phím ESC để đóng giao diện

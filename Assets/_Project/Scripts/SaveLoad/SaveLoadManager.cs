@@ -1,7 +1,6 @@
 // Path: _Project/Scripts/SaveLoad/SaveLoadManager.cs
 
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -42,8 +41,6 @@ public class SaveLoadManager : SingletonBase<SaveLoadManager>
     // Chỉ được ghi xuống ổ đĩa khi người chơi bấm lưu vào một ô.
     private SaveData _currentSaveData = new SaveData();
 
-    private SaveData _pendingRestore;       // Bản lưu đang chờ khôi phục sau khi nạp scene
-    private string _pendingSceneName;
     private float _playTimeSeconds;
 
     // ── Public Properties ────────────────────────
@@ -53,19 +50,9 @@ public class SaveLoadManager : SingletonBase<SaveLoadManager>
     private bool IsActiveInstance => Instance == this;
 
     // ── Unity Lifecycle ──────────────────────────
-    private void OnEnable()
-    {
-        SceneManager.sceneLoaded += HandleSceneLoaded;
-    }
-
-    private void OnDisable()
-    {
-        SceneManager.sceneLoaded -= HandleSceneLoaded;
-    }
-
     private void Update()
     {
-        if (!IsActiveInstance) return;
+        if (!IsActiveInstance || SceneLoader.IsLoading) return;
 
         // Đếm thời gian chơi. Không đếm ở Main Menu.
         // Dùng Time.deltaTime nên khi tạm dừng (timeScale = 0) thời gian không tăng.
@@ -89,17 +76,10 @@ public class SaveLoadManager : SingletonBase<SaveLoadManager>
             return;
         }
 
-        _currentSaveData = new SaveData();
-        _currentSaveData.CurrentCaseId = sceneName;
-        _playTimeSeconds = 0f;
-        _pendingRestore = null;
-        _pendingSceneName = null;
-
-        ResetStaticState();
-        DestroyPersistentProgressManagers();
-
-        Time.timeScale = 1f;
-        SceneLoader.Instance.LoadScene(sceneName);
+        var loader = SceneLoader.Instance;
+        if (loader == null) return;
+        loader.TryLoad(sceneName, "Opening case files...", () =>
+            PrepareSession(new SaveData { CurrentCaseId = sceneName }));
     }
 
     /// <summary>
@@ -108,37 +88,55 @@ public class SaveLoadManager : SingletonBase<SaveLoadManager>
     /// </summary>
     public bool SaveToSlot(int slotIndex)
     {
+        if (SceneLoader.IsLoading) return false;
         SaveData data = BuildSaveData();
         return SaveSystem.Instance.WriteSlot(slotIndex, data);
     }
 
     /// <summary>
     /// Tải 1 ô lưu: xóa dữ liệu hiện tại → nạp scene đã lưu → khôi phục dữ liệu.
-    /// Trả về false nếu ô trống hoặc file hỏng.
+    /// Returns true when the transition was accepted. Slot I/O runs after the panel is visible.
     /// </summary>
     public bool LoadFromSlot(int slotIndex)
     {
-        SaveData data = SaveSystem.Instance.ReadSlot(slotIndex);
-        if (data == null)
+        return LoadFromSlot(slotIndex, null);
+    }
+
+    public bool LoadFromSlot(int slotIndex, Action onFailure)
+    {
+        if (SceneLoader.IsLoading || slotIndex < 0) return false;
+        var loader = SceneLoader.Instance;
+        if (loader == null) return false;
+
+        SaveData data = null;
+        string ReadDestination()
         {
-            Debug.LogWarning($"[SaveLoad] Ô lưu {slotIndex} trống hoặc không đọc được.");
-            return false;
+            var system = SaveSystem.Instance;
+            data = system != null ? system.ReadSlot(slotIndex) : null;
+            if (data == null)
+                throw new InvalidOperationException($"Cannot read save slot {slotIndex}.");
+
+            EnsureListsNotNull(data);
+            return ResolveSceneToLoad(data);
         }
 
-        string sceneName = ResolveSceneToLoad(data);
-        EnsureListsNotNull(data);
+        return loader.BeginTransition(ReadDestination, "Restoring investigation...",
+            () => PrepareSession(data),
+            () => RestoreState(data),
+            () =>
+            {
+                RestoreTimeAndProgress(data);
+                RestorePlayerTransform(data);
+            }, onFailure);
+    }
 
-        _currentSaveData = data;                 // Ghi chú, vật đã hủy... có sẵn ngay cho scene mới
+    private void PrepareSession(SaveData data)
+    {
+        _currentSaveData = data;
         _playTimeSeconds = data.PlayTimeSeconds;
-        _pendingRestore = data;
-        _pendingSceneName = sceneName;
-
         ResetStaticState();
         DestroyPersistentProgressManagers();
-
-        Time.timeScale = 1f;                     // Đang ở menu tạm dừng thì timeScale = 0
-        SceneLoader.Instance.LoadScene(sceneName);
-        return true;
+        Time.timeScale = 1f;
     }
 
     // ─────────────────────────────────────────────────────────────────────
@@ -238,32 +236,6 @@ public class SaveLoadManager : SingletonBase<SaveLoadManager>
     // ─────────────────────────────────────────────────────────────────────
     // KHÔI PHỤC
     // ─────────────────────────────────────────────────────────────────────
-
-    private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
-    {
-        if (!IsActiveInstance || _pendingRestore == null) return;
-        if (scene.name != _pendingSceneName) return;
-
-        SaveData data = _pendingRestore;
-        _pendingRestore = null;
-        _pendingSceneName = null;
-
-        RestoreState(data);                              // Lượt 1: trước Start()
-        StartCoroutine(FinishRestoreNextFrame(data));    // Lượt 2: sau Start()
-    }
-
-    private IEnumerator FinishRestoreNextFrame(SaveData data)
-    {
-        yield return null;
-
-        RestoreTimeAndProgress(data);
-        RestorePlayerTransform(data);
-
-        if (SceneLoader.Instance != null)
-            SceneLoader.Instance.NotifySceneRestored();
-
-        Debug.Log($"[SaveLoad] Đã tải xong bản lưu: {data.SummaryCase} - Day {data.CurrentDay}");
-    }
 
     /// <summary>Đổ dữ liệu từ SaveData vào các manager của scene vừa nạp.</summary>
     public void RestoreState(SaveData data)

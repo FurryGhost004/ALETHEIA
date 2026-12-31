@@ -17,7 +17,7 @@ public class PlayerInputHandler : MonoBehaviour
     private bool _wasTypingInInputField;
 
     public bool IsInteractingOrUILocked =>
-        _isInterrogating || IsTypingInInputField();
+        SceneLoader.IsLoading || _isInterrogating || IsTypingInInputField();
 
     private void Awake()
     {
@@ -152,7 +152,7 @@ public class PlayerInputHandler : MonoBehaviour
 
     private void OnToggleNotebook(InputAction.CallbackContext context)
     {
-        if (IsTypingInInputField()) return;
+        if (SceneLoader.IsLoading || IsTypingInInputField()) return;
         if (_notebookHub == null) return;
 
         // UI khác đang khóa Player thì không cho mở Notebook.

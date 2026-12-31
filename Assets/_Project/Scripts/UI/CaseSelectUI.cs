@@ -1,7 +1,6 @@
 using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
-using UnityEngine.SceneManagement;
 
 public class CaseSelectUI : MonoBehaviour
 {
@@ -100,7 +99,7 @@ public class CaseSelectUI : MonoBehaviour
         }
 
         string sceneToLoad = cases[currentCaseIndex].sceneName;
-        SceneManager.LoadScene(sceneToLoad);
+        SaveLoadManager.Instance?.StartNewCase(sceneToLoad);
     }
 
     private void RefreshUI()

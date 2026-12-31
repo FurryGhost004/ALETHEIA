@@ -36,15 +36,15 @@ public class GameManager : SingletonBase<GameManager>
     /// <summary>UC05/UC13: Quay về Main Menu — dùng trong Quit Game và Pause Menu.</summary>
     public void GoToMainMenu()
     {
-        ChangeState(GameState.MainMenu);
-        SceneLoader.Instance.LoadScene(GameConstants.SCENE_MAIN_MENU);
+        if (SceneLoader.Instance?.TryLoad(GameConstants.SCENE_MAIN_MENU) == true)
+            ChangeState(GameState.MainMenu);
     }
 
     /// <summary>UC15: Kích hoạt phiên tòa sau khi Convict Suspect.</summary>
     public void StartCourtTrial()
     {
-        ChangeState(GameState.CourtTrial);
-        SceneLoader.Instance.LoadScene(GameConstants.SCENE_COURT_TRIAL);
+        if (SceneLoader.Instance?.TryLoad(GameConstants.SCENE_COURT_TRIAL) == true)
+            ChangeState(GameState.CourtTrial);
     }
 
     /// <summary>UC18: Kích hoạt Game Over khi hết lượt hoãn phiên tòa (lần thứ 3).</summary>

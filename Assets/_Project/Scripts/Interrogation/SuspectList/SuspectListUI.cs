@@ -153,7 +153,7 @@ public class SuspectListUI : MonoBehaviour
 
     private void OnConvictClicked()
     {
-        if (_selectedSuspect == null) return;
+        if (_selectedSuspect == null || SceneLoader.Instance?.TryLoad(GameConstants.SCENE_COURT_TRIAL) != true) return;
 
         // === BỔ SUNG DÒNG NÀY ĐỂ GHI NHỚ MÀN CHƠI HIỆN TẠI ===
         TimeManager.LastExplorationScene = SceneManager.GetActiveScene().name;
@@ -176,8 +176,6 @@ public class SuspectListUI : MonoBehaviour
             notebookHub.CloseHub();
         }
 
-        // 3. Chuyển sang Scene phiên tòa
-        SceneManager.LoadScene("CourtTrial");
     }
 
     private void ClearList()

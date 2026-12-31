@@ -157,7 +157,7 @@ public class EvidenceObject : Interactable
         {
             if (mainCamTransform == null) yield break;
 
-            bool gameplayInputBlocked = IsGameplayInputBlocked();
+            bool gameplayInputBlocked = SceneLoader.IsLoading || IsGameplayInputBlocked();
 
             if (!gameplayInputBlocked && Mouse.current != null)
             {

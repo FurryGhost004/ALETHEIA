@@ -46,6 +46,7 @@ public class DialogueManager : SingletonBase<DialogueManager>
 
     private void Update()
     {
+        if (SceneLoader.IsLoading) return;
         if (!IsInDialogue) return;
         if (IsGameplayInputBlocked()) return;
 

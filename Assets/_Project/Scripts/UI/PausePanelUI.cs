@@ -54,6 +54,7 @@ public class PauseManager : MonoBehaviour
 
     private void Update()
     {
+        if (SceneLoader.IsLoading) return;
         // Bấm ESC
         if (Input.GetKeyDown(KeyCode.Escape))
         {
@@ -206,8 +207,8 @@ public class PauseManager : MonoBehaviour
 
     public void OnReturnToMainMenuPressed()
     {
-        Time.timeScale = 1f;
-        UnityEngine.SceneManagement.SceneManager.LoadScene(mainMenuSceneName);
+        if (SceneLoader.Instance?.TryLoad(mainMenuSceneName, "Returning to main menu...") == true)
+            Time.timeScale = 1f;
     }
 
     private void ApplyPauseCursorState()

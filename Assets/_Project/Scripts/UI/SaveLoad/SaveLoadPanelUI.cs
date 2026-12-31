@@ -170,7 +170,7 @@ public class SaveLoadPanelUI : MonoBehaviour
     /// </summary>
     public void OnActionButtonPressed()
     {
-        if (_isBusy || _selectedSlot < 0) return;
+        if (SceneLoader.IsLoading || _isBusy || _selectedSlot < 0) return;
 
         SaveLoadManager saveLoad = Object.FindFirstObjectByType<SaveLoadManager>();
         if (saveLoad == null)
@@ -191,13 +191,17 @@ public class SaveLoadPanelUI : MonoBehaviour
             _isBusy = true;
             UpdateActionButton();
 
-            if (!saveLoad.LoadFromSlot(_selectedSlot))
-            {
-                _isBusy = false;
-                Refresh();
-                ShowFeedback("FAILED");
-            }
+            if (!saveLoad.LoadFromSlot(_selectedSlot, HandleLoadFailure))
+                HandleLoadFailure();
         }
+    }
+
+    private void HandleLoadFailure()
+    {
+        if (this == null || !isActiveAndEnabled) return;
+        _isBusy = false;
+        Refresh();
+        ShowFeedback("FAILED");
     }
 
     private void UpdateActionButton()

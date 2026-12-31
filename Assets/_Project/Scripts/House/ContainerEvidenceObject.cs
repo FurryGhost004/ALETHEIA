@@ -175,6 +175,11 @@ public class ContainerEvidenceObject : Interactable
             bool isInspecting = true;
             while (isInspecting)
             {
+                if (SceneLoader.IsLoading)
+                {
+                    yield return null;
+                    continue;
+                }
                 if (mainCamTransform == null) yield break;
 
                 if (Mouse.current != null)

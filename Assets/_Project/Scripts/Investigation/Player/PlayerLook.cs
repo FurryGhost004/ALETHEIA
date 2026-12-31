@@ -37,7 +37,7 @@ public class PlayerLook : MonoBehaviour
         Vector2 mouseDelta = _lookInput;
         _lookInput = Vector2.zero;
 
-        if (!_isCursorLocked || !_canLook || _cameraHolder == null || Time.timeScale == 0f)
+        if (SceneLoader.IsLoading || !_isCursorLocked || !_canLook || _cameraHolder == null || Time.timeScale == 0f)
         {
             return;
         }

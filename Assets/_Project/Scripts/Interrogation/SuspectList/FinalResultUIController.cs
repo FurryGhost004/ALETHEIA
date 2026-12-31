@@ -60,6 +60,6 @@ public class FinalResultUIController : MonoBehaviour
     private void RestartGame()
     {
         Scene activeScene = SceneManager.GetActiveScene();
-        SceneManager.LoadScene(activeScene.name);
+        SceneLoader.Instance?.LoadScene(activeScene.name);
     }
 }

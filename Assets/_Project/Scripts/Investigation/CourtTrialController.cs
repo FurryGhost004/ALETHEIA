@@ -97,6 +97,7 @@ public class CourtTrialController : MonoBehaviour
 
     private void Update()
     {
+        if (SceneLoader.IsLoading) return;
         if (Input.GetKeyDown(KeyCode.Space))
         {
             if (_currentState == TrialState.IntroDialogue ||
@@ -432,7 +433,7 @@ public class CourtTrialController : MonoBehaviour
         }
 
         Debug.Log($"[CourtTrial] Đang thực hiện chuyển cảnh về lại: {targetScene}");
-        SceneManager.LoadScene(targetScene);
+        SceneLoader.Instance?.LoadScene(targetScene);
     }
 
     public void SwitchCamera(CameraView view)
@@ -473,11 +474,11 @@ public class CourtTrialController : MonoBehaviour
 
     public void ReturnToMainMenu()
     {
+        if (SceneLoader.Instance?.TryLoad(GameConstants.SCENE_MAIN_MENU) != true) return;
         Time.timeScale = 1f;
 
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
 
-        SceneManager.LoadScene("MainMenu");
     }
 }

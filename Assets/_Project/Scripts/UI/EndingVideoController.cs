@@ -43,6 +43,7 @@ public class EndingVideoController : MonoBehaviour
 
     private void Update()
     {
+        if (SceneLoader.IsLoading) return;
         // Chỉ xử lý input khi đang xem Ending Video
         if (!isEndingActive)
             return;

@@ -86,6 +86,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
+        if (SceneLoader.IsLoading) return;
         HandleKneelInput();
         UpdateCameraHolderHeight();
         ApplyGravity();
